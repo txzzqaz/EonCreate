@@ -2,6 +2,7 @@
 
 **Continuous-Time Spatiotemporal PDE Modules with Online Precision-Kalman Adaptation and Dynamic Capacity Control**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24772998.svg)](https://doi.org/10.5281/zenodo.24772998)
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey.svg)](docs/LICENSE)
 

@@ -1,7 +1,7 @@
 # EonCreate: Continuous-Time Spatiotemporal PDE Modules with Online Precision-Kalman Adaptation and Dynamic Capacity Control
 
 **Preprint Draft v2.1 — December 2026**
-*(Prepared for arXiv `cs.LG` / `cs.NE` / `physics.comp-ph` submission. All quantitative claims correspond directly to reproducible scripts in `experiments/sorc/p0..p29*.py`, JSON logs in `experiments/sorc/results_p*.json`, and `src/sorc/`.)*
+*Code & Archival Software DOI: [`10.5281/zenodo.24772998`](https://doi.org/10.5281/zenodo.24772998) · Repository: [`github.com/txzzqaz/EonCreate`](https://github.com/txzzqaz/EonCreate) · ORCID: [`0009-0000-6714-8833`](https://orcid.org/0009-0000-6714-8833)*
 
 ---
 

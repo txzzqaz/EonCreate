@@ -9,7 +9,12 @@ abstract: >-
 type: software
 license: Apache-2.0
 version: 0.1.0
-date-released: "2026-12-02"
+doi: "10.5281/zenodo.24772998"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24772998"
+    description: "Zenodo software archive for EonCreate v0.1.0-preprint"
+date-released: "2026-12-03"
 repository-code: "https://github.com/txzzqaz/EonCreate"
 url: "https://github.com/txzzqaz/EonCreate"
 keywords:
