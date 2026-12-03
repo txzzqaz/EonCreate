@@ -1,0 +1,480 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p25_hf_lifelong_saturation.py",
+    "device": "cuda",
+    "total_wall_s": 1727.4,
+    "params_per_sheet": 1981040
+  },
+  "saturation_summary": {
+    "total_corpora_ingested": 18,
+    "peak_sheets": 8,
+    "final_sheets": 8,
+    "peak_params": 15848320,
+    "final_params": 15848320,
+    "tail_8_births": 2,
+    "max_consecutive_no_growth_streak": 7,
+    "coalesce_events": [
+      {
+        "step": 17,
+        "absorbed_sheet": 8,
+        "into_host": 4,
+        "delta_bpb": -0.206
+      }
+    ],
+    "mean_18corpora_zero_id_bpb": 1.9927,
+    "mean_18corpora_zero_id_top1": 0.6019
+  },
+  "emergent_sheets": [
+    {
+      "sheet": "S0",
+      "n_corpora": 1,
+      "corpora": [
+        "local_tinystories"
+      ],
+      "ema_bpb": 1.315
+    },
+    {
+      "sheet": "S1",
+      "n_corpora": 2,
+      "corpora": [
+        "hf_python_25k",
+        "hf_codealpaca"
+      ],
+      "ema_bpb": 1.613
+    },
+    {
+      "sheet": "S2",
+      "n_corpora": 2,
+      "corpora": [
+        "local_zh_wiki",
+        "hf_alpaca_zh"
+      ],
+      "ema_bpb": 2.428
+    },
+    {
+      "sheet": "S3",
+      "n_corpora": 1,
+      "corpora": [
+        "hf_gsm8k_math"
+      ],
+      "ema_bpb": 1.487
+    },
+    {
+      "sheet": "S4",
+      "n_corpora": 7,
+      "corpora": [
+        "hf_wikitext103",
+        "hf_sciq_science",
+        "hf_alpaca_en",
+        "hf_cnn_news",
+        "hf_bbc_news",
+        "hf_squad_qa",
+        "hf_oasst1_chat"
+      ],
+      "ema_bpb": 2.144
+    },
+    {
+      "sheet": "S5",
+      "n_corpora": 1,
+      "corpora": [
+        "hf_ag_news"
+      ],
+      "ema_bpb": 2.077
+    },
+    {
+      "sheet": "S6",
+      "n_corpora": 2,
+      "corpora": [
+        "hf_imdb_reviews",
+        "hf_yelp_reviews"
+      ],
+      "ema_bpb": 1.992
+    },
+    {
+      "sheet": "S7",
+      "n_corpora": 2,
+      "corpora": [
+        "hf_20newsgroups",
+        "local_pg19_books"
+      ],
+      "ema_bpb": 2.453
+    }
+  ],
+  "trajectory": [
+    {
+      "step": 1,
+      "corpus": "local_tinystories",
+      "action": "BIRTH_INIT",
+      "probe_best_bpb": 8.0,
+      "probe_best_excess": 8.0,
+      "post_eval_bpb": 1.3153,
+      "post_eval_top1": 0.7241,
+      "n_sheets": 1,
+      "total_params": 1981040,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 56.6
+    },
+    {
+      "step": 2,
+      "corpus": "hf_python_25k",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 8.716,
+      "probe_best_excess": 7.4007,
+      "post_eval_bpb": 1.6544,
+      "post_eval_top1": 0.7087,
+      "n_sheets": 2,
+      "total_params": 3962080,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 58.9
+    },
+    {
+      "step": 3,
+      "corpus": "local_zh_wiki",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 20.4576,
+      "probe_best_excess": 19.1423,
+      "post_eval_bpb": 2.4643,
+      "post_eval_top1": 0.5135,
+      "n_sheets": 3,
+      "total_params": 5943120,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 63.3
+    },
+    {
+      "step": 4,
+      "corpus": "hf_gsm8k_math",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 4.6063,
+      "probe_best_excess": 2.9519,
+      "post_eval_bpb": 1.4871,
+      "post_eval_top1": 0.697,
+      "n_sheets": 4,
+      "total_params": 7924160,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 66.5
+    },
+    {
+      "step": 5,
+      "corpus": "hf_wikitext103",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 3.8594,
+      "probe_best_excess": 2.3722,
+      "post_eval_bpb": 2.1036,
+      "post_eval_top1": 0.5912,
+      "n_sheets": 5,
+      "total_params": 9905200,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 88.0
+    },
+    {
+      "step": 6,
+      "corpus": "hf_ag_news",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 3.1637,
+      "probe_best_excess": 1.0601,
+      "post_eval_bpb": 2.0769,
+      "post_eval_top1": 0.6018,
+      "n_sheets": 6,
+      "total_params": 11886240,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 98.1
+    },
+    {
+      "step": 7,
+      "corpus": "hf_sciq_science",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.8317,
+      "probe_best_excess": 0.7281,
+      "post_eval_bpb": 1.7371,
+      "post_eval_top1": 0.639,
+      "n_sheets": 6,
+      "total_params": 11886240,
+      "consecutive_no_growth": 1,
+      "coalesced": null,
+      "wall_s": 71.0
+    },
+    {
+      "step": 8,
+      "corpus": "hf_imdb_reviews",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 3.005,
+      "probe_best_excess": 1.0297,
+      "post_eval_bpb": 2.0425,
+      "post_eval_top1": 0.5945,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 110.2
+    },
+    {
+      "step": 9,
+      "corpus": "hf_alpaca_en",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.1988,
+      "probe_best_excess": 0.2235,
+      "post_eval_bpb": 1.814,
+      "post_eval_top1": 0.6304,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 1,
+      "coalesced": null,
+      "wall_s": 64.4
+    },
+    {
+      "step": 10,
+      "corpus": "hf_codealpaca",
+      "action": "ABSORB_INTO_S1",
+      "probe_best_bpb": 2.6022,
+      "probe_best_excess": 0.9477,
+      "post_eval_bpb": 1.5359,
+      "post_eval_top1": 0.717,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 2,
+      "coalesced": null,
+      "wall_s": 77.0
+    },
+    {
+      "step": 11,
+      "corpus": "hf_alpaca_zh",
+      "action": "ABSORB_INTO_S2",
+      "probe_best_bpb": 3.2291,
+      "probe_best_excess": 0.7649,
+      "post_eval_bpb": 2.3611,
+      "post_eval_top1": 0.5187,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 3,
+      "coalesced": null,
+      "wall_s": 79.1
+    },
+    {
+      "step": 12,
+      "corpus": "hf_cnn_news",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.3487,
+      "probe_best_excess": 0.4298,
+      "post_eval_bpb": 1.9977,
+      "post_eval_top1": 0.5899,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 4,
+      "coalesced": null,
+      "wall_s": 83.3
+    },
+    {
+      "step": 13,
+      "corpus": "hf_bbc_news",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.4342,
+      "probe_best_excess": 0.4878,
+      "post_eval_bpb": 1.9516,
+      "post_eval_top1": 0.5916,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 5,
+      "coalesced": null,
+      "wall_s": 81.4
+    },
+    {
+      "step": 14,
+      "corpus": "hf_yelp_reviews",
+      "action": "ABSORB_INTO_S6",
+      "probe_best_bpb": 2.5905,
+      "probe_best_excess": 0.548,
+      "post_eval_bpb": 1.8994,
+      "post_eval_top1": 0.6104,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 6,
+      "coalesced": null,
+      "wall_s": 85.7
+    },
+    {
+      "step": 15,
+      "corpus": "hf_squad_qa",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.1243,
+      "probe_best_excess": 0.1761,
+      "post_eval_bpb": 2.5081,
+      "post_eval_top1": 0.5884,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 7,
+      "coalesced": null,
+      "wall_s": 84.2
+    },
+    {
+      "step": 16,
+      "corpus": "hf_20newsgroups",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 2.9362,
+      "probe_best_excess": 0.9439,
+      "post_eval_bpb": 2.6365,
+      "post_eval_top1": 0.5145,
+      "n_sheets": 8,
+      "total_params": 15848320,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 131.3
+    },
+    {
+      "step": 17,
+      "corpus": "hf_oasst1_chat",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 3.3492,
+      "probe_best_excess": 1.3568,
+      "post_eval_bpb": 2.4342,
+      "post_eval_top1": 0.5272,
+      "n_sheets": 8,
+      "total_params": 15848320,
+      "consecutive_no_growth": 0,
+      "coalesced": {
+        "step": 17,
+        "absorbed_sheet": 8,
+        "into_host": 4,
+        "delta_bpb": -0.206
+      },
+      "wall_s": 92.4
+    },
+    {
+      "step": 18,
+      "corpus": "local_pg19_books",
+      "action": "ABSORB_INTO_S7",
+      "probe_best_bpb": 2.6273,
+      "probe_best_excess": -0.0092,
+      "post_eval_bpb": 2.1114,
+      "post_eval_top1": 0.5667,
+      "n_sheets": 8,
+      "total_params": 15848320,
+      "consecutive_no_growth": 1,
+      "coalesced": null,
+      "wall_s": 108.1
+    }
+  ],
+  "final_per_corpus_zero_id": {
+    "local_tinystories": {
+      "bpb": 1.2756,
+      "top1": 0.7255,
+      "routed_sheet": "S0",
+      "routed_weight": 0.7957
+    },
+    "hf_python_25k": {
+      "bpb": 1.1665,
+      "top1": 0.7809,
+      "routed_sheet": "S1",
+      "routed_weight": 0.959
+    },
+    "local_zh_wiki": {
+      "bpb": 2.4618,
+      "top1": 0.53,
+      "routed_sheet": "S2",
+      "routed_weight": 0.994
+    },
+    "hf_gsm8k_math": {
+      "bpb": 1.4523,
+      "top1": 0.697,
+      "routed_sheet": "S3",
+      "routed_weight": 0.8442
+    },
+    "hf_wikitext103": {
+      "bpb": 2.3499,
+      "top1": 0.5596,
+      "routed_sheet": "S4",
+      "routed_weight": 0.488
+    },
+    "hf_ag_news": {
+      "bpb": 1.9638,
+      "top1": 0.6139,
+      "routed_sheet": "S5",
+      "routed_weight": 0.7098
+    },
+    "hf_sciq_science": {
+      "bpb": 2.0008,
+      "top1": 0.5922,
+      "routed_sheet": "S4",
+      "routed_weight": 0.5481
+    },
+    "hf_imdb_reviews": {
+      "bpb": 2.0719,
+      "top1": 0.5799,
+      "routed_sheet": "S6",
+      "routed_weight": 0.5555
+    },
+    "hf_alpaca_en": {
+      "bpb": 1.8454,
+      "top1": 0.6244,
+      "routed_sheet": "S4",
+      "routed_weight": 0.3743
+    },
+    "hf_codealpaca": {
+      "bpb": 1.4654,
+      "top1": 0.7226,
+      "routed_sheet": "S1",
+      "routed_weight": 0.8702
+    },
+    "hf_alpaca_zh": {
+      "bpb": 2.3064,
+      "top1": 0.5266,
+      "routed_sheet": "S2",
+      "routed_weight": 0.9956
+    },
+    "hf_cnn_news": {
+      "bpb": 2.1017,
+      "top1": 0.5699,
+      "routed_sheet": "S4",
+      "routed_weight": 0.2969
+    },
+    "hf_bbc_news": {
+      "bpb": 2.2102,
+      "top1": 0.5531,
+      "routed_sheet": "S4",
+      "routed_weight": 0.4235
+    },
+    "hf_yelp_reviews": {
+      "bpb": 1.8879,
+      "top1": 0.6114,
+      "routed_sheet": "S6",
+      "routed_weight": 0.6536
+    },
+    "hf_squad_qa": {
+      "bpb": 2.3407,
+      "top1": 0.5446,
+      "routed_sheet": "S4",
+      "routed_weight": 0.5145
+    },
+    "hf_20newsgroups": {
+      "bpb": 2.6339,
+      "top1": 0.5039,
+      "routed_sheet": "S7",
+      "routed_weight": 0.5158
+    },
+    "hf_oasst1_chat": {
+      "bpb": 2.3802,
+      "top1": 0.5041,
+      "routed_sheet": "S4",
+      "routed_weight": 0.5503
+    },
+    "local_pg19_books": {
+      "bpb": 1.9536,
+      "top1": 0.5939,
+      "routed_sheet": "S7",
+      "routed_weight": 0.5242
+    }
+  },
+  "verdict": {
+    "parameter_count_saturated_zero_births_in_final_8_corpora": false,
+    "longest_zero_growth_streak_at_least_8_corpora": false,
+    "sublinear_compression_18_corpora_in_at_most_5_sheets": false,
+    "strong_global_zero_id_bpb_across_all_18_corpora": true,
+    "mean_zero_id_top1_over_60pct": true,
+    "ALL_PASS": false
+  }
+}

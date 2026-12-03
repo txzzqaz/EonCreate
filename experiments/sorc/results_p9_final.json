@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p9_final.py",
+    "B_dim": 8,
+    "M": 256,
+    "vocab_size": 48,
+    "wall": 109.1634271144867
+  },
+  "trivial_baselines": {
+    "lorenz63_persistence_mse": 0.0019891573941510456,
+    "tinystories_unigram_top1": 0.1903650608434739,
+    "tinystories_bigram_top1": 0.30655109184864143
+  },
+  "dedicated_physics": {
+    "phys_1step_mse": 2.162335004321145e-08,
+    "phys_roll25_mse": 5.8604866761716976e-05,
+    "energy_x": 0.16876948203320025,
+    "energy_v": 0.05274158398464545
+  },
+  "dedicated_text": {
+    "text_embed_mse": 0.15315331606727478,
+    "text_top1_acc": 0.3854890659433802,
+    "text_top5_acc": 0.5867096117986099,
+    "energy_x": 0.14141636324534923,
+    "energy_v": 0.045711657689018075
+  },
+  "single_model_P_then_T": {
+    "phys_before": {
+      "phys_1step_mse": 2.162335004321145e-08,
+      "phys_roll25_mse": 5.8604866761716976e-05,
+      "energy_x": 0.16876948203320025,
+      "energy_v": 0.05274158398464545
+    },
+    "phys_after": {
+      "phys_1step_mse": 4.8255363337283896e-05,
+      "phys_roll25_mse": 595.6055610560205,
+      "energy_x": 0.16876948203320025,
+      "energy_v": 0.05274158398464545
+    },
+    "text_after": {
+      "text_embed_mse": 0.16368261054341696,
+      "text_top1_acc": 0.31157823359891507,
+      "text_top5_acc": 0.5161891846075606,
+      "energy_x": 0.14141636324534923,
+      "energy_v": 0.045711657689018075
+    }
+  },
+  "single_model_T_then_P": {
+    "text_before": {
+      "text_embed_mse": 0.15315331606727478,
+      "text_top1_acc": 0.3854890659433802,
+      "text_top5_acc": 0.5867096117986099,
+      "energy_x": 0.14141636324534923,
+      "energy_v": 0.045711657689018075
+    },
+    "text_after": {
+      "text_embed_mse": 0.16296000900293572,
+      "text_top1_acc": 0.3200542464824547,
+      "text_top5_acc": 0.5187319884726225,
+      "energy_x": 0.14141636324534923,
+      "energy_v": 0.045711657689018075
+    },
+    "phys_after": {
+      "phys_1step_mse": 6.320454467426786e-05,
+      "phys_roll25_mse": 658.8975364768588,
+      "energy_x": 0.16876948203320025,
+      "energy_v": 0.05274158398464545
+    }
+  },
+  "ablation_unweighted_rls": {
+    "phys_after": {
+      "phys_1step_mse": 0.005995912277965203,
+      "phys_roll25_mse": 148.70837851682245,
+      "energy_x": 0.16876948203320025,
+      "energy_v": 0.05274158398464545
+    },
+    "text_after": {
+      "text_embed_mse": 0.1543903910937867,
+      "text_top1_acc": 0.36006102729276146,
+      "text_top5_acc": 0.5772164773690456,
+      "energy_x": 0.14141636324534923,
+      "energy_v": 0.045711657689018075
+    }
+  },
+  "ablation_nlms": {
+    "phys_after": {
+      "phys_1step_mse": 0.49649389567200325,
+      "phys_roll25_mse": 0.4400611692572473,
+      "energy_x": 0.16876948203320025,
+      "energy_v": 0.05274158398464545
+    },
+    "text_after": {
+      "text_embed_mse": 0.18817998741232989,
+      "text_top1_acc": 0.20003390405153415,
+      "text_top5_acc": 0.44041362942871676,
+      "energy_x": 0.14141636324534923,
+      "energy_v": 0.045711657689018075
+    }
+  },
+  "verdict": {
+    "phase_space_spontaneously_separates_smooth_vs_impulsive": false,
+    "single_PT_physics_retains_100x_better_than_persistence": false,
+    "single_PT_physics_roll25_stable_below_0.01": false,
+    "single_PT_text_beats_bigram": true,
+    "single_PT_beats_unweighted_rls_on_physics_by_100x": true,
+    "single_TP_also_retains_both_domains": false,
+    "ALL_PASS": false
+  }
+}

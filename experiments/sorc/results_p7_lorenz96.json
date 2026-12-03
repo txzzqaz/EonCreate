@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p7_lorenz96.py",
+    "wall": 106.21752953529358
+  },
+  "reference_U94_reservoir_D10": {
+    "teacher_forced_mse": 0.052,
+    "median_horizon": 1.0
+  },
+  "reference_U96_reservoir_local_D10": {
+    "teacher_forced_mse": 0.144,
+    "median_horizon": 1.0
+  },
+  "reference_U97_direct_delay_D10": {
+    "teacher_forced_mse": 2.97e-05,
+    "median_horizon": 9.0
+  },
+  "D10": {
+    "D": 10,
+    "M": 64,
+    "sorc_local_nlms": {
+      "teacher_forced_mse": 0.0034422458311409465,
+      "median_horizon": 2.0,
+      "mean_horizon": 2.5,
+      "mse_at": {
+        "1": 0.0030004509571436937,
+        "5": 0.07545842808609776,
+        "10": 0.29147744382538027,
+        "20": 0.9116087990314502,
+        "50": 2.3789528685329446,
+        "100": 6.620152559755542
+      }
+    },
+    "sorc_local_rls": {
+      "teacher_forced_mse": 0.0010710574018224295,
+      "median_horizon": 4.0,
+      "mean_horizon": 4.2,
+      "mse_at": {
+        "1": 0.000977845164896214,
+        "5": 0.02972853910399009,
+        "10": 0.13853557380673232,
+        "20": 0.645027673645973,
+        "50": 11.794566921496473,
+        "100": 168.03074061689082
+      }
+    }
+  },
+  "D20": {
+    "D": 20,
+    "M": 64,
+    "sorc_local_nlms": {
+      "teacher_forced_mse": 0.0029533912056471565,
+      "median_horizon": 2.0,
+      "mean_horizon": 2.24,
+      "mse_at": {
+        "1": 0.0031133548340860234,
+        "5": 0.08183209517296955,
+        "10": 0.32957723195607885,
+        "20": 1.1003442710250786,
+        "50": 3.4276254485102493,
+        "100": 24.152263019020246
+      }
+    },
+    "sorc_local_rls": {
+      "teacher_forced_mse": 0.0008375590477710238,
+      "median_horizon": 4.0,
+      "mean_horizon": 4.02,
+      "mse_at": {
+        "1": 0.0009001118376767523,
+        "5": 0.028519362032968187,
+        "10": 0.1403082108698464,
+        "20": 0.6823783693003179,
+        "50": 13.26626484225078,
+        "100": 137.17114425120545
+      }
+    }
+  },
+  "verdict": {
+    "D10_beats_U94_reservoir_by_orders_of_magnitude": false,
+    "D10_beats_U97_direct_delay_horizon_9": false,
+    "D10_nlms_also_beats_U94_reservoir": false,
+    "D20_scales_without_collapse": false,
+    "ALL_PASS": false
+  }
+}

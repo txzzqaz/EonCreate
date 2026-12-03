@@ -1,0 +1,27 @@
+EonCreate — Self-Organizing Spatiotemporal Continuum (SORC / UHCT)
+Copyright 2026 txzzqaz
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Scope of the licenses in this repository:
+  * Code (src/, scripts/, tests/, experiments/, tools/, dotnet/): Apache-2.0
+  * Documentation and paper drafts (docs/, README.md, *.md): CC BY 4.0 (see docs/LICENSE)
+  * Model weights and corpora: NOT distributed in this repository.
+    See DATA_AND_MODELS.md for their provenance and licenses.
+
+This distribution contains or is derived from the following third-party works:
+
+  * PyTorch            — Copyright (c) Meta Platforms, Inc. and affiliates. BSD-3-Clause
+  * NumPy              — Copyright (c) NumPy Developers. BSD-3-Clause
+  * SciPy              — Copyright (c) SciPy Developers. BSD-3-Clause
+                         (bundles OpenBLAS / LAPACK)
+  * scikit-learn       — Copyright (c) The scikit-learn developers. BSD-3-Clause
+  * HuggingFace        — transformers / tokenizers / huggingface-hub. Apache-2.0
+  * Qwen2.5-0.5B-Instruct — Copyright 2024 Alibaba Cloud. Apache-2.0.
+                         Used only as a distillation teacher for the P27 checkpoint;
+                         its weights are not redistributed in this repository.
+
+Full texts, versions and provenance: THIRD_PARTY_NOTICES.md.
+
+"EonCreate", "SORC" and "UHCT" are trademarks of txzzqaz.
+See TRADEMARK.md before using them in a product name or publication title.

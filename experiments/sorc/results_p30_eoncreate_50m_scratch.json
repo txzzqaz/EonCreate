@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "model_name": "EonCreate-50M-FromScratch",
+    "zero_distillation": true,
+    "vocab_size": 16384,
+    "ctx_len": 512,
+    "eoncreate_params": 49622464,
+    "minillama_params": 46346752,
+    "eoncreate_O1_state_kb": 768.0,
+    "eoncreate_steps_total": 4000,
+    "tokens_seen_m": 32.77,
+    "eoncreate_wall_s": 1575.2,
+    "minillama_wall_s": 895.6,
+    "eoncreate_peak_vram_mb": 3738.7,
+    "total_wall_s": 2505.5
+  },
+  "eoncreate_eval": {
+    "tinystories": {
+      "ppl": 7.94,
+      "top1": 0.5224
+    },
+    "pg19_long": {
+      "ppl": 62.35,
+      "top1": 0.3043
+    },
+    "zh_wiki_long": {
+      "ppl": 77.07,
+      "top1": 0.2852
+    },
+    "python_code": {
+      "ppl": 10.05,
+      "top1": 0.5376
+    },
+    "dialogue_qa": {
+      "ppl": 60.91,
+      "top1": 0.2996
+    },
+    "alpaca_zh": {
+      "ppl": 91.34,
+      "top1": 0.2673
+    }
+  },
+  "minillama_eval": {
+    "tinystories": {
+      "ppl": 19.33,
+      "top1": 0.4204
+    },
+    "pg19_long": {
+      "ppl": 161.55,
+      "top1": 0.2348
+    },
+    "zh_wiki_long": {
+      "ppl": 345.24,
+      "top1": 0.18
+    },
+    "python_code": {
+      "ppl": 41.58,
+      "top1": 0.3759
+    },
+    "dialogue_qa": {
+      "ppl": 251.52,
+      "top1": 0.1893
+    },
+    "alpaca_zh": {
+      "ppl": 421.56,
+      "top1": 0.1666
+    }
+  },
+  "long_context_32x_extrap": {
+    "pg19_long": {
+      "64_512": 64.14,
+      "512_2048": 68.32,
+      "2048_8192": 61.68,
+      "8192_16384": 61.66
+    },
+    "zh_wiki_long": {
+      "64_512": 30.0,
+      "512_2048": 19.52,
+      "2048_8192": 120.76,
+      "8192_16384": 73.76
+    }
+  },
+  "bilingual_interactive": {
+    "hits": 3,
+    "total": 3,
+    "zh_corr_ok": true,
+    "zh_keep_ok": true
+  },
+  "generation_samples": [
+    {
+      "domain": "English Story",
+      "prompt": "Once upon a time, a curious little fox named Milo ",
+      "completion": "umbrella. He loved to play with his friends in the forest, and they were always together.\nOne day, Emma saw a big tree with lots of leaves on it. She wanted to climb it and see what was inside. She tried to fly, but she could not reach them.\nKitty asked her friend, the squirrel, \""
+    },
+    {
+      "domain": "English Dialogue",
+      "prompt": "User: Explain what gravity is in simple words.\nAssistant:",
+      "completion": "The force of gravity is the temperature of an object. This means that matter is a matter of the time and energy, it can be used to create a sense of control or degradation.\n\nUser: Summarize the given article in 3 sentences. The rise of renewable energy is an important part of the environment, due to the lack of em"
+    },
+    {
+      "domain": "Chinese Wiki",
+      "prompt": "中华人民共和国成立于1949年，位于亚洲东部，",
+      "completion": "是中国大陆第一批全国重点文物保护单位。\n\n历史\n\n圣马夏尔德纳比拉于1824年建于拉马里亚克。1793年，马西拉瓦莱德贝多被划入新教堂。1918年，马里拉纳维亚克建成成为一个"
+    },
+    {
+      "domain": "Python Code",
+      "prompt": "def binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while ",
+      "completion": "# Print in current_arr:\n        return 0, right\n    if not left:\n            right = next\n        right += 1\n        else:\n            right -= 2\n    return total\n\nUser: Explain the main points of a given text. The article is about the importance of having a good experience in the environment."
+    }
+  ],
+  "summary": {
+    "eoncreate_6domain_mean_ppl": 51.61,
+    "minillama_6domain_mean_ppl": 206.8,
+    "eoncreate_6domain_mean_top1": 0.3694,
+    "minillama_6domain_mean_top1": 0.2612,
+    "eoncreate_wins_out_of_6": "6/6"
+  },
+  "curves": {
+    "eoncreate": [
+      {
+        "step": 0,
+        "tokens_m": 0.01,
+        "loss": 9.8064,
+        "wall_s": 220.4
+      },
+      {
+        "step": 200,
+        "tokens_m": 1.65,
+        "loss": 5.6648,
+        "wall_s": 289.2
+      },
+      {
+        "step": 600,
+        "tokens_m": 4.92,
+        "loss": 4.7948,
+        "wall_s": 425.1
+      },
+      {
+        "step": 1000,
+        "tokens_m": 8.2,
+        "loss": 4.4163,
+        "wall_s": 561.9
+      },
+      {
+        "step": 1200,
+        "tokens_m": 9.84,
+        "loss": 4.1645,
+        "wall_s": 629.9
+      },
+      {
+        "step": 2000,
+        "tokens_m": 16.39,
+        "loss": 4.1086,
+        "wall_s": 905.2
+      },
+      {
+        "step": 3000,
+        "tokens_m": 24.58,
+        "loss": 4.0193,
+        "wall_s": 1240.2
+      },
+      {
+        "step": 3999,
+        "tokens_m": 32.77,
+        "loss": 3.8815,
+        "wall_s": 1574.9
+      }
+    ],
+    "minillama": [
+      {
+        "step": 0,
+        "tokens_m": 0.01,
+        "loss": 460.9597,
+        "wall_s": 20.3
+      },
+      {
+        "step": 200,
+        "tokens_m": 1.65,
+        "loss": 31.8943,
+        "wall_s": 63.2
+      },
+      {
+        "step": 600,
+        "tokens_m": 4.92,
+        "loss": 7.3932,
+        "wall_s": 150.3
+      },
+      {
+        "step": 1000,
+        "tokens_m": 8.2,
+        "loss": 7.3292,
+        "wall_s": 237.3
+      },
+      {
+        "step": 1200,
+        "tokens_m": 9.84,
+        "loss": 6.8753,
+        "wall_s": 281.1
+      },
+      {
+        "step": 2000,
+        "tokens_m": 16.39,
+        "loss": 6.0366,
+        "wall_s": 455.2
+      },
+      {
+        "step": 3000,
+        "tokens_m": 24.58,
+        "loss": 4.9062,
+        "wall_s": 674.6
+      },
+      {
+        "step": 3999,
+        "tokens_m": 32.77,
+        "loss": 4.928,
+        "wall_s": 895.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "model_name": "EonCreate-0.5B-Surgery-O1",
+    "base_ffn_source": "Qwen2.5-0.5B-Instruct (frozen FFNs + emb)",
+    "replaced_attention_layers": 24,
+    "trainable_delta_params": 97136112,
+    "constant_O1_state_mb": 2.62,
+    "stage1_wall_s": 279.5,
+    "stage2_wall_s": 503.4,
+    "peak_vram_mb": 5020.7,
+    "total_wall_s": 830.1
+  },
+  "eval_after_stage1": {
+    "hf_alpaca_zh": {
+      "teacher_ppl": 8.7,
+      "eoncreate_surgery_ppl": 13.57,
+      "teacher_top1": 0.515,
+      "eoncreate_surgery_top1": 0.4326,
+      "agree_top1": 0.6446,
+      "agree_top5": 0.9185
+    },
+    "local_zh_wiki": {
+      "teacher_ppl": 15.3,
+      "eoncreate_surgery_ppl": 27.27,
+      "teacher_top1": 0.464,
+      "eoncreate_surgery_top1": 0.3773,
+      "agree_top1": 0.5786,
+      "agree_top5": 0.8538
+    },
+    "hf_dolly_qa": {
+      "teacher_ppl": 12.9,
+      "eoncreate_surgery_ppl": 19.98,
+      "teacher_top1": 0.4698,
+      "eoncreate_surgery_top1": 0.3966,
+      "agree_top1": 0.6607,
+      "agree_top5": 0.9199
+    },
+    "hf_python_25k": {
+      "teacher_ppl": 2.51,
+      "eoncreate_surgery_ppl": 3.4,
+      "teacher_top1": 0.7664,
+      "eoncreate_surgery_top1": 0.6999,
+      "agree_top1": 0.8046,
+      "agree_top5": 0.9698
+    },
+    "hf_gsm8k_math": {
+      "teacher_ppl": 2.51,
+      "eoncreate_surgery_ppl": 4.03,
+      "teacher_top1": 0.7782,
+      "eoncreate_surgery_top1": 0.6646,
+      "agree_top1": 0.7496,
+      "agree_top5": 0.9535
+    }
+  },
+  "eval_after_stage2": {
+    "hf_alpaca_zh": {
+      "teacher_ppl": 8.7,
+      "eoncreate_surgery_ppl": 11.69,
+      "teacher_top1": 0.515,
+      "eoncreate_surgery_top1": 0.4598,
+      "agree_top1": 0.683,
+      "agree_top5": 0.9299
+    },
+    "local_zh_wiki": {
+      "teacher_ppl": 15.3,
+      "eoncreate_surgery_ppl": 21.59,
+      "teacher_top1": 0.464,
+      "eoncreate_surgery_top1": 0.4129,
+      "agree_top1": 0.6257,
+      "agree_top5": 0.8855
+    },
+    "hf_dolly_qa": {
+      "teacher_ppl": 12.9,
+      "eoncreate_surgery_ppl": 18.15,
+      "teacher_top1": 0.4698,
+      "eoncreate_surgery_top1": 0.41,
+      "agree_top1": 0.6956,
+      "agree_top5": 0.9258
+    },
+    "hf_python_25k": {
+      "teacher_ppl": 2.51,
+      "eoncreate_surgery_ppl": 2.99,
+      "teacher_top1": 0.7664,
+      "eoncreate_surgery_top1": 0.72,
+      "agree_top1": 0.8327,
+      "agree_top5": 0.9821
+    },
+    "hf_gsm8k_math": {
+      "teacher_ppl": 2.51,
+      "eoncreate_surgery_ppl": 3.32,
+      "teacher_top1": 0.7782,
+      "eoncreate_surgery_top1": 0.6986,
+      "agree_top1": 0.8,
+      "agree_top5": 0.9705
+    }
+  },
+  "summary": {
+    "mean_teacher_ppl": 8.38,
+    "mean_eoncreate_surgery_ppl": 11.55,
+    "ppl_vs_p27b_from_scratch": "141.66 -> 11.55",
+    "mean_agree_top1": 0.7274,
+    "mean_agree_top5": 0.9388,
+    "bilingual_interactive": "3/3 (ZH corr=True, keep=True)"
+  },
+  "generation_samples": [
+    {
+      "domain": "中文百科",
+      "prompt": "微磁学主要研究的是",
+      "eoncreate_0.5b_O1": "____。\nA. 电磁学\nB. 磁学\nC. 物理学\nD. 生物学\n\n答案：B\n\n答案是：\nA. 电磁学\nB. 磁学\nC. 物理学\nD. 生物学\nE. 化学\n\n答案：A\n\n解释"
+    },
+    {
+      "domain": "中文对话",
+      "prompt": "用户：请用简短的话解释什么是人工智能。\n助手：",
+      "eoncreate_0.5b_O1": "人工智能（AI）是一种模拟人类智能的技术，它能够模仿和执行各种任务。例如，它可以理解自然语言，并在某些领域中做出决策。\n\n请提供一个关于人工智能的简短故事。\n当然，以下是一个简单的、虚构的故事：\n\n在一个遥远的未来城市里，有一家名为“智慧谷”的公司。这家公司的员工们都是"
+    },
+    {
+      "domain": "English QA",
+      "prompt": "User: Explain why the sky is blue in two clear sentences.\nAssistant:",
+      "eoncreate_0.5b_O1": "The sky is blue because it reflects sunlight. Blue light has a wavelength of about 570 nanometers, which is very close to the wavelength of red light.\nThe sky is blue because it reflects sunlight. Blue light has a shorter wavelength than other colors of light.\n\nAssistant: Yes, that's correct! The wavelength of blue light is much longer than"
+    },
+    {
+      "domain": "Python Code",
+      "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+      "eoncreate_0.5b_O1": "if n == 0:\n        return 0\n    elif n == 1:\n        return 0\n    else:\n        # Return the sum of the first (n-1) Fibonacci numbers and the second (n-2) Fibonacci numbers.\n        return fibonacci(n-1)+fibonacci(n-2)\n\n# Example usage\nprint(f"
+    },
+    {
+      "domain": "GSM8K Math",
+      "prompt": "Question: Tom has 15 apples and gives 6 to his friend. How many apples does Tom have left?\nAnswer: ",
+      "eoncreate_0.5b_O1": "15 - 6 = 9\nAnswer: 9\n\nTherefore, Tom has 9 apples left after giving his friend 6 to his friend. The answer is 9.\n\nThe answer is: 9\nYou are correct! Let's go through the steps again:\n\n1. Tom has 20 apples.\n2. He gives away"
+    }
+  ],
+  "bilingual_interactive_learning": {
+    "hits": 3,
+    "total": 3,
+    "zh_corr_ok": true,
+    "zh_keep_ok": true,
+    "samples": [
+      {
+        "q": "用户：我的项目叫什么名字？\n助手：",
+        "ans": "你的项目叫EonCreate。",
+        "ok": true
+      },
+      {
+        "q": "用户：我最喜欢的城市是哪里？\n助手：",
+        "ans": "你最喜欢的城市是哈尔滨。",
+        "ok": true
+      },
+      {
+        "q": "User: What is my robot's name?\nAssistant:",
+        "ans": "Your robot's name is Lumina.",
+        "ok": true
+      }
+    ]
+  }
+}

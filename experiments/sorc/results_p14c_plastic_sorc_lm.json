@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p14c_plastic_sorc_lm.py",
+    "device": "cuda",
+    "wall": 170.52415585517883
+  },
+  "tinystories": {
+    "vocab_size": 69,
+    "ngrams": {
+      "unigram": {
+        "bpb": 4.431960424143735,
+        "top1": 0.1881594079703985
+      },
+      "bigram": {
+        "bpb": 3.2871394894232657,
+        "top1": 0.31271563578178907
+      },
+      "4gram_interp": {
+        "bpb": 1.8414958930832406,
+        "top1": 0.6037405610841626
+      }
+    },
+    "plastic_sorc_no_wave": {
+      "bpb": 1.725800384121329,
+      "top1": 0.6414392683049399,
+      "top5": 0.8948188351173426,
+      "wall_s": 6.453456163406372
+    },
+    "plastic_sorc_wave": {
+      "bpb": 1.7032243220200587,
+      "top1": 0.6431981506608372,
+      "top5": 0.8952208653701191,
+      "wall_s": 51.953444957733154
+    },
+    "gru128_bptt": {
+      "bpb": 1.7487696409244393,
+      "top1": 0.6379215121269226,
+      "top5": 0.8904467225074768,
+      "wall_s": 0.38221120834350586
+    }
+  },
+  "python_code": {
+    "vocab_size": 80,
+    "ngrams": {
+      "unigram": {
+        "bpb": 4.622650337936873,
+        "top1": 0.25571278563928196
+      },
+      "bigram": {
+        "bpb": 3.605651887627394,
+        "top1": 0.3410670533526676
+      },
+      "4gram_interp": {
+        "bpb": 2.2099577127334333,
+        "top1": 0.6157923688553283
+      }
+    },
+    "plastic_sorc_no_wave": {
+      "bpb": 1.9825790820496405,
+      "top1": 0.6396301321674456,
+      "top5": 0.8662746871702096,
+      "bracket_close_acc": 0.948076923076923,
+      "bracket_close_n": 520,
+      "wall_s": 6.220769166946411
+    },
+    "plastic_sorc_wave": {
+      "bpb": 1.9426827987351873,
+      "top1": 0.6455600783958992,
+      "top5": 0.8671290014573597,
+      "bracket_close_acc": 0.9538461538461539,
+      "bracket_close_n": 520,
+      "wall_s": 63.40115666389465,
+      "bracket_velocities": {
+        "(": -0.404,
+        ")": 0.245,
+        "[": -0.147,
+        "]": 0.12,
+        "{": -0.243,
+        "}": 0.006
+      }
+    },
+    "gru128_bptt": {
+      "bpb": 2.0300912939691838,
+      "top1": 0.6360620856285095,
+      "top5": 0.8538619875907898,
+      "wall_s": 0.44367504119873047,
+      "bracket_close_acc": 0.9538461565971375
+    }
+  },
+  "verdict": {
+    "tinystories_beats_4gram_bpb_with_zero_bptt": true,
+    "python_beats_4gram_bpb_with_zero_bptt": true,
+    "python_beats_gru128_bpb_with_zero_bptt": true,
+    "python_bracket_closing_over_96pct_beats_gru": false,
+    "wave_synergy_improves_both_corpora": true
+  }
+}

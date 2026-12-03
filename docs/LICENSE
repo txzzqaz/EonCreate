@@ -1,0 +1,28 @@
+Documentation license
+=====================
+
+All documentation in this directory — design notes (docs/*.md), architecture
+specifications, stage reports (docs/reviews/*.md) and the paper draft
+(docs/paper/*.md) — is licensed under the
+
+    Creative Commons Attribution 4.0 International License (SPDX: CC-BY-4.0)
+
+    https://creativecommons.org/licenses/by/4.0/
+
+You are free to share (copy and redistribute in any medium or format) and adapt
+(remix, transform, build upon) this material for any purpose, including
+commercially, provided that you give appropriate credit, provide a link to the
+license, and indicate whether changes were made.
+
+Suggested attribution:
+
+    EonCreate (SORC/UHCT) technical documentation, COPYRIGHT_HOLDER, 2026.
+    Licensed under CC BY 4.0.
+
+Note: the full legal code is not vendored here to keep the repository small.
+The canonical text is the URL above; `LICENSES/CC-BY-4.0.txt` may be generated
+with `curl -fsSL https://creativecommons.org/licenses/by/4.0/legalcode.txt`.
+
+Code in this repository is licensed under Apache-2.0 (see ../LICENSE), NOT
+under CC BY 4.0. If a file contains both code and prose, the code is Apache-2.0
+and the prose is CC BY 4.0.

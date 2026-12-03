@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p24_self_expansion_and_convergence.py",
+    "device": "cuda",
+    "wall_s": 97.2
+  },
+  "expA_inverted_U_unification": {
+    "curve": [
+      {
+        "phase": "1_explore_patchA",
+        "n_blocks": 1,
+        "active_params": 1544,
+        "effective_df": 98.6,
+        "global_test_mse": 0.0030334897381223682
+      },
+      {
+        "phase": "2_expand_patchB",
+        "n_blocks": 2,
+        "active_params": 3088,
+        "effective_df": 191.8,
+        "global_test_mse": 1.3539774628927738e-05,
+        "ood_surprise_ratio": 5320.7
+      },
+      {
+        "phase": "3_expand_patchC_peak",
+        "n_blocks": 3,
+        "active_params": 4632,
+        "effective_df": 240.2,
+        "global_test_mse": 8.874186011836527e-06,
+        "ood_surprise_ratio": 1426.7
+      },
+      {
+        "phase": "4_coalesce_to_2blk",
+        "n_blocks": 2,
+        "active_params": 3088,
+        "effective_df": 183.8,
+        "global_test_mse": 7.61402450857834e-06
+      },
+      {
+        "phase": "4_coalesce_to_1blk",
+        "n_blocks": 1,
+        "active_params": 1544,
+        "effective_df": 140.4,
+        "global_test_mse": 7.512973285937517e-06
+      },
+      {
+        "phase": "5_spectral_rank_self_compress",
+        "n_blocks": 1,
+        "effective_rank": 3,
+        "active_params": 603,
+        "effective_df": 140.4,
+        "global_test_mse": 7.5129732890398045e-06
+      }
+    ],
+    "coalesce_steps": [
+      {
+        "merged_pair": [
+          0,
+          1
+        ],
+        "remaining_blocks": 2,
+        "bic_gain": 1895.4,
+        "delta_occam": 1895.4,
+        "delta_nll": 0.0,
+        "effective_df": 183.8,
+        "global_test_mse": 7.61402450857834e-06
+      },
+      {
+        "merged_pair": [
+          0,
+          1
+        ],
+        "remaining_blocks": 1,
+        "bic_gain": 1485.2,
+        "delta_occam": 1485.2,
+        "delta_nll": 0.0,
+        "effective_df": 140.4,
+        "global_test_mse": 7.512973285937517e-06
+      }
+    ],
+    "peak_blocks": 3,
+    "final_blocks": 1,
+    "peak_params": 4632,
+    "final_params": 603,
+    "total_self_convergence_ratio": 7.68,
+    "discovered_intrinsic_rank": 3,
+    "mse_at_peak_3blocks": 8.874186011836527e-06,
+    "mse_after_coalesce_1block": 7.512973285937517e-06,
+    "mse_after_spectral_compress": 7.5129732890398045e-06
+  },
+  "expB_anti_false_merge": {
+    "should_coalesce": false,
+    "bic_gain": -61270.4,
+    "delta_occam": 3371.3,
+    "delta_nll": 64641.7,
+    "mse_separate": 2.50460285309773e-07,
+    "mse_merged": 4.242773179675499e-06
+  },
+  "expC_neuralmag_self_convergence": {
+    "peak_3blocks_params": 30348,
+    "final_1block_params": 10116,
+    "peak_3blocks_df": 3918.8,
+    "final_1block_df": 1485.3,
+    "step1_128_256_should_coalesce": true,
+    "step1_bic_gain": 50765.9,
+    "step2_plus_512_should_coalesce": true,
+    "step2_bic_gain": 56788.4,
+    "silo_128_alone_test_relL2_pct": 5.72,
+    "unified_1block_test_relL2_pct": 2.26,
+    "unified_1block_test_mae_oe": 4.48,
+    "unified_1block_med_worst_oe": 132.5
+  },
+  "verdict": {
+    "expA_inverted_U_expands_1_to_3_then_coalesces_back_to_1": true,
+    "expA_coalesced_1block_beats_fragmented_3blocks_on_global_test": true,
+    "expA_spectral_compression_discovers_exact_intrinsic_rank_3": true,
+    "expA_total_self_convergence_over_6x_from_peak": true,
+    "expB_strictly_refuses_false_merge_of_distinct_laws_L63_vs_Rossler": true,
+    "expC_neuralmag_3res_blocks_coalesce_to_1_unified_maxwell_law": true,
+    "ALL_PASS": true
+  }
+}

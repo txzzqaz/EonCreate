@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p23_real_language_interactive.py",
+    "device": "cuda",
+    "total_wall_s": 568.4
+  },
+  "scale_comparison": {
+    "transformer_12m": {
+      "params": 12194688,
+      "wall_s": 150.6,
+      "story": {
+        "ppl": 11.02,
+        "bpb": 0.9877,
+        "top1": 0.4868
+      },
+      "dialogue": {
+        "ppl": 82.08,
+        "bpb": 1.9629,
+        "top1": 0.285
+      }
+    },
+    "uhct_12m": {
+      "params": 13128192,
+      "wall_s": 365.9,
+      "story": {
+        "ppl": 9.46,
+        "bpb": 0.9249,
+        "top1": 0.508
+      },
+      "dialogue": {
+        "ppl": 69.88,
+        "bpb": 1.8912,
+        "top1": 0.3122
+      }
+    }
+  },
+  "generation_samples": [
+    {
+      "prompt": "Once upon a time, a curious little fox named Milo",
+      "completion": ". Ellie loved to play with the other animals and the little boy, but he was very happy. He could not find the boy anyway.\nOne day, Mr. Hoot saw a big, friendly dog named Jazz. Jazz was sad"
+    },
+    {
+      "prompt": "User: Why is the sky blue?\nAssistant:",
+      "completion": "The best way to make a difference is to use a large number of data that can be used to identify potential solutions to the development of the data. It is usually used to develop the data, such as machine-based, the use of the data, the data is increasing."
+    },
+    {
+      "prompt": "User: Write a short friendly greeting to a student learning physics.\nAssistant:",
+      "completion": "The first step in the world is to create a comprehensive station that is a methane, which is used to describe the bassisting. It is more a great way to get the best time to get from the number of people's most popular"
+    }
+  ],
+  "interactive_learning": {
+    "base_fluency_before": {
+      "ppl": 69.88,
+      "bpb": 1.8912,
+      "top1": 0.3122
+    },
+    "fluency_after_teach": {
+      "ppl": 69.87,
+      "bpb": 1.8912,
+      "top1": 0.3122
+    },
+    "fluency_after_correction": {
+      "ppl": 69.87,
+      "bpb": 1.8912,
+      "top1": 0.3122
+    },
+    "pre_teach_hits": 0,
+    "post_teach_cross_session_hits": 6,
+    "teach_total_ms": 1312.2,
+    "mean_entropy_before": 4.702,
+    "mean_entropy_after": 0.985,
+    "mean_leverage_before": 600.0,
+    "mean_leverage_after": 0.313,
+    "correction_hits": 2,
+    "unchanged_retained_hits": 4,
+    "active_curiosity_triggered_on_untaught": true,
+    "active_curiosity_answers_taught": true,
+    "post_teach_samples": [
+      {
+        "q": "What is my dog's name?",
+        "gold": "Your dog's name is Pixel.",
+        "gen": "Your dog's name is Pixel.",
+        "entropy": 2.076,
+        "leverage": 0.611,
+        "hit": true
+      },
+      {
+        "q": "What is my secret project codename?",
+        "gold": "Your secret project codename is Orion.",
+        "gen": "Your secret project codename is Orion.",
+        "entropy": 1.178,
+        "leverage": 0.525,
+        "hit": true
+      },
+      {
+        "q": "What city was I born in?",
+        "gold": "You were born in Harbin.",
+        "gen": "You were born in Harbin.",
+        "entropy": 1.029,
+        "leverage": 0.278,
+        "hit": true
+      },
+      {
+        "q": "What is my favorite tea?",
+        "gold": "Your favorite tea is Oolong.",
+        "gen": "Your favorite tea is Oolong.",
+        "entropy": 0.585,
+        "leverage": 0.231,
+        "hit": true
+      },
+      {
+        "q": "Who is my lab partner?",
+        "gold": "Your lab partner is Lin.",
+        "gen": "Your lab partner is Lin.",
+        "entropy": 0.571,
+        "leverage": 0.148,
+        "hit": true
+      },
+      {
+        "q": "What is my lucky number?",
+        "gold": "Your lucky number is 42.",
+        "gen": "Your lucky number is 42.",
+        "entropy": 0.47,
+        "leverage": 0.085,
+        "hit": true
+      }
+    ],
+    "correction_samples": [
+      {
+        "type": "corrected",
+        "q": "What is my dog's name?",
+        "expected": "Your dog's name is Nova.",
+        "gen": "Your dog's name is Nova.",
+        "ok": true
+      },
+      {
+        "type": "corrected",
+        "q": "What is my secret project codename?",
+        "expected": "Your secret project codename is Solaris.",
+        "gen": "Your secret project codename is Solaris.",
+        "ok": true
+      },
+      {
+        "type": "retained",
+        "q": "What city was I born in?",
+        "expected": "You were born in Harbin.",
+        "gen": "You were born in Harbin.",
+        "ok": true
+      },
+      {
+        "type": "retained",
+        "q": "What is my favorite tea?",
+        "expected": "Your favorite tea is Oolong.",
+        "gen": "Your favorite tea is Oolong.",
+        "ok": true
+      },
+      {
+        "type": "retained",
+        "q": "Who is my lab partner?",
+        "expected": "Your lab partner is Lin.",
+        "gen": "Your lab partner is Lin.",
+        "ok": true
+      },
+      {
+        "type": "retained",
+        "q": "What is my lucky number?",
+        "expected": "Your lucky number is 42.",
+        "gen": "Your lucky number is 42.",
+        "ok": true
+      }
+    ]
+  },
+  "verdict": {
+    "real_language_uhct_12m_beats_transformer_story_bpb": true,
+    "real_language_uhct_12m_beats_transformer_dialogue_bpb": true,
+    "live_zero_dataset_teaching_cross_session_recall_perfect_6of6": true,
+    "live_contradiction_soft_correction_perfect_2of2": true,
+    "live_unchanged_facts_retained_perfect_4of4": true,
+    "zero_catastrophic_forgetting_of_base_english": true,
+    "strict_a_active_curiosity_separates_unknown_from_taught": true,
+    "ALL_PASS": true
+  }
+}

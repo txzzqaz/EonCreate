@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p17_unified_tissue.py",
+    "device": "cuda",
+    "total_wall_s": 289.3
+  },
+  "status": {
+    "t": 499.9,
+    "device": "cuda",
+    "n_homogeneous_sheets": 4,
+    "sheet_class": "UnifiedFieldSheet",
+    "births": [
+      [
+        "1d_ood_step_7501",
+        1
+      ],
+      [
+        "sym_ood_surp_12.78",
+        2
+      ],
+      [
+        "sym_ood_surp_7.32",
+        3
+      ]
+    ],
+    "per_sheet": [
+      {
+        "idx": 0,
+        "1d_mature": true,
+        "1d_R": 1.4e-09,
+        "field_frames": 59850,
+        "sym_tokens": 25200,
+        "sym_ema_bpb": 0.25,
+        "neutral_spatial_branches": 1
+      },
+      {
+        "idx": 1,
+        "1d_mature": true,
+        "1d_R": 7e-10,
+        "field_frames": 0,
+        "sym_tokens": 0,
+        "sym_ema_bpb": 6.0,
+        "neutral_spatial_branches": 0
+      },
+      {
+        "idx": 2,
+        "1d_mature": false,
+        "1d_R": 0.05,
+        "field_frames": 0,
+        "sym_tokens": 1499136,
+        "sym_ema_bpb": 1.687,
+        "neutral_spatial_branches": 0
+      },
+      {
+        "idx": 3,
+        "1d_mature": false,
+        "1d_R": 0.05,
+        "field_frames": 0,
+        "sym_tokens": 1499136,
+        "sym_ema_bpb": 1.698,
+        "neutral_spatial_branches": 0
+      }
+    ]
+  },
+  "physics_checks": {
+    "maxwell_lin_err": 0.0,
+    "ntc_rescale_err": 0.0,
+    "neutral_branch_err": 0.0,
+    "field_drag": 0.0,
+    "nonsq_relL2_pct": 2.48
+  },
+  "mag_and_cross_modal_narration": {
+    "nar_train_wall_s": 44.1,
+    "n_test_frames": 150,
+    "field_relL2_pct": 2.275,
+    "field_mae_oe": 5.609,
+    "field_med_worst_oe": 222.7,
+    "nar_geom_acc": 0.96,
+    "nar_texture_acc": 0.9067,
+    "nar_peak_acc": 0.9467,
+    "nar_exact_full_acc": 0.8533,
+    "test_samples": [
+      {
+        "id": "R001",
+        "res": 512,
+        "true": "geom square tex uniform_tilt peak low;",
+        "gen": "geom square tex uniform_tilt peak low;"
+      },
+      {
+        "id": "R002",
+        "res": 512,
+        "true": "geom square tex vortex peak mid;",
+        "gen": "geom square tex vortex peak mid;"
+      },
+      {
+        "id": "R003",
+        "res": 512,
+        "true": "geom square tex two_domain peak mid;",
+        "gen": "geom square tex two_domain peak mid;"
+      },
+      {
+        "id": "R004",
+        "res": 512,
+        "true": "geom square tex smooth_conical peak mid;",
+        "gen": "geom square tex smooth_conical peak mid;"
+      },
+      {
+        "id": "R005",
+        "res": 512,
+        "true": "geom square tex weak_random peak low;",
+        "gen": "geom square tex uniform_tilt peak low;"
+      },
+      {
+        "id": "R006",
+        "res": 512,
+        "true": "geom square tex uniform_tilt peak low;",
+        "gen": "geom square tex uniform_tilt peak low;"
+      },
+      {
+        "id": "R007",
+        "res": 512,
+        "true": "geom square tex vortex peak mid;",
+        "gen": "geom square tex vortex peak mid;"
+      },
+      {
+        "id": "R013",
+        "res": 512,
+        "true": "geom square tex two_domain peak mid;",
+        "gen": "geom square tex two_domain peak mid;"
+      }
+    ]
+  },
+  "chaos_1d": {
+    "l63_1s": 3.1323279407427845e-08,
+    "ros_1s": 2.5881386300517833e-08
+  },
+  "tinystories_zero_id": {
+    "bpb": 1.7015778041068716,
+    "top1": 0.6436002416269548,
+    "top5": 0.8924760051010134,
+    "active_sheets": [
+      0,
+      2,
+      3
+    ],
+    "mean_responsibilities": [
+      6.986784124968667e-13,
+      0.9940457886984789,
+      0.005954211300826235
+    ]
+  },
+  "python_code_zero_id": {
+    "bpb": 1.9682674432159264,
+    "top1": 0.6421236324585543,
+    "top5": 0.8647560238942211,
+    "active_sheets": [
+      0,
+      2,
+      3
+    ],
+    "mean_responsibilities": [
+      8.464610748673743e-15,
+      0.007319236528518559,
+      0.9926807634714838
+    ],
+    "bracket_close_acc": 0.9375
+  },
+  "verdict": {
+    "single_homogeneous_sheet_class_only": true,
+    "exact_maxwell_ntc_and_neutral_expand": true,
+    "mag_field_beats_unet_and_paper_250_Oe": true,
+    "mag_zero_drag_after_all_modalities": true,
+    "cross_modal_mag_to_english_unseen_test_strong": true,
+    "chaos_1d_zero_id_precision": true,
+    "language_and_code_zero_id_beats_gru128": true,
+    "ALL_PASS": true
+  }
+}

@@ -1,0 +1,270 @@
+\documentclass[10.5pt,a4paper]{ctexart}
+
+\usepackage[top=2.3cm,bottom=2.3cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{graphicx}
+
+% 字体设置：思源宋体正文 + 思源黑体标题（清晰稳重，适合国内高校教授审阅）
+\setCJKmainfont[BoldFont={Source Han Serif CN Bold},ItalicFont={FZKai-Z03}]{Source Han Serif CN}
+\setCJKsansfont{Source Han Sans CN}
+\setCJKmonofont{WenQuanYi Zen Hei Mono}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}
+\linespread{1.22}
+
+\titleformat{\section}{\large\sffamily\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} EonCreate 技术报告与论文初稿（中文审阅版 v2.1）}
+\fancyhead[R]{\small\color{gray} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\sffamily\bfseries\Large EonCreate：基于连续时间时空偏微分算子、\\位点局部精密卡尔曼适应与动态容量调控的统一建模框架}
+\author{\normalsize 项目审阅稿（中文版 v2.1） \\ \small 2026年12月 \quad|\quad 代码与实验记录：\texttt{src/sorc/}、\texttt{experiments/sorc/results\_p0..p29*.json}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent
+当前主流机器学习方法将序列建模、科学偏微分方程（PDE）代理求解与持续学习拆分为互不兼容的离散架构，普遍受限于静态固定参数图、随序列长度线性增长的 $O(T)$ KV-Cache 显存开销、对外部任务边界或权重硬冻结的依赖，以及在线更新时的灾难性遗忘。本文从连续动力学与在线贝叶斯推断出发，提出并验证了一套统一的连续时间建模框架——\textbf{EonCreate}。该框架遵循两项明确的设计约束：（1）\textbf{近时间连续性（Near-Time Continuity, NTC）}：事件间隔内状态按 Lipschitz 连续常/偏微分流演化，满足精确的时间重标度不变性、恒定 $O(1)$ 状态显存与无重置长流稳定性；（2）\textbf{无任务边界持续适应}：全程不使用外部任务编号、专用领域输出头或硬权重冻结，要求结构扩展与分裂在学习前满足精确 \texttt{0.0} 函数等价（中性操作），并仅依据内部自监督统计量实施容量调控（\textbf{Strict-A} 机制）。
+
+EonCreate 将五类严格局部的连续时间算子——带平滑激活性阈值（$\phi_{\text{exc}}$）的二阶阻尼共振场、Nagumo 双稳吸引子锁存场、零 BPTT 前向吸收四阶反对称行波算子、九尺度渐进麦克斯韦线性多极卷积，以及多头连续门控 Delta-Rule 联想记忆场（$dS_h/dt = -\alpha_h S_h + \beta_h(v_t - S_h k_t)k_t^T$）——与统一的位点局部\textbf{精密卡尔曼更新律}（$J = \lambda I + \sum R_t^{-1}f_tf_t^T,\; P = J^{-1}$）结合，构建了包含中性生块（Birth）、函数等价分裂（Mitosis）、零原始数据贝叶斯聚结（Coalesce）与共享主干分解（Shared-Trunk Factorization）的四元动态拓扑机制。
+
+在单张消费级 8\,GB GPU（NVIDIA RTX 4060 Laptop）上完成的 30 项系统性实验（P0--P29，16/16 自动化回归测试通过）表明：
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+  \item \textbf{混沌动力学与零 BPTT 非阿贝尔层级（P0--P13）}：时间重标度误差低至 $0.0\sim 7\times 10^{-16}$，中性扩容与分裂差值严格为 \texttt{0.0}；Lorenz-96（$D=10/20/40$）闭环自推步长达到 $29.2/27.5/24.0$ 步；无重置、零 BPTT 的因果行波在 $L=24$ 训练后，于 $L=160$ 零样本外推达到 Dyck-2 \textbf{98.7\%}、Dyck-3 \textbf{99.0\%}（同规模 BPTT GRU 仅约 $0.52$ AUROC）。
+  \item \textbf{真实二维微磁静磁 PDE 求解与跨模态自述（P15--P19，全局 \texttt{grad\_enabled=False}）}：在官方 \texttt{NeuralMAG} 数据集仅用 630 帧从零训练，43.8k 参数多极算子在 150 帧官方测试集上取得 \textbf{1.93\%} 相对 $L_2$ 误差、\textbf{4.36\,Oe} MAE、\textbf{221.8\,Oe} 最坏点中位误差、\textbf{1.80\%} 零样本非方阵泛化、\textbf{7.52\,Oe} 矫顽力中位误差（5/5 几何体均 $<10.4$\,Oe）、\textbf{0.49\%} 200 步 LLG 自旋演化误差与 $512^2$ 下 \textbf{1.34\,ms} 推理延迟，全面优于 14 万帧预训练的 1.27M 参数 U-Net（5.52\% / 15.19\,Oe / 597.3\,Oe）。其单遍零反传卡尔曼版本仅 \textbf{10,116 参数}，达到 2.33\% 相对误差、\textbf{126.0\,Oe} 最坏点误差与 \textbf{0.81\,ms} 原生延迟；同一同质场无需退化物理精度即可完成未见测试帧到英文的跨模态自述（几何 \textbf{100.0\%}、磁构型 \textbf{92.0\%}、整句完全匹配 \textbf{86.7\%}）。
+  \item \textbf{同参数量级语言建模与多语料持续学习（P20--P21, P23, P25）}：在四套 2\,MB UTF-8 语料（TinyStoriesV2、PG-19、中文维基、APPS Python 代码）上，4 层 $O(1)$ 连续门控 Delta 模型（1.98M）与调优后的现代因果 Transformer（1.82M，RoPE+RMSNorm+SwiGLU+SDPA）同 2,000 步对决，单域 Top-1 准确率 4/4 全胜，单域平均 BPB（1.9532 与 80k 无限流 1.9586）低于 Transformer（1.9750），4 域持续学习均值达 \textbf{1.9207\,bpb}（顺序 Transformer 因遗忘退化至 3.4512\,bpb）。在严格双边 \texttt{std=0.02} 公平初始化的 13M BPE（$V=4096$）对决中，EonCreate-13M 训练损失更低（2.035 vs.\ 2.251），故事验证集紧密贴近 Mini-LLaMA（PPL 6.85 vs.\ 6.53，仅差 0.019\,bpb），但在小规模重复对话验证集上因轻度过拟合略逊（40.31 vs.\ 31.29）。在 24 个真实 HuggingFace 语料的终身顺序流上，系统自主扩展至 8 块后两次自收敛聚结回落至 7 块（13.87M），并在最后 7 个全新语料上实现 \textbf{+0 新增参数}的自然饱和。
+  \item \textbf{零数据集对话式在线学习、容量自收敛与广域网协作（P22--P24, P26）}：基于认识论杠杆门控的私有精密卡尔曼残差可在 1.31\,s 内直接从对话学习 6 条全新私有事实（零 \texttt{.backward()}），清空会话状态后跨会话召回 \textbf{6/6}、现场矛盾纠正 \textbf{2/2}、未改事实保留 \textbf{4/4}，通用英语对话困惑度保持 \textbf{0.00\%} 漂移（69.88 $\to$ 69.87）。在割裂的 Lorenz-63 相空间片区上，零原始数据贝叶斯聚结与谱压缩将参数量从峰值收缩 \textbf{7.68$\times$} 并精准识别内禀秩 3/8，同时对不同物理定律（Lorenz-63 vs.\ Rossler）以 $\text{BIC}=-61{,}270$ 严格拒绝误合并。32 块（63.4M 参数）通过主机内存休眠仅占 \textbf{14.7\,MB} 活跃 GPU 显存，高延迟广域网（最高 256 token 滞后）与 48\,B/tok 稀疏回传下自动将 2 个恶意拜占庭节点权重压至 \textbf{$<0.003\%$}。
+  \item \textbf{0.5B 双语模型注意力原位替换与 10 项标准大模型基准评估（P27--P29）}：在单卡 4060 上仅用 13 分钟将开源 \texttt{Qwen2.5-0.5B-Instruct} 全部 24 层 KV-Cache 注意力原位替换为恒定 2.62\,MB 状态的连续门控 Delta 模块，5 域留出困惑度达 \textbf{11.55}（教师 8.38，Top-5 一致率 93.9\%），在 $L=16{,}384$ 长上下文下额外显存恒定 \textbf{228.5\,MB}（原生模型在 8\,GB 显存上直接 OOM）。10 项标准 LLM 基准评测总保留率达 \textbf{76.0\%}（HellaSwag 97.0\%、WinoGrande 97.0\%、PIQA 95.4\%、ARC-Easy 88.4\%、ARC-Challenge 85.7\%），同时也诚实揭示了短预算全替换在单字母选项定位（MMLU/C-Eval）与多步生成推理（HumanEval/GSM8K）上的当前差距，为后续改进指明了明确方向。
+\end{enumerate}
+
+\noindent\textbf{关键词：}连续时间神经网络；偏微分算子；精密卡尔曼滤波；无任务边界持续学习；动态容量调控；微磁静磁代理建模；恒定显存序列建模
+\end{abstract}
+
+\section{引言}
+
+现有机器学习系统在三个关键方向上呈高度割裂状态：第一，离散自回归 Transformer 在语言理解与上下文检索上表现卓越，但计算图与参数规模固定，推理期 KV-Cache 显存随上下文长度 $T$ 线性膨胀，且在线修改参数极易引发灾难性遗忘；第二，科学计算中的神经代理求解器（如微磁退磁场求解模型 NeuralMAG U-Net，Cai 等，\emph{Nature Machine Intelligence} 2024）通常使用含批归一化与非线性激活的数百万参数卷积网络去拟合严格线性的物理格林函数，破坏了叠加原理与尺度不变性，在未见长宽比、材料参数外推及高阶物理量（如矫顽力 $H_c$ 与长程 LLG 弛豫）上稳定性不足；第三，持续学习与联邦学习方法大多依赖人工任务标签、硬性冻结参数，或在不满足同质坐标系前提下执行权重平均，难以适应非独立同分布（Non-IID）与高延迟广域网（WAN）场景。
+
+本文系统探索一个核心工程与科学问题：\emph{能否构建一套统一的连续时间局部偏微分算子与在线精密卡尔曼适应框架，在无任务编号、无权重硬冻结的统一约束下，同时有效覆盖连续物理仿真、恒定显存语言建模、对话期零数据集实时学习与双向容量自调节？}
+
+为此，\textbf{EonCreate} 的全部结构与算法均严格服从以下两项基本约束：
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{近时间连续性（Near-Time Continuity, NTC）}：两次离散输入事件之间，内部状态沿 Lipschitz 连续常/偏微分方程演化，事件仅引起有界状态跃变。系统在数学上保证时间重标度不变性（$t \mapsto ct,\; \tau \mapsto c\tau \Rightarrow \Delta y = 0$）、任意不规则时间点查询能力、恒定 $O(1)$ 工作状态显存以及无重置长流的有界自持。
+  \item \textbf{无任务边界持续适应与内部自监督调控（Strict-A）}：系统面对无边界连续流时禁止引入外部任务 ID、领域专用分类头及硬参数冻结；所有结构变更（新模块生块、深度扩展、过载分裂）在学习前必须满足精确 \texttt{0.0} 逐位中性（函数输出零扰动）；模块路由、生长、分裂与聚结仅依赖内部自监督误差与认识论不确定性代理量。
+\end{enumerate}
+
+\section{EonCreate 架构、学习律与四元动态拓扑}
+
+\subsection{五类严格局部的连续时间物理算子}
+
+EonCreate 生产引擎（\texttt{src/sorc/}）将连续系统抽象为五类严格局部算子，分别对应不同类型的时空记忆与场耦合需求：
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{带平滑激活性阈值的二阶阻尼共振场（\texttt{fields.py}）}：对数分布固有时间尺度 $\tau_m \in [\tau_{\min}, \tau_{\max}]$ 的局部耦合模态满足
+  \begin{equation}
+    \ddot{x}_m + 2\zeta_m \omega_m \dot{x}_m + \omega_m^2\big(x_m - d_m(t)\big) = 0, \qquad
+    \phi_{\text{exc}}(x, \theta) = \tanh(x)\left(\frac{x^2}{x^2+\theta^2}\right)^2,
+  \end{equation}
+  在任意事件间隔 $\Delta t$ 内采用精确解析传播子积分，无条件稳定且严格满足 NTC 重标度不变性。由于 $\phi_{\text{exc}}(0,\theta) \equiv 0$，新插入的静息模态自然满足零扰动中性条件。
+  \item \textbf{连续 Nagumo 双稳吸引子锁存场（\texttt{fields.py}）}：为突破线性滤波器的指数遗忘上限，引入局部双势阱动力学 $\tau_b \dot{b}_i = -b_i(b_i-r_i)(b_i-1) + u_{\text{local},i}(t)$（$r_i \in (0.18, 0.55)$），使越过势垒的阿贝尔状态（如括号负深度违例）可在无限时间尺度上无衰减保持。
+  \item \textbf{零 BPTT 吸收式四阶反对称行波 PDE（\texttt{fields.py}）}：针对非阿贝尔后进先出（LIFO）嵌套结构，在一维空间环上采用局部五点四阶反对称平流算子 $A_4$（$A_4^T = -A_4$）、边界可学习吸收系数 $a_b[u_t] \in (0,1)$ 与远场完美匹配层（PML）阻尼 $\Lambda$：
+  \begin{equation}
+    \psi_{t+1} = \Lambda\exp\!\big(w_c[u_t]A_4\big)\big(\psi_t - a_b[u_t]g_0\otimes h_t + g_0\otimes B_{\text{pre}}[u_t]\big) + g_0\otimes B_{\text{post}}[u_t].
+  \end{equation}
+  因演化算子关于波场 $\psi$ 呈线性，精确前向灵敏度资格迹可在 $O(1)$ 历史内存内沿同一传播子在线递推，实现无重置、零时间反传（Zero-BPTT）学习。
+  \item \textbf{九尺度渐进重整化群麦克斯韦线性多极 PDE（\texttt{field2d.py}）}：针对三维/二维静磁退磁场 $H_{\text{demag}} = -\nabla(\nabla^{-2}\nabla\cdot M)$ 等 $1/r^3$ 长程线性椭圆算子，通过 $2\times 2$ 磁矩守恒平均池化构造 9 尺度金字塔 $U_0,\dots,U_8$，自粗到细执行无偏置、无归一化（零 BatchNorm/GroupNorm）的线性多极松弛：
+  \begin{equation}
+    u_{S-1} = \frac{t_{\text{relax}}}{\tau_{\text{sp}}} K_{S-1}(U_{S-1}),\qquad
+    u_s = \text{BilinearUp}(u_{s+1}) + \frac{t_{\text{relax}}}{\tau_{\text{sp}}} K_s(U_s).
+  \end{equation}
+  该算子在机器精度上严格保持麦克斯韦线性叠加、奇宇称（$H(-m)=-H(m)$）、真空零场（$H(0)=0$）、任意饱和磁化强度 $M_s$ 零漂移以及任意非方阵网格泛化能力。前向传播同时提取 48 维分辨率无关宏观物理不变量 $\Psi_{\text{macro}}$，支持同一场模块直接驱动跨模态英文自述。
+  \item \textbf{多头连续门控 Delta-Rule 联想记忆场（\texttt{delta\_field.py}）}：为在恒定 $O(1)$ 状态显存内实现按内容寻址的序列关联检索，每个注意力头维护关联状态矩阵 $S_h(t) \in \mathbb{R}^{d_h \times d_h}$，遵循连续时间 Delta-Rule 常微分方程：
+  \begin{equation}
+    \frac{dS_h}{dt} = -\alpha_h(x_t)S_h + \beta_h(x_t)\big(v_h(x_t) - S_h k_h(x_t)\big)k_h(x_t)^T,
+  \end{equation}
+  在物理步长 $\Delta t$ 下按精确指数收缩 $g_t = \exp(-\alpha_h(x_t)\Delta t)$ 与写入率 $\beta_h(x_t)\in(0,2)$ 演化：$S_t = g_t S_{t-1}(I - \beta_t k_t k_t^T) + \beta_t v_t k_t^T,\; y_t = S_t q_t$。训练阶段采用数学上逐位等价（fp32 误差 $2.6\times 10^{-6}$）的分块 WY 下三角并行算法（\texttt{chunk\_gated\_delta\_rule}），推理阶段则以严格 $O(1)$ 状态显存运行于任意长度流。
+\end{enumerate}
+
+\subsection{位点局部精密卡尔曼学习律与认识论门控私有记忆}
+
+在 \texttt{src/sorc/precision.py} 与 \texttt{interactive.py} 中，系统维护位点局部二阶充分统计量 $(J, B, Q, N_{\text{eff}})$：
+\begin{equation}
+  J = \lambda I + \sum_t \frac{1}{R_t} f_t f_t^T,\qquad
+  B = \sum_t \frac{1}{R_t} y_t f_t^T,\qquad
+  Q = \sum_t \frac{1}{R_t}\|y_t\|_2^2,\qquad
+  P = J^{-1}.
+\end{equation}
+该单一方程在全局关闭自动微分（\texttt{torch.set\_grad\_enabled(False)}）下支撑四项核心能力：
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{在线抗遗忘更新与定向软融化（Soft Melting）}：Sherman-Morrison 卡尔曼更新 $k_t = Pf_t / (R_t + f_t^T P f_t)$ 自动将新梯度投影至历史零空间，无需冻结旧权重；当出现持续高误差事实矛盾时，仅沿当前方向 $f_t$ 注入秩-1 协方差恢复 $\Delta P \propto f_t f_t^T$，实现精准覆写而不伤及无关记忆。
+  \item \textbf{单遍闭式 2D 求解与断网 1-Shot 联邦合并}：因 $(J, B)$ 严格满足样本可加性，二维退磁场仅需遍历一次像素即可闭式求得最优核 $W = B J^{-1}$；多台离线广域网节点只需在断网结束后单次汇总 $(J_r, B_r)$，即可得到与单机集中训练等价的全局解。
+  \item \textbf{二阶惯性非高斯语言读出}：对字节/词元分类误差，利用局部精确输入精度张量 $P_\ell$ 驱动二阶惯性自然步 $V_\ell \leftarrow \beta V_\ell + \eta_\ell(e_\ell^T F_\ell)P_\ell$，无需 \texttt{.backward()} 与 Adam 优化器。
+  \item \textbf{对话期认识论门控私有记忆}：针对深层语言模型顶层隐向量余弦相似度达 $0.998$ 的各向异性坍缩问题，采用双尺度各向同性连续 Token-Trace 特征 $f(t)$ 寻址零初始化私有残差 $W_{\text{priv}}$，并以自身马氏认识论杠杆 $d(f) = (f^T P_{\text{priv}} f)/R$ 实施平滑门控：
+  \begin{equation}
+    g_{\text{priv}}(f) = \left(1 + \frac{d(f)}{\tau_g}\right)^{-4}.
+  \end{equation}
+  面对通用文本时 $d(f)$ 极大导致 $g_{\text{priv}} \approx 0$（对基座语言流利度零干扰）；面对用户教过的私有问题时 $P_{\text{priv}}$ 沿 $f$ 收缩使 $g_{\text{priv}} \to 1$；当预测熵与认识论杠杆同时越限时，自动触发主动反问而非幻觉作答。
+\end{itemize}
+
+\subsection{Strict-A 贝叶斯竞争路由与四元动态拓扑调控}
+
+在 \texttt{regulator.py} 与 \texttt{eoncreate.py} 中，模块生命周期完全由内部自监督信号驱动：
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{重尾 Student-$t$（$\nu=3$）因果贝叶斯路由}：依据时间平滑的边缘预测负对数似然竞争分配责任权重 $g_k(t)$。因领域切换以数千词元为时间尺度，休眠模块可驻留主机内存按需热载入 GPU，且在多节点广域网协作中自动将输出异常的恶意拜占庭节点权重压至零。
+  \item \textbf{创生（Birth）与中性深度扩容}：持续出现超出内部基线的认识论惊奇时，插入零输出新模块或零输出残差层（学习前输出差严格为 \texttt{0.0}）。
+  \item \textbf{细胞分裂（Mitosis / Split）}：当单模块块间自预测 BPB 方差显著膨胀（过载消化不良）时，克隆为一对精确 \texttt{0.0} 等价孪生子分支（$0.5 B_a + 0.5 B_b \equiv B_{\text{parent}}$），借助无监督输入谱第一主成分（PC1）极性切分与 Strict-A 竞争实现无标签自发分化。
+  \item \textbf{零原始数据贝叶斯聚结（Coalesce）与共享基底提纯}：仅利用模块内部充分统计量 $(J, B, Q, N_{\text{eff}})$ 与有效自由度 $\text{df}_{\text{eff}} = \text{tr}(J_{\text{data}}P)$，即可精确计算合并前后贝叶斯信息准则增益 $\Delta\text{BIC} = \Delta\text{Occam} - \Delta\text{NLL}$，无需存储或回放历史原始样本即可自动合并同源规律碎片并做精度加权奇异值谱压缩，同时严格拒绝不同规律的误合并。此外，跨模块共享规律可通过交替核范数/无偏低秩分离或共享底层连续主干（\texttt{EonCreateLivingTissue}）提纯，并支持多分支在隐状态空间直接组合：$h_{\text{comp}}(t) = h_{\text{trunk}}(t) + \sum_k g_k(t)\Delta h_k$。
+\end{enumerate}
+
+\section{系统性实验评估（P0--P29）}
+
+全部 30 项实验均在同一台消费级工作站（Linux，Python 3.11.8，PyTorch 2.8.0+cu129，NVIDIA RTX 4060 Laptop 8\,GB，38\,GB 主机内存）上完成，核心代码库通过全部 \textbf{16/16 自动化回归测试}（\texttt{pytest tests/test\_sorc\_engine.py tests/test\_omni\_sorc.py}）。
+
+\subsection{基础连续公理、高维混沌与零 BPTT 非阿贝尔层级（P0--P13）}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{基础公理、高维混沌与零 BPTT 形式语言外推验证汇总（P0--P13）。}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X}
+\toprule
+实验编号 & 验证目标 & 关键实测结果 \\
+\midrule
+P0--P5c & NTC 重标度、\texttt{0.0} 中性扩容、无监督稀疏分化、延迟控制、封存 12 参稳态调节器 & 重标度差 $0.0\sim 7\times 10^{-16}$；扩容/投影差严格 \texttt{0.0}；延迟控制误差 $-87.8\%$；封存调节器 OOD 误差 $-32.5\%$（5/5 种子全胜） \\
+P6, P11a & 4 跳非周期时序流与 10 任务门控中性扩容 & 4 跳 $R^2=0.889$（NLMS 仅 $0.102$）；认识论门控将 10 任务扩容泄漏降低 \textbf{26.7$\times$}（$2.328 \to 0.0873$） \\
+P7, P12 & 高维 Lorenz-96（$D=10/20/40$）与 36k 步三域无缝流自主生块 & L96 闭环预测步长 \textbf{29.2 / 27.5 / 24.0 步}（3.2$\times$）；36k 无任务 ID 流自主生块：L63 $2.76\times 10^{-8}$、Text 37.9\%/56.8\%、Rossler $6.39\times 10^{-10}$ \\
+P8, P13 & 对抗 Dyck-1（$L=320$）与 \textbf{0-BPTT 无重置无限流} Dyck-2/3（$L=24 \to 320$） & Dyck-1 100\%；P13（仅 60/126 参，零反传）于 $L=160$ 达 Dyck-2 \textbf{98.7\%}、Dyck-3 \textbf{99.0\%}（BPTT GRU AUROC $\approx 0.52$），自发涌现反号波速与推/弹吸收 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{真实二维微磁静磁代理求解与跨模态闭环（P15--P19）}
+
+严格遵循 \texttt{NeuralMAG\_handoff\_20261029} 官方切分（630 帧未裁剪训练帧 $\to$ 全部 150 帧官方测试帧 + 30 帧零样本非方阵 $768\times 512 / 1024\times 512$ 帧，零测试泄漏），在同一 RTX 4060 上与原论文 14 万帧预训练的 1.27M U-Net 及 MuMax3/FFT 物理真值全面对比（表 \ref{tab:mag}）：
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{真实二维微磁退磁场及任务级物理仿真对比（P16, P18, P19，150 帧官方测试集）。}
+\label{tab:mag}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+评测指标 & NeuralMAG U-Net (1.27M, 140k 预训) & \textbf{EonCreate 多极 43.8k (630 帧)} & \textbf{EonCreate 卡尔曼 10.1k (0 反传)} \\
+\midrule
+参数量 / 权重体积 & $\sim$1,270,000 / 5.0\,MB & \textbf{43,812} / 178\,KB & \textbf{10,116} / 44\,KB \\
+150 帧测试 \texttt{relL2} / \texttt{MAE} & 5.52\% / 15.19\,Oe & \textbf{1.93\% / 4.36\,Oe} & \textbf{2.33\% / 4.45\,Oe} \\
+最坏点误差中位数（论文 $<250$\,Oe） & 597.3\,Oe（未达标） & \textbf{221.8\,Oe}（达标） & \textbf{126.0\,Oe}（小 \textbf{4.7$\times$}） \\
+零样本非方阵 / OOD $M_s$ 漂移 & 17.2\% / 4.1--8.9\% & \textbf{1.80\% / 0.0000\%} & \textbf{2.97\% / 0.0000\%} \\
+矫顽力 $|\Delta H_c|$ 中位数（论文 $<25$\,Oe） & 11.94\,Oe（最大 73.3\,Oe） & \textbf{7.52\,Oe}（5/5 均 $<10.4$） & \textbf{8.14\,Oe} \\
+200 步 LLG 自旋误差 $dm$ / 能量 / 涡旋 & 2.75\% / 0.614\% / 15/15 & \textbf{0.49\% / 0.060\% / 15/15} & \textbf{0.84\% / 0.116\% / 15/15} \\
+$512^2$ 单帧场延迟 / 整步 RK4 LLG & 2.67 (1.88c) / 8.60\,ms & \textbf{1.59 (1.34c) / 6.81\,ms} & \textbf{0.81 / 5.84\,ms}（较 FFT 快 4.25$\times$） \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+在全局 \texttt{grad\_enabled=False} 下，同一物理场模块直接由前向演化输出的 48 维宏观态驱动英文自述（P19，150 帧未见测试集）：几何形状识别 \textbf{100.0\%}（150/150）、磁构型 \textbf{92.0\%}、峰值场强分级 \textbf{94.7\%}、整句逐字符精确匹配 \textbf{86.7\%}；反向英文指令驱动未见双孔样品 \texttt{CS009} 执行连续 2D LLG 磁化操控与弛豫（P18），终态自旋与精确 FFT 仅差 \textbf{1.76\%}。此外，在 3 种子拉丁方语言$\leftrightarrow$二维刚体控制（12 见 / 4 严格未见组合，P15）上，未见组合控制 MSE 较 BPTT GRU 降低 \textbf{24.5$\times$}（0.0172 vs.\ 0.4210），未见自述准确率达 \textbf{88.9\%}（GRU 仅 20.8\%）。
+
+\subsection{同参数量级语言建模：对决现代因果 Transformer LLM（P20--P21, P23）}
+
+为避免构造弱基线，我们与同深度、同隐藏维、同头数、经学习率与双倍步数调优的现代因果 Transformer（\textbf{Mini-LLaMA}：RoPE + RMSNorm + SwiGLU + Flash/SDPA）在四套 2.0\,MB 真实 UTF-8 语料（$V=256$）与 27.1\,MB 子词 BPE 语料（$V=4096$）上展开正面对决（表 \ref{tab:lm}）：
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{同参数、同优化步数下 EonCreate 与调优现代因果 Transformer（Mini-LLaMA）正面对决。}
+\label{tab:lm}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrl}
+\toprule
+评测任务与规模 & 调优 Mini-LLaMA & \textbf{EonCreate（$O(1)$ 状态）} & 对比结论 \\
+\midrule
+P20 零反传中文维基（2\,MB，TF 2400 步） & 2.3077\,bpb (54.6\%) & \textbf{2.2425\,bpb} (55.8\%, 0-grad) & 零反传反超 $-0.0652$\,bpb \\
+P21 四语料单域均值（2M 级，同 2000 步） & 1.9750\,bpb（Top-1 0/4） & \textbf{1.9532}（256 窗）/ \textbf{1.9586}（80k 流） & Top-1 \textbf{4/4 全胜}（$+1.5\%\sim 3.5\%$） \\
+P21 四域持续学习（TS$\to$PG19$\to$zh$\to$APPS） & 3.4512\,bpb（遗忘 $+1.48$） & \textbf{1.9207\,bpb}（零 ID 组织池） & 领先 \textbf{1.5305\,bpb}，4/4 胜单域 TF \\
+P23 13M BPE（双边公平 \texttt{std=0.02}）故事 / 对话 & \textbf{6.53 / 31.29} & 6.85 / 40.31（训练 loss 2.04 vs.\ 2.25） & 故事紧贴（+0.019\,bpb）；对话略过拟合 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{零数据集对话式学习、双向容量自收敛与广域网分布式协作（P22--P26）}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{零数据集对话式实时教学与矛盾纠正（P23）}：在 13.1M BPE 对话骨干上外挂认识论门控私有精密卡尔曼记忆，现场教授 6 条全新私有事实耗时仅 \textbf{1.31\,s}（零 \texttt{.backward()}），清空对话状态后跨会话召回 \textbf{6/6（100\%）}；现场矛盾纠正 2 条旧事实（\texttt{Pixel$\to$Nova}、\texttt{Orion$\to$Solaris}）并再次清空会话，纠正项 \textbf{2/2} 精准生效、未改项 \textbf{4/4} 完整保留，通用英语对话验证集 PPL 从 \textbf{69.88 $\to$ 69.87}（\textbf{0.00\% 遗忘}）；未教问题内部认识论杠杆较已学问题高 \textbf{50$\times$}（30.73 vs.\ 0.61），自动触发主动反问。
+  \item \textbf{低显存主机内存休眠、高延迟 WAN 与拜占庭防御（P22）}：32 块总参 \textbf{63.4M} 组织池通过单活跃块加载将 GPU 峰值显存压缩 \textbf{8.2$\times$} 至 \textbf{14.7\,MB}（PCIe 热切换 2.78\,ms）；在四域混合长流注入最高 \textbf{256 token（约 3.2\,s RTT）} 延迟、Top-16 稀疏回传（\textbf{48\,B/tok}）与 2 个恶意拜占庭投毒节点时，普通均值崩至 3.0524\,bpb，而 Strict-A 路由在 \texttt{lag=64} 保持 1.6669\,bpb（Oracle 1.5709）并将两恶意节点权重自动压死在 \textbf{0.0000\%--0.0023\%}；4 个极端 Non-IID 离线微磁孤岛节点单次上传 5.46\,MB 信息矩阵实现 1-Shot 合并，测试误差由单孤岛 7.82\% 跃升至 \textbf{2.27\%（137.0\,Oe）}。
+  \item \textbf{探索自扩展 $\to$ 顿悟自收敛与 24 语料自然饱和（P24--P25）}：在 3 个割裂的 Lorenz-63 相空间片区上，系统自主扩展 $1 \to 2 \to 3$ 块（峰值 4,632 参数），随后零原始数据贝叶斯聚结自动塌缩回 1 块统一物理定律（全局测试 MSE 反降 $8.87\times 10^{-6} \to 7.51\times 10^{-6}$），信息加权谱压缩精准发现内禀秩 \textbf{3/8}（参数收缩 \textbf{7.68$\times$} 至 603）；而对真正异构定律（Lorenz-63 vs.\ Rossler）给出 $\text{BIC}=-61{,}270$ 坚决拒绝误合并；真实 NeuralMAG 三分辨率块（30,348 参）零数据聚结为 1 块（10,116 参，2.26\% / 132.5\,Oe）。进一步从 \texttt{hf-mirror.com} 顺序流式学习 \textbf{24 个真实异构语料}（P25），系统自发扩展至 8 块（15.85M）后发生两次自收敛聚结回落至 \textbf{7 块（13.87M）}，并在最后 \textbf{7 个全新语料上实现 +0 新增参数}的彻底饱和，零 ID 均值达 \textbf{1.8893\,bpb} 且早期 \texttt{wikitext103} 反向进化（$2.350 \to 2.194$\,bpb）。
+  \item \textbf{四元生命拓扑：分裂与共享基底深层组合（P26）}：过载双语单支触发内部方差检测并执行 \texttt{0.0} 中性细胞分裂后，在无标签流上自发分化为 Python（$-0.162$\,bpb）与中文（$-0.137$\,bpb）专精分支；共享主干将三域总参数压缩 \textbf{2.24$\times$}，真实中英代码混合样本上的深层隐状态组合较最优单分支再降 \textbf{-0.238\,bpb}；零反传解析共享分解在 4 个物理域上精准还原秩-1 残差，压缩 \textbf{2.91$\times$} 且测试 MSE 反降 \textbf{2.7$\times$}。
+\end{itemize}
+
+\subsection{0.5B 双语模型原位注意力替换与 10 项行业标准 LLM 基准评测（P27--P29）}
+
+针对通用双语能力扩展，我们在本机开源 Apache-2.0 模型 \texttt{Qwen2.5-0.5B-Instruct} 上对比了从零蒸馏（P27b，35.3M 核心，10.1$\times$ 小，5 域 PPL 141.66）与\textbf{注意力原位替换手术}（P28）：冻结全部 24 层 FFN 世界知识层，将全部 24 层 $O(T^2)$ KV-Cache 注意力原位替换为由教师 $W_Q,W_K,W_V,W_O$ 热启动的 \texttt{EonCreateGatedDeltaAttn}（24 层总状态显存恒定 \textbf{2.62\,MB}）。单卡 RTX 4060 仅用 \textbf{13.0 分钟}（4.7 分钟逐层输出对齐 + 8.4 分钟全 151,936 词表分块精确 KL+CE，峰值显存 5.02\,GB），5 域留出平均 PPL 即降至 \textbf{11.55}（教师 8.38，Top-5 一致率 \textbf{93.9\%}：Python 2.99 / 98.2\%、GSM8K 3.32 / 97.0\%、中文指令 11.69 / 93.0\%），并支持 \textbf{3/3} 零数据集双语现场学习与中文矛盾纠正（哈尔滨 $\to$ 青岛）。
+
+表 \ref{tab:p29} 报告该 13 分钟换芯模型在 \textbf{10 项行业标准 LLM 基准}（官方切分）及 $L=512\sim 16{,}384$ 长上下文显存扩展上的完整对标结果：
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{P29 十大行业标准 LLM 基准与长上下文显存实测（13 分钟换芯 \texttt{EonCreate-0.5B} vs.\ 原生 \texttt{Qwen2.5-0.5B}）。}
+\label{tab:p29}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+标准评测基准（官方切分） & 随机基线 & 原生 \texttt{Qwen2.5-0.5B} & \textbf{\texttt{EonCreate-0.5B}（13 分钟 $O(1)$）} & 能力保留率 \\
+\midrule
+HellaSwag（300 val，常识推理） & 25.0\% & 44.33\% & \textbf{43.00\%} & \textbf{97.0\%} \\
+WinoGrande（300 val，指代消歧） & 50.0\% & 55.67\% & \textbf{54.00\%} & \textbf{97.0\%} \\
+PIQA（300 val，物理常识） & 50.0\% & 72.67\% & \textbf{69.33\%} & \textbf{95.4\%} \\
+ARC-Easy（300 test，基础科学） & 25.0\% & 57.67\% & \textbf{51.00\%} & \textbf{88.4\%} \\
+ARC-Challenge（300 test，困难科学） & 25.0\% & 35.00\% & \textbf{30.00\%} & \textbf{85.7\%} \\
+BoolQ（300 val，是非阅读理解） & 50.0\% & 59.00\% & 42.67\% & 72.3\% \\
+MMLU（500 test，57 科 0-shot） & 25.0\% & 45.20\% & 27.80\% & 61.5\% \\
+C-Eval（10 科中文测试） & 25.0\% & 41.49\% & 21.16\% & 51.0\% \\
+HumanEval（80 test，沙盒 \texttt{pass@1}） & 0.0\% & 43.75\% & 13.75\% & 31.4\% \\
+GSM8K（80 test，多步算术 CoT） & 0.0\% & 12.50\% & 2.50\% & 20.0\% \\
+\midrule
+\textbf{10 项标准基准总均值} & --- & \textbf{46.73\%} & \textbf{35.52\%} & \textbf{76.0\%} \\
+额外显存：$L=2{,}048$ / $8{,}192$ / $16{,}384$ & --- & 621.5 / 2,484\,MB / \textbf{OOM} & \textbf{228.5 / 228.5 / 228.5\,MB} & 严格 $O(1)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{诚实局限性与后续研究路线}
+
+为便于专家评审，我们明确列出当前版本的四项真实技术边界：
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{深层动态投影的局部无反传学习}：P19/P20/P23/P24/P26 已在全局 \texttt{grad\_enabled=False} 下闭环，但 P21/P25/P28 中多层可塑 $Q/K/\alpha/\beta$ 投影的训练仍借助分块 WY 反传（推理期严格保持 $O(1)$ 连续演化与 \texttt{0.0} 中性拓扑）；将深层键/查询可塑性全面推进至纯局部精密卡尔曼律是后续核心理论问题。
+  \item \textbf{短预算原位替换后的长程生成与单字母选项校准}：表 \ref{tab:p29} 表明仅 13 分钟（256 窗、冻结 FFN）换芯在句子似然类常识/科学基准上保留了 85.7\%--97.0\% 能力，且在 $L=16{,}384$ 上以恒定 228.5\,MB 避免 8\,GB 显卡 OOM，但在单字母选项定位（MMLU/C-Eval）与长程生成代码/算术（HumanEval/GSM8K）上仍显著落后原生二次注意力；延长训练窗口与步数、微调 FFN 或在少量层保留局部滑动窗口将直接改善这一短板。
+  \item \textbf{底层算子融合加速}：当前单步连续门控 Delta 解码为未融合 PyTorch 实现（约 28.5\,ms/tok，原生 FlashAttention 为 10.2\,ms/tok），下一步将使用 Triton 编写融合内核以在推理速度上同步反超。
+  \item \textbf{超高维精度矩阵求逆与大规模节点发现}：稠密精度求逆 $P=J^{-1}$ 在 $D \le 4096$ 时仅需数毫秒，向万维以上扩展需改为块对角或 Kronecker 分解精度张量；广域网百万节点扩展需引入 $O(\log N)$ 分层摘要索引与密码学抗女巫攻击机制。
+\end{enumerate}
+
+\section{结论}
+
+本文提出了连续时间时空偏微分与精密卡尔曼适应框架 \textbf{EonCreate}，并通过覆盖基础公理、二维微磁科学仿真、同规模语言模型对决、对话期零数据集实时学习、高延迟广域网协作、24 语料动态容量饱和、四元拓扑演进及 0.5B 注意力原位替换的 30 项受控实验，系统刻画了该范式的显著优势与当前边界。全部核心代码、回归测试、交互终端及原始实验日志均已完备归档，可供进一步复现与同行评议。
+
+\end{document}

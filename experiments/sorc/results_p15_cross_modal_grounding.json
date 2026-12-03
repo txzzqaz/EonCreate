@@ -1,0 +1,441 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p15_cross_modal_grounding.py",
+    "device": "cuda",
+    "wall": 435.78779649734497,
+    "seen_pairs": [
+      [
+        "north",
+        "hold"
+      ],
+      [
+        "north",
+        "fast"
+      ],
+      [
+        "north",
+        "slow"
+      ],
+      [
+        "south",
+        "hold"
+      ],
+      [
+        "south",
+        "slow"
+      ],
+      [
+        "south",
+        "orbit"
+      ],
+      [
+        "east",
+        "hold"
+      ],
+      [
+        "east",
+        "fast"
+      ],
+      [
+        "east",
+        "orbit"
+      ],
+      [
+        "west",
+        "fast"
+      ],
+      [
+        "west",
+        "slow"
+      ],
+      [
+        "west",
+        "orbit"
+      ]
+    ],
+    "unseen_pairs": [
+      [
+        "north",
+        "orbit"
+      ],
+      [
+        "south",
+        "fast"
+      ],
+      [
+        "east",
+        "slow"
+      ],
+      [
+        "west",
+        "hold"
+      ]
+    ]
+  },
+  "sorc_summary": {
+    "ctrl_seen_mse": 0.014268465184973487,
+    "ctrl_seen_succ": 0.75,
+    "ctrl_unseen_mse": 0.42180256047890613,
+    "ctrl_unseen_succ": 0.22222222222222224,
+    "nar_seen_exact": 1.0,
+    "nar_unseen_exact": 0.5,
+    "midflight_unseen_stage3_mse": 0.33188720169195346
+  },
+  "gru_summary": {
+    "ctrl_seen_mse": 0.025975014559024224,
+    "ctrl_seen_succ": 0.7152777777777778,
+    "ctrl_unseen_mse": 0.42095856266534937,
+    "ctrl_unseen_succ": 0.25,
+    "nar_seen_exact": 1.0,
+    "nar_unseen_exact": 0.20833333333333334
+  },
+  "sorc_runs": [
+    {
+      "seed": 0,
+      "wall_s": 85.40757036209106,
+      "ctrl_seen": {
+        "pos_mse": 0.013964617098531494,
+        "success_rate": 0.75
+      },
+      "ctrl_unseen": {
+        "pos_mse": 0.28695690091599396,
+        "success_rate": 0.16666666666666666
+      },
+      "nar_seen": {
+        "exact_acc": 1.0,
+        "dir_acc": 1.0,
+        "beh_acc": 1.0,
+        "samples": [
+          {
+            "true": "north hold;",
+            "gen": "north hold;"
+          },
+          {
+            "true": "north fast;",
+            "gen": "north fast;"
+          },
+          {
+            "true": "north slow;",
+            "gen": "north slow;"
+          },
+          {
+            "true": "south hold;",
+            "gen": "south hold;"
+          },
+          {
+            "true": "south slow;",
+            "gen": "south slow;"
+          },
+          {
+            "true": "south orbit;",
+            "gen": "south orbit;"
+          },
+          {
+            "true": "east hold;",
+            "gen": "east hold;"
+          },
+          {
+            "true": "east fast;",
+            "gen": "east fast;"
+          },
+          {
+            "true": "east orbit;",
+            "gen": "east orbit;"
+          },
+          {
+            "true": "west fast;",
+            "gen": "west fast;"
+          },
+          {
+            "true": "west slow;",
+            "gen": "west slow;"
+          },
+          {
+            "true": "west orbit;",
+            "gen": "west orbit;"
+          }
+        ]
+      },
+      "nar_unseen": {
+        "exact_acc": 0.5,
+        "dir_acc": 0.75,
+        "beh_acc": 0.75,
+        "samples": [
+          {
+            "true": "north orbit;",
+            "gen": "norbit;"
+          },
+          {
+            "true": "south fast;",
+            "gen": "south fast;"
+          },
+          {
+            "true": "east slow;",
+            "gen": "east slow;"
+          },
+          {
+            "true": "west hold;",
+            "gen": "west fast;"
+          }
+        ]
+      },
+      "midflight_switch": {
+        "stage1_north_hold": 0.0005114356331262347,
+        "stage2_south_orbit": 1.9465808901250676,
+        "stage3_north_orbit": 0.42734787987856865
+      }
+    },
+    {
+      "seed": 1,
+      "wall_s": 85.03180837631226,
+      "ctrl_seen": {
+        "pos_mse": 0.013946092113302283,
+        "success_rate": 0.75
+      },
+      "ctrl_unseen": {
+        "pos_mse": 0.4944720723395906,
+        "success_rate": 0.3541666666666667
+      },
+      "nar_seen": {
+        "exact_acc": 1.0,
+        "dir_acc": 1.0,
+        "beh_acc": 1.0,
+        "samples": [
+          {
+            "true": "north hold;",
+            "gen": "north hold;"
+          },
+          {
+            "true": "north fast;",
+            "gen": "north fast;"
+          },
+          {
+            "true": "north slow;",
+            "gen": "north slow;"
+          },
+          {
+            "true": "south hold;",
+            "gen": "south hold;"
+          },
+          {
+            "true": "south slow;",
+            "gen": "south slow;"
+          },
+          {
+            "true": "south orbit;",
+            "gen": "south orbit;"
+          },
+          {
+            "true": "east hold;",
+            "gen": "east hold;"
+          },
+          {
+            "true": "east fast;",
+            "gen": "east fast;"
+          },
+          {
+            "true": "east orbit;",
+            "gen": "east orbit;"
+          },
+          {
+            "true": "west fast;",
+            "gen": "west fast;"
+          },
+          {
+            "true": "west slow;",
+            "gen": "west slow;"
+          },
+          {
+            "true": "west orbit;",
+            "gen": "west orbit;"
+          }
+        ]
+      },
+      "nar_unseen": {
+        "exact_acc": 0.5,
+        "dir_acc": 0.75,
+        "beh_acc": 0.75,
+        "samples": [
+          {
+            "true": "north orbit;",
+            "gen": "norbit;"
+          },
+          {
+            "true": "south fast;",
+            "gen": "south fast;"
+          },
+          {
+            "true": "east slow;",
+            "gen": "east slow;"
+          },
+          {
+            "true": "west hold;",
+            "gen": "west slow;"
+          }
+        ]
+      },
+      "midflight_switch": {
+        "stage1_north_hold": 0.00023907503950042978,
+        "stage2_south_orbit": 1.0434821769520206,
+        "stage3_north_orbit": 0.29779009981425114
+      }
+    },
+    {
+      "seed": 2,
+      "wall_s": 85.0590467453003,
+      "ctrl_seen": {
+        "pos_mse": 0.01489468634308668,
+        "success_rate": 0.75
+      },
+      "ctrl_unseen": {
+        "pos_mse": 0.48397870818113375,
+        "success_rate": 0.14583333333333334
+      },
+      "nar_seen": {
+        "exact_acc": 1.0,
+        "dir_acc": 1.0,
+        "beh_acc": 1.0,
+        "samples": [
+          {
+            "true": "north hold;",
+            "gen": "north hold;"
+          },
+          {
+            "true": "north fast;",
+            "gen": "north fast;"
+          },
+          {
+            "true": "north slow;",
+            "gen": "north slow;"
+          },
+          {
+            "true": "south hold;",
+            "gen": "south hold;"
+          },
+          {
+            "true": "south slow;",
+            "gen": "south slow;"
+          },
+          {
+            "true": "south orbit;",
+            "gen": "south orbit;"
+          },
+          {
+            "true": "east hold;",
+            "gen": "east hold;"
+          },
+          {
+            "true": "east fast;",
+            "gen": "east fast;"
+          },
+          {
+            "true": "east orbit;",
+            "gen": "east orbit;"
+          },
+          {
+            "true": "west fast;",
+            "gen": "west fast;"
+          },
+          {
+            "true": "west slow;",
+            "gen": "west slow;"
+          },
+          {
+            "true": "west orbit;",
+            "gen": "west orbit;"
+          }
+        ]
+      },
+      "nar_unseen": {
+        "exact_acc": 0.5,
+        "dir_acc": 0.75,
+        "beh_acc": 0.75,
+        "samples": [
+          {
+            "true": "north orbit;",
+            "gen": "norbit;"
+          },
+          {
+            "true": "south fast;",
+            "gen": "south fast;"
+          },
+          {
+            "true": "east slow;",
+            "gen": "east slow;"
+          },
+          {
+            "true": "west hold;",
+            "gen": "west slow;"
+          }
+        ]
+      },
+      "midflight_switch": {
+        "stage1_north_hold": 0.0002984330911754098,
+        "stage2_south_orbit": 0.4127107994765548,
+        "stage3_north_orbit": 0.27052362538304053
+      }
+    }
+  ],
+  "gru_runs": [
+    {
+      "wall_s": 33.25831365585327,
+      "ctrl_seen": {
+        "pos_mse": 0.026855847976362746,
+        "success_rate": 0.6770833333333334
+      },
+      "ctrl_unseen": {
+        "pos_mse": 0.47209179588433536,
+        "success_rate": 0.28125
+      },
+      "nar_seen": {
+        "exact_acc": 1.0
+      },
+      "nar_unseen": {
+        "exact_acc": 0.375
+      }
+    },
+    {
+      "wall_s": 34.33567762374878,
+      "ctrl_seen": {
+        "pos_mse": 0.024772852804812492,
+        "success_rate": 0.75
+      },
+      "ctrl_unseen": {
+        "pos_mse": 0.3527050426918947,
+        "success_rate": 0.28125
+      },
+      "nar_seen": {
+        "exact_acc": 1.0
+      },
+      "nar_unseen": {
+        "exact_acc": 0.125
+      }
+    },
+    {
+      "wall_s": 33.90095233917236,
+      "ctrl_seen": {
+        "pos_mse": 0.026296342895897436,
+        "success_rate": 0.71875
+      },
+      "ctrl_unseen": {
+        "pos_mse": 0.438078849419818,
+        "success_rate": 0.1875
+      },
+      "nar_seen": {
+        "exact_acc": 1.0
+      },
+      "nar_unseen": {
+        "exact_acc": 0.125
+      }
+    }
+  ],
+  "verdict": {
+    "sorc_seen_control_over_95pct": false,
+    "sorc_unseen_zeroshot_compositional_control_over_85pct": false,
+    "sorc_seen_narration_over_95pct": true,
+    "sorc_unseen_zeroshot_compositional_narration_over_85pct": false,
+    "sorc_unbroken_midflight_switch_to_unseen_command": false,
+    "sorc_zeroshot_beats_or_matches_bptt_gru": true,
+    "ALL_PASS": false
+  }
+}

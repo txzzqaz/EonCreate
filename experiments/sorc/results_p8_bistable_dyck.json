@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p8_bistable_dyck.py",
+    "wall": 105.0798065662384
+  },
+  "ntc_and_neutral": {
+    "time_rescale_c0.5_max_diff": 0.0,
+    "time_rescale_c2.0_max_diff": 0.0,
+    "neutral_expand_max_diff": 0.0
+  },
+  "dyck_results": {
+    "L20": {
+      "L": 20,
+      "shortcut": 0.7030878859857482,
+      "u103_ctrnn": 0.9216152019002375,
+      "sorc_linear": 0.9833729216152018,
+      "sorc_bistable": 0.9714964370546318,
+      "frac_latched": 0.40234375
+    },
+    "L40": {
+      "L": 40,
+      "shortcut": 0.6270783847980997,
+      "u103_ctrnn": 0.8147268408551069,
+      "sorc_linear": 0.8907363420427553,
+      "sorc_bistable": 0.8836104513064132,
+      "frac_latched": 0.3870982142857143
+    },
+    "L80": {
+      "L": 80,
+      "shortcut": 0.5676959619952494,
+      "u103_ctrnn": 0.7315914489311164,
+      "sorc_linear": 0.838479809976247,
+      "sorc_bistable": 0.7838479809976246,
+      "frac_latched": 0.45887276785714287
+    },
+    "L160": {
+      "L": 160,
+      "shortcut": 0.5391923990498813,
+      "u103_ctrnn": 0.6484560570071259,
+      "sorc_linear": 0.6532066508313539,
+      "sorc_bistable": 0.667458432304038,
+      "frac_latched": 0.49722098214285715
+    }
+  },
+  "verdict": {
+    "ntc_time_rescaling_exact": true,
+    "neutral_expansion_exact": true,
+    "L80_breaks_85pct_wall": false,
+    "L80_beats_linear_sorc_and_u103": false,
+    "L160_beats_linear_sorc_and_u103": false,
+    "ALL_PASS": false
+  }
+}

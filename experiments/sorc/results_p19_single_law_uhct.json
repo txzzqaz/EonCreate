@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p19_single_law_uhct.py",
+    "device": "cuda",
+    "total_wall_s": 336.1,
+    "grad_enabled": false
+  },
+  "status": {
+    "t": 499.9,
+    "device": "cuda",
+    "learning_law": "UnifiedPrecisionKalman (ZERO autograd, ZERO torch.optim)",
+    "n_homogeneous_sheets": 4,
+    "sheet_class": "UnifiedFieldSheet",
+    "births": [
+      [
+        "1d_ood_step_7501",
+        1
+      ],
+      [
+        "sym_ood_surp_18.70",
+        2
+      ],
+      [
+        "sym_ood_surp_21.43",
+        3
+      ]
+    ],
+    "per_sheet": [
+      {
+        "idx": 0,
+        "1d_mature": true,
+        "1d_R": 3e-10,
+        "field_frames": 630,
+        "sym_tokens": 24366,
+        "sym_ema_bpb": 0.25,
+        "neutral_spatial_branches": 1
+      },
+      {
+        "idx": 1,
+        "1d_mature": true,
+        "1d_R": 2e-10,
+        "field_frames": 0,
+        "sym_tokens": 0,
+        "sym_ema_bpb": 6.0,
+        "neutral_spatial_branches": 0
+      },
+      {
+        "idx": 2,
+        "1d_mature": false,
+        "1d_R": 0.05,
+        "field_frames": 0,
+        "sym_tokens": 5998080,
+        "sym_ema_bpb": 1.438,
+        "neutral_spatial_branches": 0
+      },
+      {
+        "idx": 3,
+        "1d_mature": false,
+        "1d_R": 0.05,
+        "field_frames": 0,
+        "sym_tokens": 5998080,
+        "sym_ema_bpb": 1.221,
+        "neutral_spatial_branches": 0
+      }
+    ]
+  },
+  "physics_checks": {
+    "lin_err": 0.0,
+    "ntc_err": 0.0,
+    "neutral_err": 0.0,
+    "field_drag": 0.0
+  },
+  "M1_neuralmag_1pass": {
+    "train_wall_s": 118.2,
+    "effective_params": 10116,
+    "test_relL2_pct": 2.557,
+    "test_mae_oe": 4.584,
+    "test_corr": 0.999566,
+    "test_median_worst_oe": 121.7,
+    "by_res_relL2_pct": {
+      "128": 1.93,
+      "256": 1.74,
+      "512": 3.04
+    },
+    "nonsq_relL2_pct": 3.63,
+    "latency_fp16_cl_eager": {
+      "128x128_ms": 0.34,
+      "256x256_ms": 0.41,
+      "512x512_ms": 1.09
+    }
+  },
+  "M1_task_physics": {
+    "median_dHc_oe": 8.14,
+    "max_dHc_oe": 41.47,
+    "mean_loop_mae": 0.00761,
+    "relax_mean_dm_pct": 0.844,
+    "relax_med_energy_err_pct": 0.116,
+    "relax_vortex_match_rate": 1.0,
+    "relax_512_ms_step": 5.84
+  },
+  "M1b_mag_narration": {
+    "train_wall_s": 9.3,
+    "geom_acc": 1.0,
+    "tex_acc": 0.92,
+    "peak_acc": 0.9467,
+    "exact_acc": 0.8667
+  },
+  "M2_chaos": {
+    "l63_1s": 3.615376758432832e-09,
+    "ros_1s": 3.1880774386629116e-10
+  },
+  "M3_tinystories": {
+    "bpb": 1.73308784434038,
+    "top1": 0.6562185381569233,
+    "top5": 0.8962346466205786,
+    "active_sheets": [
+      0,
+      2,
+      3
+    ],
+    "mean_responsibilities": [
+      5.525471245019631e-15,
+      0.9949064441228226,
+      0.005093555877174914
+    ]
+  },
+  "M4_python_code": {
+    "bpb": 2.0664272336243137,
+    "top1": 0.660245654070743,
+    "top5": 0.8775085576213169,
+    "active_sheets": [
+      0,
+      2,
+      3
+    ],
+    "mean_responsibilities": [
+      3.6288606265518657e-13,
+      0.008837011691847986,
+      0.9911629883077986
+    ],
+    "bracket_close_acc": 0.9728260869565217
+  },
+  "verdict": {
+    "zero_autograd_globally_enforced": true,
+    "single_homogeneous_class_and_4_sheets": true,
+    "exact_maxwell_ntc_and_neutral_expand": true,
+    "M1_single_pass_kalman_beats_unet_accuracy_worst_and_speed": false,
+    "M1_task_physics_beats_paper_hc_and_unet_relax": true,
+    "M1b_zero_autograd_mag_narration_strong": true,
+    "M2_chaos_zero_id_precision": true,
+    "M3_M4_zero_autograd_lm_beats_gru128_top1_and_routes": true,
+    "ALL_PASS": false
+  }
+}

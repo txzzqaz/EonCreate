@@ -1,0 +1,576 @@
+{
+  "meta": {
+    "model_name": "EonCreate",
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p25b_eoncreate_24corpora_saturation.py",
+    "device": "cuda",
+    "phase2_wall_s": 678.2
+  },
+  "saturation_summary": {
+    "total_corpora_ingested": 24,
+    "peak_sheets": 8,
+    "final_sheets": 7,
+    "peak_params": 15848320,
+    "final_params": 13867280,
+    "tail_7_births": 0,
+    "final_no_growth_streak": 7,
+    "max_no_growth_streak": 7,
+    "coalesce_events": [
+      {
+        "step": 17,
+        "absorbed_sheet": 8,
+        "into_host": 4,
+        "delta_bpb": -0.206
+      },
+      {
+        "step": 19,
+        "absorbed_sheet": 7,
+        "into_host": 4,
+        "delta_bpb": 0.1536
+      }
+    ],
+    "mean_12corpus_zero_id_bpb": 1.8893,
+    "mean_12corpus_zero_id_top1": 0.6211
+  },
+  "emergent_sheets": [
+    {
+      "sheet": "S0",
+      "n_corpora": 1,
+      "corpora": [
+        "local_tinystories"
+      ],
+      "ema_bpb": 1.315
+    },
+    {
+      "sheet": "S1",
+      "n_corpora": 2,
+      "corpora": [
+        "hf_python_25k",
+        "hf_codealpaca"
+      ],
+      "ema_bpb": 1.613
+    },
+    {
+      "sheet": "S2",
+      "n_corpora": 2,
+      "corpora": [
+        "local_zh_wiki",
+        "hf_alpaca_zh"
+      ],
+      "ema_bpb": 2.428
+    },
+    {
+      "sheet": "S3",
+      "n_corpora": 1,
+      "corpora": [
+        "hf_gsm8k_math"
+      ],
+      "ema_bpb": 1.487
+    },
+    {
+      "sheet": "S4",
+      "n_corpora": 15,
+      "corpora": [
+        "hf_wikitext103",
+        "hf_sciq_science",
+        "hf_alpaca_en",
+        "hf_cnn_news",
+        "hf_bbc_news",
+        "hf_squad_qa",
+        "hf_oasst1_chat",
+        "hf_dolly_qa",
+        "hf_20newsgroups",
+        "local_pg19_books",
+        "hf_boolq",
+        "hf_hellaswag",
+        "hf_rottentomatoes",
+        "hf_dbpedia14",
+        "hf_xsum_news"
+      ],
+      "ema_bpb": 1.852
+    },
+    {
+      "sheet": "S5",
+      "n_corpora": 1,
+      "corpora": [
+        "hf_ag_news"
+      ],
+      "ema_bpb": 2.077
+    },
+    {
+      "sheet": "S6",
+      "n_corpora": 2,
+      "corpora": [
+        "hf_imdb_reviews",
+        "hf_yelp_reviews"
+      ],
+      "ema_bpb": 1.992
+    }
+  ],
+  "trajectory_24_steps": [
+    {
+      "step": 1,
+      "corpus": "local_tinystories",
+      "action": "BIRTH_INIT",
+      "probe_best_bpb": 8.0,
+      "probe_best_excess": 8.0,
+      "post_eval_bpb": 1.3153,
+      "post_eval_top1": 0.7241,
+      "n_sheets": 1,
+      "total_params": 1981040,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 56.6
+    },
+    {
+      "step": 2,
+      "corpus": "hf_python_25k",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 8.716,
+      "probe_best_excess": 7.4007,
+      "post_eval_bpb": 1.6544,
+      "post_eval_top1": 0.7087,
+      "n_sheets": 2,
+      "total_params": 3962080,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 58.9
+    },
+    {
+      "step": 3,
+      "corpus": "local_zh_wiki",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 20.4576,
+      "probe_best_excess": 19.1423,
+      "post_eval_bpb": 2.4643,
+      "post_eval_top1": 0.5135,
+      "n_sheets": 3,
+      "total_params": 5943120,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 63.3
+    },
+    {
+      "step": 4,
+      "corpus": "hf_gsm8k_math",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 4.6063,
+      "probe_best_excess": 2.9519,
+      "post_eval_bpb": 1.4871,
+      "post_eval_top1": 0.697,
+      "n_sheets": 4,
+      "total_params": 7924160,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 66.5
+    },
+    {
+      "step": 5,
+      "corpus": "hf_wikitext103",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 3.8594,
+      "probe_best_excess": 2.3722,
+      "post_eval_bpb": 2.1036,
+      "post_eval_top1": 0.5912,
+      "n_sheets": 5,
+      "total_params": 9905200,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 88.0
+    },
+    {
+      "step": 6,
+      "corpus": "hf_ag_news",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 3.1637,
+      "probe_best_excess": 1.0601,
+      "post_eval_bpb": 2.0769,
+      "post_eval_top1": 0.6018,
+      "n_sheets": 6,
+      "total_params": 11886240,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 98.1
+    },
+    {
+      "step": 7,
+      "corpus": "hf_sciq_science",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.8317,
+      "probe_best_excess": 0.7281,
+      "post_eval_bpb": 1.7371,
+      "post_eval_top1": 0.639,
+      "n_sheets": 6,
+      "total_params": 11886240,
+      "consecutive_no_growth": 1,
+      "coalesced": null,
+      "wall_s": 71.0
+    },
+    {
+      "step": 8,
+      "corpus": "hf_imdb_reviews",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 3.005,
+      "probe_best_excess": 1.0297,
+      "post_eval_bpb": 2.0425,
+      "post_eval_top1": 0.5945,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 110.2
+    },
+    {
+      "step": 9,
+      "corpus": "hf_alpaca_en",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.1988,
+      "probe_best_excess": 0.2235,
+      "post_eval_bpb": 1.814,
+      "post_eval_top1": 0.6304,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 1,
+      "coalesced": null,
+      "wall_s": 64.4
+    },
+    {
+      "step": 10,
+      "corpus": "hf_codealpaca",
+      "action": "ABSORB_INTO_S1",
+      "probe_best_bpb": 2.6022,
+      "probe_best_excess": 0.9477,
+      "post_eval_bpb": 1.5359,
+      "post_eval_top1": 0.717,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 2,
+      "coalesced": null,
+      "wall_s": 77.0
+    },
+    {
+      "step": 11,
+      "corpus": "hf_alpaca_zh",
+      "action": "ABSORB_INTO_S2",
+      "probe_best_bpb": 3.2291,
+      "probe_best_excess": 0.7649,
+      "post_eval_bpb": 2.3611,
+      "post_eval_top1": 0.5187,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 3,
+      "coalesced": null,
+      "wall_s": 79.1
+    },
+    {
+      "step": 12,
+      "corpus": "hf_cnn_news",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.3487,
+      "probe_best_excess": 0.4298,
+      "post_eval_bpb": 1.9977,
+      "post_eval_top1": 0.5899,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 4,
+      "coalesced": null,
+      "wall_s": 83.3
+    },
+    {
+      "step": 13,
+      "corpus": "hf_bbc_news",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.4342,
+      "probe_best_excess": 0.4878,
+      "post_eval_bpb": 1.9516,
+      "post_eval_top1": 0.5916,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 5,
+      "coalesced": null,
+      "wall_s": 81.4
+    },
+    {
+      "step": 14,
+      "corpus": "hf_yelp_reviews",
+      "action": "ABSORB_INTO_S6",
+      "probe_best_bpb": 2.5905,
+      "probe_best_excess": 0.548,
+      "post_eval_bpb": 1.8994,
+      "post_eval_top1": 0.6104,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 6,
+      "coalesced": null,
+      "wall_s": 85.7
+    },
+    {
+      "step": 15,
+      "corpus": "hf_squad_qa",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.1243,
+      "probe_best_excess": 0.1761,
+      "post_eval_bpb": 2.5081,
+      "post_eval_top1": 0.5884,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 7,
+      "coalesced": null,
+      "wall_s": 84.2
+    },
+    {
+      "step": 16,
+      "corpus": "hf_20newsgroups",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 2.9362,
+      "probe_best_excess": 0.9439,
+      "post_eval_bpb": 2.6365,
+      "post_eval_top1": 0.5145,
+      "n_sheets": 8,
+      "total_params": 15848320,
+      "consecutive_no_growth": 0,
+      "coalesced": null,
+      "wall_s": 131.3
+    },
+    {
+      "step": 17,
+      "corpus": "hf_oasst1_chat",
+      "action": "AUTONOMOUS_BIRTH",
+      "probe_best_bpb": 3.3492,
+      "probe_best_excess": 1.3568,
+      "post_eval_bpb": 2.4342,
+      "post_eval_top1": 0.5272,
+      "n_sheets": 8,
+      "total_params": 15848320,
+      "consecutive_no_growth": 0,
+      "coalesced": {
+        "step": 17,
+        "absorbed_sheet": 8,
+        "into_host": 4,
+        "delta_bpb": -0.206
+      },
+      "wall_s": 92.4
+    },
+    {
+      "step": 18,
+      "corpus": "local_pg19_books",
+      "action": "ABSORB_INTO_S7",
+      "probe_best_bpb": 2.6273,
+      "probe_best_excess": -0.0092,
+      "post_eval_bpb": 2.1114,
+      "post_eval_top1": 0.5667,
+      "n_sheets": 8,
+      "total_params": 15848320,
+      "consecutive_no_growth": 1,
+      "coalesced": null,
+      "wall_s": 108.1
+    },
+    {
+      "step": 19,
+      "corpus": "hf_dolly_qa",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.5543,
+      "probe_best_excess": 0.4103,
+      "post_eval_bpb": 2.0504,
+      "post_eval_top1": 0.5842,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 2,
+      "coalesced": {
+        "step": 19,
+        "absorbed_sheet": 7,
+        "into_host": 4,
+        "delta_bpb": 0.1536
+      },
+      "wall_s": 59.5
+    },
+    {
+      "step": 20,
+      "corpus": "hf_boolq",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.4464,
+      "probe_best_excess": 0.3304,
+      "post_eval_bpb": 1.8949,
+      "post_eval_top1": 0.6196,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 3,
+      "coalesced": null,
+      "wall_s": 82.3
+    },
+    {
+      "step": 21,
+      "corpus": "hf_hellaswag",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.332,
+      "probe_best_excess": 0.2824,
+      "post_eval_bpb": 1.4928,
+      "post_eval_top1": 0.6755,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 4,
+      "coalesced": null,
+      "wall_s": 84.2
+    },
+    {
+      "step": 22,
+      "corpus": "hf_rottentomatoes",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.5172,
+      "probe_best_excess": 0.6347,
+      "post_eval_bpb": 1.8285,
+      "post_eval_top1": 0.6129,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 5,
+      "coalesced": null,
+      "wall_s": 86.1
+    },
+    {
+      "step": 23,
+      "corpus": "hf_dbpedia14",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.5047,
+      "probe_best_excess": 0.6383,
+      "post_eval_bpb": 1.8112,
+      "post_eval_top1": 0.6408,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 6,
+      "coalesced": null,
+      "wall_s": 86.6
+    },
+    {
+      "step": 24,
+      "corpus": "hf_xsum_news",
+      "action": "ABSORB_INTO_S4",
+      "probe_best_bpb": 2.1502,
+      "probe_best_excess": 0.3004,
+      "post_eval_bpb": 1.8573,
+      "post_eval_top1": 0.6169,
+      "n_sheets": 7,
+      "total_params": 13867280,
+      "consecutive_no_growth": 7,
+      "coalesced": null,
+      "wall_s": 88.1
+    }
+  ],
+  "final_zero_id_eval": {
+    "local_tinystories": {
+      "bpb": 1.2684,
+      "top1": 0.7258,
+      "routed": "S0",
+      "weight": 0.7789
+    },
+    "hf_python_25k": {
+      "bpb": 1.1648,
+      "top1": 0.7803,
+      "routed": "S1",
+      "weight": 0.9631
+    },
+    "local_zh_wiki": {
+      "bpb": 2.4607,
+      "top1": 0.5306,
+      "routed": "S2",
+      "weight": 0.9933
+    },
+    "hf_gsm8k_math": {
+      "bpb": 1.4431,
+      "top1": 0.6975,
+      "routed": "S3",
+      "weight": 0.8222
+    },
+    "hf_wikitext103": {
+      "bpb": 2.1942,
+      "top1": 0.5834,
+      "routed": "S4",
+      "weight": 0.6937
+    },
+    "hf_imdb_reviews": {
+      "bpb": 2.0179,
+      "top1": 0.5876,
+      "routed": "S6",
+      "weight": 0.4803
+    },
+    "hf_dolly_qa": {
+      "bpb": 2.0099,
+      "top1": 0.5843,
+      "routed": "S4",
+      "weight": 0.6385
+    },
+    "hf_boolq": {
+      "bpb": 2.0985,
+      "top1": 0.5848,
+      "routed": "S4",
+      "weight": 0.6773
+    },
+    "hf_hellaswag": {
+      "bpb": 1.9314,
+      "top1": 0.6042,
+      "routed": "S4",
+      "weight": 0.7183
+    },
+    "hf_rottentomatoes": {
+      "bpb": 2.1449,
+      "top1": 0.5692,
+      "routed": "S4",
+      "weight": 0.5187
+    },
+    "hf_dbpedia14": {
+      "bpb": 2.0617,
+      "top1": 0.5932,
+      "routed": "S4",
+      "weight": 0.7189
+    },
+    "hf_xsum_news": {
+      "bpb": 1.8765,
+      "top1": 0.6121,
+      "routed": "S4",
+      "weight": 0.7558
+    }
+  },
+  "verdict": {
+    "zero_new_params_across_all_final_7_novel_corpora_steps_18_to_24": true,
+    "parameter_count_strictly_saturated_or_shrunk": true,
+    "self_convergence_coalescence_occurred_in_lifelong_stream": true,
+    "sublinear_24_corpora_compressed_into_at_most_8_sheets": true,
+    "strong_zero_id_generalization_across_early_and_new_corpora": true,
+    "ALL_PASS": true
+  },
+  "zero_id_generation_samples": [
+    {
+      "domain": "English Story",
+      "routed_top_sheet": "S0",
+      "routed_weight": 0.9995,
+      "prompt": "Once upon a time, a little girl named Lily found a shiny ",
+      "completion": "star on it. She wanted to see what was inside. She took the cage back to the mailbox. She was very shy. She pu"
+    },
+    {
+      "domain": "Python Code",
+      "routed_top_sheet": "S1",
+      "routed_weight": 0.9948,
+      "prompt": "def compute_sum(numbers):\n    total = 0\n    for ",
+      "completion": "num in nums:\n        if num % i == 0:\n            result = num;\n            num = num\n              sum += num"
+    },
+    {
+      "domain": "Chinese Wiki",
+      "routed_top_sheet": "S2",
+      "routed_weight": 1.0,
+      "prompt": "中华人民共和国成立于1949年，其首都是",
+      "completion": "改善公司可能和解放区党委书记。\n\n1949年10月，遇到西藏自治区苏线，中共陕西省军"
+    },
+    {
+      "domain": "Math GSM8K",
+      "routed_top_sheet": "S4",
+      "routed_weight": 0.9804,
+      "prompt": "Question: Sarah has 12 apples and buys 8 more apples. How many apples does she have?\nAnswer: ",
+      "completion": "The problem is considered a large game for the first film of the work at the school.\nThe last two semi-finals"
+    },
+    {
+      "domain": "English News",
+      "routed_top_sheet": "S5",
+      "routed_weight": 0.6274,
+      "prompt": "LONDON (BBC News) - Scientists announced today that a new ",
+      "completion": "coach of Apple #30, 2005 security estication from a computer serious companion will be a touch the first peopl"
+    }
+  ]
+}

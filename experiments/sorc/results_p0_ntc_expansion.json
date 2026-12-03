@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p0_ntc_expansion.py",
+    "wall": 3.7016396522521973
+  },
+  "time_rescaling": {
+    "c=0.5": {
+      "max_x_diff": 6.661338147750939e-16,
+      "max_W_diff": 9.367506770274758e-17,
+      "max_L_diff": 6.938893903907228e-17
+    },
+    "c=2.0": {
+      "max_x_diff": 7.216449660063518e-16,
+      "max_W_diff": 1.0408340855860843e-16,
+      "max_L_diff": 1.249000902703301e-16
+    }
+  },
+  "irregular_and_refinement": {
+    "coarse_vs_fine_max_diff": 0.0001223733208511879,
+    "irregular_vs_fine_max_diff": 0.00020882583417514144,
+    "max_abs_x": 1.1233397592362935
+  },
+  "neutral_expansion": {
+    "expand_x_max_diff": 0.0,
+    "expand_e_max_diff": 0.0,
+    "project_x_max_diff": 0.0,
+    "post_plasticity_cross_W_norm": 1.9524555975055597
+  },
+  "self_sustainment": {
+    "steps": 10000,
+    "finite": true,
+    "max_abs_x": 1.5307411027431552,
+    "max_abs_W": 1.2064118467252645,
+    "pred_mse_early": 0.08454531704408258,
+    "pred_mse_late": 0.006510741335523159,
+    "error_drop_ratio": 0.07700889372889108
+  },
+  "verdict": {
+    "pass_time_rescaling": true,
+    "pass_irregular_query": true,
+    "pass_neutral_expansion": true,
+    "pass_self_sustainment": true,
+    "ALL_PASS": true
+  }
+}

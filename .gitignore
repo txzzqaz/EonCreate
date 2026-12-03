@@ -1,0 +1,65 @@
+# 大件二进制留在磁盘，不进历史（脑子、语料、音频、日志）
+data/
+runs/**/*.sqlite3
+runs/**/*.sqlite3-wal
+runs/**/*.sqlite3-shm
+runs/**/*.wav
+runs/**/*.npy
+runs/**/*.npz
+archive/**/*.sqlite3
+archive/**/*.wav
+*.log
+
+# Python
+__pycache__/
+*.py[co]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# 临时
+*.tmp
+
+# 派生日志与媒体（可从 result.json 复现，不必进历史）
+*.jsonl
+*.mkv
+*.mp4
+*.gif
+archive/pre-v3/runs/
+
+*.npz
+
+*.npy
+
+# 编译产物
+*.so
+
+# .NET 构建产物（bin/obj 可由源码重建）
+bin/
+obj/
+
+# 本地大体积模型权重、运行快照与外部二进制（不进 git 历史）
+models/
+runs/
+run/
+archives/
+dist/
+pool/
+tools/katago-cuda/
+state.bin
+.tmp-*
+*.pt
+*.pth
+*.ckpt
+*.bin
+experiments/sorc/p23_ckpt/
+experiments/sorc/p25_lifelong_ckpt/
+experiments/sorc/p27_eoncreate_distill_ckpt/
+experiments/sorc/p28_eoncreate_surgery_ckpt/
+experiments/sorc/p30_eoncreate_50m_scratch/
+experiments/sorc/p32_emergent_50m_textbooks/
+
+# --- open-source hygiene ---
+*.safetensors
+LICENSES/
+CLA.md

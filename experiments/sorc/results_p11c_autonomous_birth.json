@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p11c_autonomous_birth.py",
+    "wall": 154.9627287387848
+  },
+  "mean": {
+    "n_blocks": 3.3333333333333335,
+    "l63_1s": 2.812281447060888e-08,
+    "l63_r25": 1.7783504270071198e-05,
+    "text_top1": 0.37656099903938517,
+    "text_top5": 0.571170254845454,
+    "ros_1s": 6.107307325773048e-10,
+    "ros_r25": 1.6288193815286361e-07
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "n_blocks": 3,
+      "birth_steps": [
+        8001,
+        28010
+      ],
+      "true_shifts": [
+        7999,
+        27998
+      ],
+      "birth_lags": [
+        2,
+        12
+      ],
+      "l63_1s": 2.1781155272379814e-08,
+      "l63_r25": 4.543364843729395e-05,
+      "text_top1": 0.38650618748940496,
+      "text_top5": 0.5943380233937956,
+      "ros_1s": 2.325913861136815e-10,
+      "ros_r25": 8.370423572201055e-08
+    },
+    {
+      "seed": 1,
+      "n_blocks": 3,
+      "birth_steps": [
+        8001,
+        28033
+      ],
+      "true_shifts": [
+        7999,
+        27998
+      ],
+      "birth_lags": [
+        2,
+        35
+      ],
+      "l63_1s": 5.98158684700088e-08,
+      "l63_r25": 6.866681257579922e-06,
+      "text_top1": 0.3654856755382268,
+      "text_top5": 0.5575521274792338,
+      "ros_1s": 1.147132240683271e-09,
+      "ros_r25": 2.5002799466300964e-07
+    },
+    {
+      "seed": 2,
+      "n_blocks": 4,
+      "birth_steps": [
+        8001,
+        28012,
+        29818
+      ],
+      "true_shifts": [
+        7999,
+        27998
+      ],
+      "birth_lags": null,
+      "l63_1s": 2.7714196694380233e-09,
+      "l63_r25": 1.0501831153397222e-06,
+      "text_top1": 0.3776911340905238,
+      "text_top5": 0.5616206136633327,
+      "ros_1s": 4.524685709349619e-10,
+      "ros_r25": 1.5491358407357064e-07
+    }
+  ],
+  "verdict": {
+    "autonomous_exact_3_blocks_zero_spurious_births": false,
+    "autonomous_birth_within_25_steps_of_unseen_shift": false,
+    "zero_drag_L63": true,
+    "zero_drag_Text_over_37pct": true,
+    "zero_drag_Rossler": true,
+    "ALL_PASS": false
+  }
+}

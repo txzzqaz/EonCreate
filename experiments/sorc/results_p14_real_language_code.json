@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p14_real_language_code.py",
+    "device": "cuda",
+    "wall": 108.45152926445007
+  },
+  "tinystories": {
+    "vocab_size": 66,
+    "ngrams": {
+      "unigram": {
+        "bpb": 4.45448058612535,
+        "top1": 0.1882792186145743
+      },
+      "bigram": {
+        "bpb": 3.2963461334696165,
+        "top1": 0.3139542636175745
+      },
+      "4gram_interp": {
+        "bpb": 1.8796805908726812,
+        "top1": 0.6095219043808762
+      }
+    },
+    "sorc_resonant_only": {
+      "bpb": 2.4158572354239034,
+      "top1": 0.5250016779649641,
+      "top5": 0.8313309618095174,
+      "wall_s": 3.332473039627075
+    },
+    "sorc_res_plus_wave": {
+      "bpb": 2.3609006721397114,
+      "top1": 0.5313108262299483,
+      "top5": 0.8379085844687563,
+      "wall_s": 22.33876371383667
+    },
+    "gru128_bptt": {
+      "bpb": 2.097504193541133,
+      "top1": 0.582925021648407,
+      "top5": 0.8584468960762024,
+      "wall_s": 0.22543096542358398
+    }
+  },
+  "python_code": {
+    "vocab_size": 80,
+    "ngrams": {
+      "unigram": {
+        "bpb": 4.732125797684745,
+        "top1": 0.24334955663710914
+      },
+      "bigram": {
+        "bpb": 3.73958385056723,
+        "top1": 0.3274884992332822
+      },
+      "4gram_interp": {
+        "bpb": 2.540558286383518,
+        "top1": 0.590784823631393
+      }
+    },
+    "sorc_resonant_only": {
+      "bpb": 2.8973694541398984,
+      "top1": 0.4896301765219142,
+      "top5": 0.7660245654070743,
+      "bracket_close_acc": 0.9195121951219513,
+      "bracket_close_n": 410,
+      "wall_s": 3.2167091369628906
+    },
+    "sorc_res_plus_wave": {
+      "bpb": 2.8301408574953815,
+      "top1": 0.501577287066246,
+      "top5": 0.7783743875427881,
+      "bracket_close_acc": 0.9317073170731708,
+      "bracket_close_n": 410,
+      "wall_s": 27.502996683120728,
+      "bracket_velocities": {
+        "(": 0.63,
+        ")": 0.015,
+        "[": 0.18,
+        "]": -0.08,
+        "{": 0.282,
+        "}": 0.094
+      }
+    },
+    "gru128_bptt": {
+      "bpb": 2.6994061513257264,
+      "top1": 0.5298342108726501,
+      "top5": 0.7858916521072388,
+      "wall_s": 0.1216878890991211,
+      "bracket_close_acc": 0.8853658437728882
+    }
+  },
+  "verdict": {
+    "tinystories_breaks_50pct_top1_and_beats_4gram": false,
+    "python_breaks_55pct_top1_and_beats_4gram": false,
+    "wave_improves_bpb_over_resonant_only_on_tinystories": true,
+    "wave_improves_bpb_over_resonant_only_on_python": true,
+    "wave_improves_python_bracket_closing": true
+  }
+}

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use EonCreate in academic work, please cite both the software and the paper draft."
+title: "EonCreate (SORC/UHCT): A Self-Organizing Spatiotemporal PDE Continuum with Bidirectional Capacity Breathing, Zero-Autograd Precision-Kalman Learning, and Organic Distributed Intelligence"
+abstract: >-
+  A single homogeneous continuous-time field tissue trained by one site-local
+  Precision-Kalman law with zero autograd, zero task IDs, zero hard weight
+  freezing, exact 0.0 neutral capacity expansion, autonomous birth/mitosis/
+  coalescence, and bidirectional capacity breathing.
+type: software
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-12-02"
+repository-code: "https://github.com/txzzqaz/EonCreate"
+url: "https://github.com/txzzqaz/EonCreate"
+keywords:
+  - continuous-time neural networks
+  - spatiotemporal PDE
+  - precision Kalman
+  - continual learning
+  - lifelong learning
+  - micromagnetics
+  - unconditional generalization
+authors:
+  - family-names: "txzzqaz"
+    given-names: "txzzqaz"
+    orcid: "https://orcid.org/0009-0000-6714-8833"
+    affiliation: "Independent Researcher"
+preferred-citation:
+  type: article
+  title: "EonCreate (SORC/UHCT): A Self-Organizing Spatiotemporal PDE Continuum with Bidirectional Capacity Breathing and Zero-Autograd Precision-Kalman Learning"
+  year: 2026
+  authors:
+    - family-names: "txzzqaz"
+      given-names: "txzzqaz"
+  journal: "arXiv preprint"
+  notes: "Draft v1.1 — replace with the assigned arXiv identifier on submission."

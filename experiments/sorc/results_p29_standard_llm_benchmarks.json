@@ -1,0 +1,186 @@
+{
+  "benchmarks": {
+    "MMLU (500)": {
+      "qwen_0.5b": {
+        "acc": 45.2,
+        "n": 500,
+        "random": 25.0
+      },
+      "eoncreate_0.5b": {
+        "acc": 27.8,
+        "n": 500,
+        "random": 25.0
+      },
+      "retention_pct": 61.5
+    },
+    "C-Eval (10 subjs)": {
+      "qwen_0.5b": {
+        "acc": 41.49,
+        "n": 241,
+        "random": 25.0
+      },
+      "eoncreate_0.5b": {
+        "acc": 21.16,
+        "n": 241,
+        "random": 25.0
+      },
+      "retention_pct": 51.0
+    },
+    "ARC-Easy (300)": {
+      "qwen_0.5b": {
+        "acc": 57.67,
+        "n": 300,
+        "random": 25.0
+      },
+      "eoncreate_0.5b": {
+        "acc": 51.0,
+        "n": 300,
+        "random": 25.0
+      },
+      "retention_pct": 88.4
+    },
+    "ARC-Challenge (300)": {
+      "qwen_0.5b": {
+        "acc": 35.0,
+        "n": 300,
+        "random": 25.0
+      },
+      "eoncreate_0.5b": {
+        "acc": 30.0,
+        "n": 300,
+        "random": 25.0
+      },
+      "retention_pct": 85.7
+    },
+    "HellaSwag (300)": {
+      "qwen_0.5b": {
+        "acc": 44.33,
+        "n": 300,
+        "random": 25.0
+      },
+      "eoncreate_0.5b": {
+        "acc": 43.0,
+        "n": 300,
+        "random": 25.0
+      },
+      "retention_pct": 97.0
+    },
+    "BoolQ (300)": {
+      "qwen_0.5b": {
+        "acc": 59.0,
+        "n": 300,
+        "random": 50.0
+      },
+      "eoncreate_0.5b": {
+        "acc": 42.67,
+        "n": 300,
+        "random": 50.0
+      },
+      "retention_pct": 72.3
+    },
+    "PIQA (300)": {
+      "qwen_0.5b": {
+        "acc": 72.67,
+        "n": 300,
+        "random": 50.0
+      },
+      "eoncreate_0.5b": {
+        "acc": 69.33,
+        "n": 300,
+        "random": 50.0
+      },
+      "retention_pct": 95.4
+    },
+    "WinoGrande (300)": {
+      "qwen_0.5b": {
+        "acc": 55.67,
+        "n": 300,
+        "random": 50.0
+      },
+      "eoncreate_0.5b": {
+        "acc": 54.0,
+        "n": 300,
+        "random": 50.0
+      },
+      "retention_pct": 97.0
+    },
+    "GSM8K (80)": {
+      "qwen_0.5b": {
+        "acc": 12.5,
+        "n": 80,
+        "random": 0.0
+      },
+      "eoncreate_0.5b": {
+        "acc": 2.5,
+        "n": 80,
+        "random": 0.0
+      },
+      "retention_pct": 20.0
+    },
+    "HumanEval (80)": {
+      "qwen_0.5b": {
+        "pass@1": 43.75,
+        "n": 80,
+        "random": 0.0
+      },
+      "eoncreate_0.5b": {
+        "pass@1": 13.75,
+        "n": 80,
+        "random": 0.0
+      },
+      "retention_pct": 31.4
+    }
+  },
+  "needle_in_haystack": {
+    "qwen_0.5b": {
+      "L_256": 100.0,
+      "L_1024": 100.0,
+      "L_2048": 100.0
+    },
+    "eoncreate_0.5b": {
+      "L_256": 0.0,
+      "L_1024": 0.0,
+      "L_2048": 0.0
+    }
+  },
+  "long_context_scaling": {
+    "L_512": {
+      "qwen_extra_vram_mb": 155.9,
+      "eoncreate_extra_vram_mb": 228.5,
+      "qwen_decode_ms_tok": 10.17,
+      "eoncreate_decode_ms_tok": 28.64,
+      "qwen_prefill_ms": 29.4,
+      "eoncreate_prefill_ms": 141.7
+    },
+    "L_2048": {
+      "qwen_extra_vram_mb": 621.5,
+      "eoncreate_extra_vram_mb": 228.5,
+      "qwen_decode_ms_tok": 10.07,
+      "eoncreate_decode_ms_tok": 28.45,
+      "qwen_prefill_ms": 114.4,
+      "eoncreate_prefill_ms": 517.1
+    },
+    "L_8192": {
+      "qwen_extra_vram_mb": 2484.0,
+      "eoncreate_extra_vram_mb": 228.5,
+      "qwen_decode_ms_tok": 10.65,
+      "eoncreate_decode_ms_tok": 28.37,
+      "qwen_prefill_ms": 647.1,
+      "eoncreate_prefill_ms": 2101.4
+    },
+    "L_16384": {
+      "qwen_extra_vram_mb": -1.0,
+      "eoncreate_extra_vram_mb": 228.5,
+      "qwen_decode_ms_tok": -1.0,
+      "eoncreate_decode_ms_tok": 28.76,
+      "qwen_prefill_ms": -1.0,
+      "eoncreate_prefill_ms": 4167.6
+    }
+  },
+  "summary": {
+    "mean_10bench_qwen_0.5b": 46.73,
+    "mean_10bench_eoncreate_0.5b": 35.52,
+    "overall_retention_pct": 76.0,
+    "total_wall_s": 1220.9
+  }
+}

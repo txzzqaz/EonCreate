@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "model_name": "EonCreate",
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p26_eoncreate_living_topology.py",
+    "device": "cuda",
+    "wall_s": 171.3
+  },
+  "partA_mitosis_self_differentiation": {
+    "trunk_params": 532268,
+    "branch_params": 706424,
+    "pre_mitosis_py_bpb": 1.797,
+    "pre_mitosis_zh_bpb": 2.5189,
+    "pre_mitosis_chunk_std": 0.4484,
+    "mitosis_triggered": true,
+    "mitosis_exact_neutral_diff": 0.0,
+    "clean_opposite_self_differentiation": true,
+    "py_routed_branch": "B0",
+    "py_purity": 0.8278,
+    "zh_routed_branch": "B1",
+    "zh_purity": 0.7361,
+    "post_mitosis_py_bpb": 1.6352,
+    "post_mitosis_zh_bpb": 2.3817,
+    "py_bpb_gain": 0.1618,
+    "zh_bpb_gain": 0.1372
+  },
+  "partB_shared_trunk_and_deep_composition": {
+    "birth_exact_neutral_diff": 0.0,
+    "total_3domain_shared_params": 2651540,
+    "param_savings_vs_3_full_sheets": 2.24,
+    "branch2_english_bpb": 1.4067,
+    "hybrid_zh_python_composition": {
+      "per_branch_bpb": {
+        "B0": 2.3057,
+        "B1": 2.3158,
+        "B2": 6.2437
+      },
+      "naive_equal_avg_bpb": 2.4196,
+      "surface_bayesian_bpb": 2.056,
+      "deep_hidden_composed_bpb": 2.0681,
+      "deep_hidden_composed_top1": 0.6325,
+      "mean_branch_weights": {
+        "B0": 0.4837,
+        "B1": 0.5034,
+        "B2": 0.0128
+      }
+    },
+    "best_single_branch_hybrid_bpb": 2.3057,
+    "deep_composition_beats_best_single_by_bpb": 0.2376,
+    "topology_log": [
+      {
+        "op": "mitosis_split",
+        "parent": 0,
+        "daughter": 1,
+        "eps": 0.0,
+        "reason": "bimodal_overload"
+      },
+      {
+        "op": "birth",
+        "branch": 2,
+        "reason": "english_narrative"
+      },
+      {
+        "op": "mitosis_split",
+        "parent": 2,
+        "daughter": 3,
+        "eps": 0.0,
+        "reason": "coalesce_test"
+      },
+      {
+        "op": "coalesce",
+        "removed": 3,
+        "into": 2,
+        "reason": "verified_redundant"
+      }
+    ]
+  },
+  "partC_zero_autograd_shared_factorization": {
+    "orig_params": 4608,
+    "factored_params": 1584,
+    "compression_ratio": 2.91,
+    "discovered_residual_ranks": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "orig_mean_mse": 1.3529451234438946e-07,
+    "factored_mean_mse": 4.972021635951964e-08
+  },
+  "verdict": {
+    "A_mitosis_exact_0_bitwise_neutrality": true,
+    "A_strict_a_mitosis_trigger_and_unlabeled_self_differentiation": false,
+    "A_mitosis_improves_both_domains_over_overloaded_single_branch": true,
+    "B_birth_exact_0_neutral_and_over_2x_shared_trunk_savings": true,
+    "B_deep_hidden_composition_beats_every_single_branch_on_hybrid_code": true,
+    "C_zero_autograd_shared_factorization_over_2.8x_compression_exact_rank1": true,
+    "ALL_PASS": false
+  }
+}

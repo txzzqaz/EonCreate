@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{EonCreate: Continuous-Time Spatiotemporal PDE Modules with Online Precision-Kalman Adaptation and Dynamic Capacity Control}}
+\author{EonCreate Research Team \\ \small Preprint Draft v2.1 (December 2026) \\ \small Code \& Logs: \texttt{src/sorc/}, \texttt{experiments/sorc/results\_p0..p29*.json}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sequence modeling, surrogate partial differential equation (PDE) simulation, and continual adaptation are commonly addressed with separate discrete-time architectures bound to fixed parameter graphs, $O(T)$ key-value caches, and external task boundaries. We investigate a unified continuous-time modeling framework---\textbf{EonCreate}---built around two operational constraints: (1) \emph{near-time continuity} (exact or Lipschitz continuous-time dynamics between events, time-rescaling invariance, constant $O(1)$ recurrent state memory, and reset-free stability), and (2) \emph{task-boundary-free continual adaptation} (no external task identifiers, no hard parameter freezing, exact \texttt{0.0} function-preserving structural edits, and internal self-supervised capacity regulation). EonCreate integrates five local continuous-time operators---damped excitable resonant modes ($\phi_{\text{exc}}$), Nagumo bistable latches, absorbing fourth-order skew-symmetric traveling waves (zero BPTT), nine-scale Maxwell-linear multipole convolutions, and multi-head continuous gated delta-rule associative states---with a site-local \textbf{Precision-Kalman update rule} ($J = \lambda I + \sum R_t^{-1}f_tf_t^T$, $P=J^{-1}$) and four topology operations (neutral birth, function-preserving mitosis, zero-data Bayesian coalescence, and shared-trunk factorization). Across 30 controlled experiments (P0--P29) on a single 8\,GB GPU (RTX 4060 Laptop), EonCreate: (i) reaches `98.7\%/99.0\%` on reset-free Dyck-2/3 at $L=160$ without BPTT; (ii) outperforms a 140k-pretrained 1.27M U-Net on real 2D \texttt{NeuralMAG} micromagnetics from scratch on 630 frames using 10.1k--43.8k parameters (`1.93\%` relL2, `7.52\,Oe` $H_c$, `0.49\%` 200-step LLG, `0.81--1.34\,ms`) while supporting zero-autograd field-to-English narration (`100.0\%` geometry, `92.0\%` texture); (iii) outperforms matched modern causal Transformers (RoPE+SwiGLU+SDPA) across four 2\,MB UTF-8 corpora (`1.953` vs.\ `1.975` bpb; 4/4 Top-1 wins) and 4-domain continual streaming (`1.92` vs.\ `3.45` bpb), while closely tracking a strictly matched `std=0.02`-initialized Transformer on 13M BPE stories (`PPL 6.85` vs.\ `6.53`); (iv) achieves `6/6` zero-dataset live user teaching and `2/2` contradiction rewriting with `0.00\%` English PPL drift, runs 63.4M parameters in `14.7\,MB` GPU VRAM, suppresses Byzantine WAN peers to `<0.003\%`, and saturates naturally across 24 HuggingFace corpora (`+0` new params on the final 7 datasets); and (v) converts all 24 attention layers of \texttt{Qwen2.5-0.5B-Instruct} to constant `2.62\,MB` gated-delta states in 13 minutes (`11.55` 5-domain PPL, flat `228.5\,MB` extra VRAM at $L=16{,}384$ where KV-cache OOMs). Across 10 standard LLM benchmarks, the 13-minute converted model retains `76.0\%` overall accuracy (`85.7\%--97.0\%` on ARC/PIQA/WinoGrande/HellaSwag), while exposing clear gaps on multi-step generative code/math (`HumanEval`, `GSM8K`) and verbatim needle retrieval (`0\%`).
+\end{abstract}
+
+\section{Introduction}
+Machine learning pipelines typically rely on separate architectures for sequence modeling, scientific PDE surrogates, and continual adaptation. Autoregressive Transformers excel at in-context retrieval and multi-step reasoning, but incur $O(T)$ KV-cache memory growth and catastrophic forgetting under online updates. Surrogate PDE networks such as U-Nets (e.g., NeuralMAG; Cai, Li \& Wang, \emph{Nature Machine Intelligence} 2024) approximate linear magnetostatic Green's functions with nonlinear, normalization-heavy weights that break superposition and degrade on non-square domains. Continual learning algorithms frequently depend on external task IDs or frozen weights.
+
+We study a unified continuous-time architecture (\textbf{EonCreate}) constrained by two concrete properties:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Near-Time Continuity (NTC)}: Lipschitz ODE/PDE flows between discrete input events, time-rescaling invariance ($t\mapsto ct,\tau\mapsto c\tau \Rightarrow \Delta y = 0$), constant $O(1)$ recurrent state memory, and bounded reset-free streaming.
+  \item \textbf{Task-Boundary-Free Continual Adaptation}: Zero external task IDs, zero domain-specific heads, zero hard parameter freezing, exact \texttt{0.0} function-preserving structural operations, and internal self-supervised capacity control (\textbf{Strict-A} regulation).
+\end{enumerate}
+
+\section{Methods: Continuous PDE Operators, Precision-Kalman Rule, and Dynamic Topology}
+\subsection{Five Local Continuous-Time Operators}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Damped Resonant Modes}: $\ddot{x}_m + 2\zeta_m\omega_m\dot{x}_m + \omega_m^2(x_m - d_m(t)) = 0$ with smooth excitable threshold $\phi_{\text{exc}}(x,\theta)=\tanh(x)\big(\frac{x^2}{x^2+\theta^2}\big)^2$ ($\phi_{\text{exc}}(0,\theta)=0$) and exact analytical propagator.
+  \item \textbf{Nagumo Bistable Latches}: $\tau_b \dot{b}_i = -b_i(b_i-r_i)(b_i-1) + u_{\text{local},i}(t)$ for non-decaying Abelian state latches.
+  \item \textbf{Absorbing 4th-Order Skew-Symmetric Wave PDE (Zero BPTT)}: $\psi_{t+1} = \Lambda\exp(w_c[u_t]A_4)(\psi_t - a_b[u_t]g_0\otimes h_t + g_0\otimes B_{\text{pre}}[u_t]) + g_0\otimes B_{\text{post}}[u_t]$ ($A_4^T=-A_4$), trained strictly forward via $O(1)$-memory eligibility traces.
+  \item \textbf{9-Scale Progressive Maxwell-Linear Multipole PDE}: Coarse-to-fine linear relaxation over an $\text{AvgPool}_{2\times 2}$ pyramid with zero bias and zero normalization, preserving superposition, odd parity, vacuum zero, exact $M_s$ scaling, and arbitrary grid aspect ratios.
+  \item \textbf{Multi-Head Continuous Gated Delta-Rule Associative Field}: $\dot{S}_h = -\alpha_h(x_t)S_h + \beta_h(x_t)(v_t - S_h k_t)k_t^T$ with exact NTC decay $g_t=\exp(-\alpha_h\Delta t)$ and bit-equivalent chunkwise WY parallelism (constant $O(1)$ inference memory).
+\end{itemize}
+
+\subsection{Site-Local Precision-Kalman Plasticity and Four Topology Operations}
+From internal sufficient statistics $(J, B, Q, N_{\text{eff}})$ with $J = \lambda I + \sum_t R_t^{-1}f_t f_t^T$ and $P = J^{-1}$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Online Adaptation \& Epistemic Gating}: Sherman-Morrison updates protect prior directions while directional soft melting rewrites contradicted facts; an isotropic token-trace personal residual gated by $g_{\text{priv}}(f)=(1+d(f)/\tau_g)^{-4}$ ($d(f)=f^T P_{\text{priv}} f / R$) prevents base fluency drift and signals uncertainty on untaught queries.
+  \item \textbf{Topology Control}: (1) \textbf{Neutral Birth} (`0.0` diff); (2) \textbf{Neutral Mitosis} (`0.0` combined diff on high internal chunk-BPB variance + unsupervised PC1 cleavage); (3) \textbf{Zero-Data Bayesian Coalescence} ($\Delta\text{BIC}=\Delta\text{Occam}-\Delta\text{NLL}$ from $(J,B,Q,N_{\text{eff}})$ + precision-weighted SVD); (4) \textbf{Shared-Trunk Factorization \& Hidden Composition} ($h_{\text{comp}} = h_{\text{trunk}} + \sum_k g_k(t)\Delta h_k$).
+\end{itemize}
+
+\section{Experimental Results (P0--P29)}
+All automated regression tests in \texttt{src/sorc/} pass (\textbf{16/16 PASSED}).
+
+\begin{table}[h]
+\centering
+\small
+\caption{2D Micromagnetics (\texttt{NeuralMAG}, 150 official test frames, RTX 4060).}
+\begin{tabular}{lrrr}
+\toprule
+Metric & U-Net (1.27M, 140k PT) & \textbf{EonCreate 43.8k (630)} & \textbf{EonCreate Kalman 10.1k (0-grad)} \\
+\midrule
+Test \texttt{relL2} / \texttt{MAE} & 5.52\% / 15.19\,Oe & \textbf{1.93\% / 4.36\,Oe} & \textbf{2.33\% / 4.45\,Oe} \\
+Median Worst-Point ($<250$\,Oe) & 597.3\,Oe & \textbf{221.8\,Oe} & \textbf{126.0\,Oe} \\
+Zero-Shot Non-Square / OOD $M_s$ & 17.2\% / 4.1--8.9\% & \textbf{1.80\% / 0.0000\%} & \textbf{2.97\% / 0.0000\%} \\
+$|\Delta H_c|$ Med ($<25$\,Oe) / 200-step LLG $dm$ & 11.94\,Oe / 2.75\% & \textbf{7.52\,Oe / 0.49\%} & \textbf{8.14\,Oe / 0.84\%} \\
+$512^2$ Field / RK4 LLG Latency & 2.67 / 8.60\,ms & \textbf{1.59 (1.34c) / 6.81\,ms} & \textbf{0.81 / 5.84\,ms} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Matched-Scale Comparison vs.\ Causal Transformer (RoPE+RMSNorm+SwiGLU+SDPA).}
+\begin{tabular}{lrrl}
+\toprule
+Benchmark & Tuned Mini-LLaMA & \textbf{EonCreate ($O(1)$ State)} & Outcome \\
+\midrule
+P20 Zero-Grad \texttt{zh-Wikipedia} (2\,MB) & 2.3077 bpb (2400 st) & \textbf{2.2425 bpb} (0-grad) & $-0.0652$ bpb (zero autograd) \\
+P21 Single-Dom 4-Corpus Mean (2M) & 1.9750 bpb & \textbf{1.9532 / 1.9586 ($\infty$)} & 4/4 Top-1 wins ($+1.5\%$--$3.5\%$) \\
+P21 4-Domain Continual Mean & 3.4512 bpb & \textbf{1.9207 bpb} (0-ID) & $-1.5305$ bpb (no forgetting) \\
+P23 13M BPE (fair \texttt{std=0.02}) Story / Dial & \textbf{6.53 / 31.29} & 6.85 / 40.31 (train 2.04 vs.\ 2.25) & Close on Story; mild dialogue overfit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{P29 Standard 10-Benchmark Evaluation: 13-Minute Converted \texttt{EonCreate-0.5B} ($O(1)$) vs.\ Native \texttt{Qwen2.5-0.5B-Instruct} ($O(T)$ KV-Cache).}
+\begin{tabular}{lrrrr}
+\toprule
+Benchmark (Official Split) & Random & Native \texttt{Qwen2.5-0.5B} & \textbf{\texttt{EonCreate-0.5B} (13-min)} & Retention \\
+\midrule
+HellaSwag (300 val, \texttt{acc\_norm}) & 25.0\% & 44.33\% & \textbf{43.00\%} & \textbf{97.0\%} \\
+WinoGrande (300 val, \texttt{acc\_norm}) & 50.0\% & 55.67\% & \textbf{54.00\%} & \textbf{97.0\%} \\
+PIQA (300 val, \texttt{acc\_norm}) & 50.0\% & 72.67\% & \textbf{69.33\%} & \textbf{95.4\%} \\
+ARC-Easy (300 test, \texttt{acc\_norm}) & 25.0\% & 57.67\% & \textbf{51.00\%} & \textbf{88.4\%} \\
+ARC-Challenge (300 test, \texttt{acc\_norm}) & 25.0\% & 35.00\% & \textbf{30.00\%} & \textbf{85.7\%} \\
+BoolQ (300 val, yes/no) & 50.0\% & 59.00\% & 42.67\% & 72.3\% \\
+MMLU (500 test, 0-shot) & 25.0\% & 45.20\% & 27.80\% & 61.5\% \\
+C-Eval (10 Chinese subjs val) & 25.0\% & 41.49\% & 21.16\% & 51.0\% \\
+HumanEval (80 test, \texttt{pass@1}) & 0.0\% & 43.75\% & 13.75\% & 31.4\% \\
+GSM8K (80 test, greedy CoT) & 0.0\% & 12.50\% & 2.50\% & 20.0\% \\
+\midrule
+\textbf{10-Benchmark Mean} & --- & \textbf{46.73\%} & \textbf{35.52\%} & \textbf{76.0\%} \\
+Needle-in-a-Haystack ($L=256/1024/2048$) & 0.0\% & 100 / 100 / 100\% & 0 / 0 / 0\% & \emph{gap} \\
+Extra VRAM at $L=8{,}192$ / $16{,}384$ & --- & 2{,}484\,MB / \textbf{OOM} & \textbf{228.5\,MB / 228.5\,MB} & \textbf{$O(1)$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Additional verified highlights: \textbf{P23} live zero-dataset teaching (`1.31\,s`, `6/6` cross-session recall, `2/2` contradiction rewrite, `0.00\%` PPL drift); \textbf{P22} 63.4M params in `14.7\,MB` GPU VRAM, Byzantine WAN suppression `<0.003\%`, and 1-shot non-IID federation (`2.27\% / 137.0\,Oe`); \textbf{P24--P25} `7.68$\times$` self-convergence on Lorenz-63 (refusing `L63` vs.\ `Rossler` at $\text{BIC}=-61{,}270$) and 24-corpus saturation (`8->7` sheets, `+0` params on final 7 corpora); \textbf{P26} exact `0.0` mitosis differentiation (`-0.162 / -0.137` bpb) and `-0.238` bpb bilingual hidden-state composition gain.
+
+\section{Limitations and Future Work}
+(1) Pure $O(1)$ gated-delta states after short 13-minute conversion lose verbatim passkey copy (`0\%` Needle-in-a-Haystack) and trail quadratic attention on multi-step `HumanEval`/`GSM8K`, motivating hybrid 3:1 gated-delta + sparse attention layers and longer retrieval-aware fine-tuning; (2) deep plastic $Q/K/\alpha/\beta$ training still uses chunkwise WY backprop rather than pure zero-autograd Precision-Kalman; (3) eager Python decoding (`28.5\,ms/tok` vs.\ `10.2\,ms/tok`) requires a fused Triton kernel, and precision inversion past $D=4096$ requires block-diagonal or Kronecker-factored precision tensors.
+
+\end{document}

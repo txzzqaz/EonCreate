@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p16_omni_resident_mag.py",
+    "device": "cuda",
+    "total_wall_s": 347.04944133758545
+  },
+  "status": {
+    "t": 374.9500000000451,
+    "device": "cuda",
+    "dyn1d_blocks": 2,
+    "dyn1d_births": [
+      7501
+    ],
+    "field2d_params": 45444,
+    "field2d_neutral_branches": 1,
+    "field2d_trained_frames": 59850,
+    "lang_blocks": 2,
+    "cross_modal_attached": true
+  },
+  "M1_neuralmag_before": {
+    "n_test_frames": 150,
+    "test_relL2_pct": 1.934,
+    "test_mae_oe": 4.363,
+    "test_corr": 0.999775,
+    "test_median_worst_oe": 221.8,
+    "by_res_relL2_pct": {
+      "128": 2.18,
+      "256": 1.99,
+      "512": 1.83
+    },
+    "zeroshot_nonsquare_relL2_pct": 1.8,
+    "bundled_3_samples": {
+      "CM027": {
+        "relL2_pct": 2.75,
+        "mae_oe": 2.91,
+        "max_err_oe": 127.8
+      },
+      "CS009": {
+        "relL2_pct": 2.07,
+        "mae_oe": 14.22,
+        "max_err_oe": 197.7
+      },
+      "CS011": {
+        "relL2_pct": 3.12,
+        "mae_oe": 9.76,
+        "max_err_oe": 154.0
+      }
+    },
+    "latency_fp16_cl_eager": {
+      "128x128_ms": 0.46,
+      "256x256_ms": 0.55,
+      "512x512_ms": 1.46
+    }
+  },
+  "M1_neuralmag_final": {
+    "n_test_frames": 150,
+    "test_relL2_pct": 1.934,
+    "test_mae_oe": 4.363,
+    "test_corr": 0.999775,
+    "test_median_worst_oe": 221.8,
+    "by_res_relL2_pct": {
+      "128": 2.18,
+      "256": 1.99,
+      "512": 1.83
+    },
+    "zeroshot_nonsquare_relL2_pct": 1.8,
+    "bundled_3_samples": {
+      "CM027": {
+        "relL2_pct": 2.75,
+        "mae_oe": 2.91,
+        "max_err_oe": 127.8
+      },
+      "CS009": {
+        "relL2_pct": 2.07,
+        "mae_oe": 14.22,
+        "max_err_oe": 197.7
+      },
+      "CS011": {
+        "relL2_pct": 3.12,
+        "mae_oe": 9.76,
+        "max_err_oe": 154.0
+      }
+    },
+    "latency_fp16_cl_eager": {
+      "128x128_ms": 0.55,
+      "256x256_ms": 0.61,
+      "512x512_ms": 1.69
+    }
+  },
+  "M1_physics_checks": {
+    "maxwell_lin_err": 0.0,
+    "ntc_rescale_err": 0.0,
+    "neutral_exp_diff": 0.0
+  },
+  "M2_chaos": {
+    "l63_1s": 3.615376827770011e-09,
+    "l63_r25": 4.535523907654565e-06,
+    "ros_1s": 3.188077440016972e-10,
+    "ros_r25": 4.7148403727562777e-07,
+    "births": [
+      7501
+    ]
+  },
+  "M3_tinystories_zero_id": {
+    "bpb": 1.667697415565463,
+    "top1": 0.65011074568763,
+    "top5": 0.8984495603731794,
+    "mean_responsibilities": [
+      0.9950102531527112,
+      0.004989746847292115
+    ]
+  },
+  "M4_python_code_zero_id": {
+    "bpb": 1.9475323855141136,
+    "top1": 0.6473588831465199,
+    "top5": 0.8693872071951138,
+    "mean_responsibilities": [
+      0.00812442201906096,
+      0.9918755779809508
+    ],
+    "bracket_close_acc": 0.9456521739130435
+  },
+  "M5_cross_modal": {
+    "ctrl_unseen": {
+      "pos_mse": 0.014088350840624356,
+      "success_rate": 0.875,
+      "per_pair": {
+        "north_orbit": 0.04853,
+        "south_fast": 0.00397,
+        "east_slow": 0.00249,
+        "west_hold": 0.00136
+      }
+    },
+    "nar_unseen": {
+      "exact_acc": 0.8541666666666666,
+      "samples": [
+        {
+          "true": "north orbit;",
+          "gen": "west orbit;"
+        },
+        {
+          "true": "south fast;",
+          "gen": "south fast;"
+        },
+        {
+          "true": "east slow;",
+          "gen": "east slow;"
+        },
+        {
+          "true": "west hold;",
+          "gen": "west hold;"
+        }
+      ]
+    },
+    "midflight": {
+      "stage1_north_hold_mse": 0.000339258067512703,
+      "stage2_south_orbit_mse": 0.059352905959255194,
+      "stage3_north_orbit_mse": 0.04722348044994358,
+      "self_narration_of_unseen_stage3": "north orbit;",
+      "self_narration_exact_match": true
+    }
+  },
+  "verdict": {
+    "M1_mag_beats_unet_relL2_and_mae_from_scratch": true,
+    "M1_mag_beats_paper_250_Oe_worst_point": true,
+    "M1_mag_beats_unet_speed_256_and_512": true,
+    "M1_mag_exact_maxwell_ntc_and_neutral_expand": true,
+    "M1_mag_zero_drag_after_other_modalities": true,
+    "M2_chaos_autonomous_birth_and_precision": true,
+    "M3_M4_autonomous_language_birth_and_zero_id_routing": true,
+    "M3_M4_strong_zero_bptt_language_and_code": true,
+    "M5_cross_modal_unseen_control_narration_and_self_nar": true,
+    "ALL_PASS": true
+  }
+}

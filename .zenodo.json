@@ -1,0 +1,33 @@
+{
+  "title": "EonCreate (SORC/UHCT): Self-Organizing Spatiotemporal Continuum — zero-autograd Precision-Kalman tissue with 0.0-bitwise neutral growth and bidirectional capacity breathing",
+  "description": "<p>A single homogeneous continuous-time field tissue (UnifiedFieldSheet / ContinuousGatedDeltaBlock) trained by one site-local Precision-Kalman law with zero autograd, zero task IDs, zero hard weight freezing, exact 0.0 bitwise neutral capacity expansion, Strict-A autonomous birth/mitosis/coalescence, and bidirectional capacity breathing. Verified on 2D micromagnetics (NeuralMAG official test split), byte-level language/code streams against matched-parameter Mini-LLaMA, 24-corpus lifelong saturation, and a 16/16 regression suite.</p><p>Code: Apache-2.0. Documentation: CC BY 4.0. Weights and corpora are not part of this archive.</p>",
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "txzzqaz",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0000-6714-8833"
+    }
+  ],
+  "keywords": [
+    "continuous-time neural network",
+    "spatiotemporal PDE",
+    "precision Kalman filter",
+    "zero autograd",
+    "lifelong learning",
+    "continual learning",
+    "neutral capacity expansion",
+    "micromagnetics",
+    "NeuralMAG"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "docs/paper/SORC_UHCT_Paper_Draft_v1.md",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Version tag: v0.1.0-preprint. CITATION requests both this DOI and the preprint DOI."
+}

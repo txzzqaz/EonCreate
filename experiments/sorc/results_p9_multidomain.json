@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p9_multidomain_physics_text.py",
+    "B_dim": 8,
+    "M": 224,
+    "vocab_size": 48,
+    "wall": 37.106385946273804
+  },
+  "trivial_baselines": {
+    "lorenz63_persistence_mse": 0.0019891573941510456,
+    "tinystories_unigram_top1": 0.1903650608434739,
+    "tinystories_bigram_top1": 0.30655109184864143
+  },
+  "dedicated_physics_only": {
+    "phys_1step_mse": 1.0449936967572461e-06,
+    "phys_roll25_mse": 0.004679852078612935
+  },
+  "dedicated_text_only": {
+    "text_embed_mse": 0.16054236629421045,
+    "text_top1_acc": 0.3275131378199695,
+    "text_top5_acc": 0.5407696219698254
+  },
+  "single_model_seq_P_then_T": {
+    "phys_before_T": {
+      "phys_1step_mse": 1.0449936967572461e-06,
+      "phys_roll25_mse": 0.004679852078612935
+    },
+    "phys_after_T": {
+      "phys_1step_mse": 0.018816209322432574,
+      "phys_roll25_mse": 456.2353787368126
+    },
+    "text_after_T": {
+      "text_embed_mse": 0.16143574982625175,
+      "text_top1_acc": 0.3242922529242244,
+      "text_top5_acc": 0.5300898457365655
+    }
+  },
+  "single_model_interleaved": {
+    "phys": {
+      "phys_1step_mse": 0.0077981914432291195,
+      "phys_roll25_mse": 477.3111905624892
+    },
+    "text": {
+      "text_embed_mse": 0.1624492112260304,
+      "text_top1_acc": 0.3192066451941007,
+      "text_top5_acc": 0.5265299203254789
+    }
+  },
+  "ablation_nlms_seq_P_then_T": {
+    "phys_after_T": {
+      "phys_1step_mse": 0.6308332333324057,
+      "phys_roll25_mse": 0.44818335329813785
+    },
+    "text_after_T": {
+      "text_embed_mse": 0.2030296782000208,
+      "text_top1_acc": 0.16596033225970502,
+      "text_top5_acc": 0.3922698762502119
+    }
+  },
+  "verdict": {
+    "single_seq_physics_beats_persistence_by_100x_after_text": false,
+    "single_seq_text_beats_bigram_top1": false,
+    "single_seq_low_complexity_drag_on_text": true,
+    "single_seq_crushes_nlms_ablation_on_both": true,
+    "single_interleaved_strong_on_both": false,
+    "ALL_PASS": false
+  }
+}

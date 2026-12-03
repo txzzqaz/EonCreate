@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p3_causal_and_dyck.py",
+    "wall": 80.01796126365662
+  },
+  "part_a_causal_delayed_control": {
+    "delay_8": {
+      "reactive": {
+        "ctrl_mse": 0.029562517553722596,
+        "pred_mse_early": 0.0017012961311664554,
+        "pred_mse_late": 0.001797578723726655
+      },
+      "sorc_causal": {
+        "ctrl_mse": 0.021843772779551605,
+        "pred_mse_early": 0.0070946904907178854,
+        "pred_mse_late": 0.00027416711953259765
+      },
+      "oracle": {
+        "ctrl_mse": 0.021395895850445046,
+        "pred_mse_early": 0.0011075771698305192,
+        "pred_mse_late": 0.001134075450554033
+      }
+    },
+    "delay_14": {
+      "reactive": {
+        "ctrl_mse": 0.041244830770509125,
+        "pred_mse_early": 0.008247961366784958,
+        "pred_mse_late": 0.008820255311050296
+      },
+      "sorc_causal": {
+        "ctrl_mse": 0.026511686089637408,
+        "pred_mse_early": 1.5148791478812584,
+        "pred_mse_late": 0.0019211735058284475
+      },
+      "oracle": {
+        "ctrl_mse": 0.021395895850445046,
+        "pred_mse_early": 0.0033880312879932964,
+        "pred_mse_late": 0.00342637066146846
+      }
+    },
+    "delay_20": {
+      "reactive": {
+        "ctrl_mse": 0.6080208427144045,
+        "pred_mse_early": 0.3168333324176492,
+        "pred_mse_late": 0.7180089482196121
+      },
+      "sorc_causal": {
+        "ctrl_mse": 28.88558482941351,
+        "pred_mse_early": 4.320260780629022,
+        "pred_mse_late": 0.13768787774374563
+      },
+      "oracle": {
+        "ctrl_mse": 0.021395895850445046,
+        "pred_mse_early": 0.006849431529955816,
+        "pred_mse_late": 0.0068485679811958865
+      }
+    }
+  },
+  "part_b_hard_negative_dyck": {
+    "L20": {
+      "L": 20,
+      "stack_oracle": 1.0,
+      "shortcut_ends_and_count": 0.6583333333333333,
+      "u103_ctrnn_acc": 0.9541666666666667,
+      "sorc_multiscale_acc": 0.9833333333333333
+    },
+    "L40": {
+      "L": 40,
+      "stack_oracle": 1.0,
+      "shortcut_ends_and_count": 0.6979166666666666,
+      "u103_ctrnn_acc": 0.9479166666666666,
+      "sorc_multiscale_acc": 0.9479166666666666
+    },
+    "L80": {
+      "L": 80,
+      "stack_oracle": 1.0,
+      "shortcut_ends_and_count": 0.6270833333333333,
+      "u103_ctrnn_acc": 0.95,
+      "sorc_multiscale_acc": 0.9375
+    }
+  },
+  "verdict": {
+    "part_a_causal_control_cuts_error_over_50pct": false,
+    "part_b_shortcut_confirmed_closed": false,
+    "part_b_sorc_beats_u103_on_hard_dyck": false
+  }
+}

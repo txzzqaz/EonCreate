@@ -1,0 +1,31 @@
+#!/bin/bash
+#PBS -N eon_probe_gpu
+#PBS -q batch
+#PBS -l nodes=node02:ppn=2
+#PBS -l walltime=00:05:00
+#PBS -j oe
+#PBS -k oe
+
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+export PYTHONNOUSERSITE=1
+export PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+
+echo "=== EonCreate GPU Probe on $(hostname) at $(date) ==="
+echo "allocated_cores=$(wc -l < "$PBS_NODEFILE")"
+timeout 20 nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu,driver_version --format=csv,noheader
+timeout 20 nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader || true
+
+"$HOME/envs/eoncreate/bin/python" - <<'PY'
+import torch, tokenizers, numpy
+assert torch.cuda.is_available(), "CUDA unavailable!"
+free_b, tot_b = torch.cuda.mem_get_info()
+print("torch:", torch.__version__, "cuda:", torch.version.cuda, "bf16:", torch.cuda.is_bf16_supported())
+print("gpu:", torch.cuda.get_device_name(0), f"free={free_b/1024**3:.2f} GiB / {tot_b/1024**3:.2f} GiB")
+assert free_b > 9 * 1024**3, f"GPU occupied! Only {free_b/1024**3:.2f} GiB free"
+# Tiny matmul sanity check
+a = torch.randn(256, 256, device="cuda", dtype=torch.bfloat16)
+print("matmul_ok:", float((a @ a.T).mean().item()))
+PY
+echo "=== PROBE PASS ==="

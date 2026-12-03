@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "model_name": "EonCreate-35M-FullVocab-Distilled",
+    "teacher": "Qwen2.5-0.5B-Instruct",
+    "eoncreate_core_params": 35279137,
+    "teacher_core_params": 357897216,
+    "core_compression_ratio": 10.14,
+    "train_steps": 2200,
+    "train_wall_s": 1335.0,
+    "peak_vram_mb": 4817.1,
+    "total_wall_s": 1351.4
+  },
+  "distill_curve": [
+    {
+      "step": 0,
+      "wall_s": 1.0,
+      "full_ce": 5.617,
+      "full_kl": 7.54,
+      "cos": 0.7465
+    },
+    {
+      "step": 200,
+      "wall_s": 121.4,
+      "full_ce": 4.992,
+      "full_kl": 4.72,
+      "cos": 0.7431
+    },
+    {
+      "step": 500,
+      "wall_s": 303.4,
+      "full_ce": 5.352,
+      "full_kl": 4.218,
+      "cos": 0.7607
+    },
+    {
+      "step": 1000,
+      "wall_s": 607.5,
+      "full_ce": 5.447,
+      "full_kl": 3.721,
+      "cos": 0.7935
+    },
+    {
+      "step": 1500,
+      "wall_s": 926.2,
+      "full_ce": 3.082,
+      "full_kl": 2.826,
+      "cos": 0.772
+    },
+    {
+      "step": 2199,
+      "wall_s": 1335.0,
+      "full_ce": 3.483,
+      "full_kl": 3.327,
+      "cos": 0.7427
+    }
+  ],
+  "heldout_eval": {
+    "hf_alpaca_zh": {
+      "teacher_ppl": 8.7,
+      "student_ppl": 293.91,
+      "teacher_top1": 0.515,
+      "student_top1": 0.1565,
+      "teacher_agree_top1": 0.2056,
+      "teacher_agree_top5": 0.3808,
+      "hidden_cosine": 0.7609
+    },
+    "local_zh_wiki": {
+      "teacher_ppl": 15.3,
+      "student_ppl": 170.72,
+      "teacher_top1": 0.464,
+      "student_top1": 0.2507,
+      "teacher_agree_top1": 0.317,
+      "teacher_agree_top5": 0.4988,
+      "hidden_cosine": 0.8248
+    },
+    "hf_dolly_qa": {
+      "teacher_ppl": 12.9,
+      "student_ppl": 223.2,
+      "teacher_top1": 0.4698,
+      "student_top1": 0.2131,
+      "teacher_agree_top1": 0.3383,
+      "teacher_agree_top5": 0.5399,
+      "hidden_cosine": 0.7657
+    },
+    "hf_python_25k": {
+      "teacher_ppl": 2.51,
+      "student_ppl": 8.99,
+      "teacher_top1": 0.7664,
+      "student_top1": 0.5649,
+      "teacher_agree_top1": 0.6276,
+      "teacher_agree_top5": 0.8365,
+      "hidden_cosine": 0.7527
+    },
+    "hf_gsm8k_math": {
+      "teacher_ppl": 2.51,
+      "student_ppl": 11.46,
+      "teacher_top1": 0.7782,
+      "student_top1": 0.5364,
+      "teacher_agree_top1": 0.5926,
+      "teacher_agree_top5": 0.8056,
+      "hidden_cosine": 0.7666
+    }
+  },
+  "summary": {
+    "mean_teacher_ppl": 8.38,
+    "mean_eoncreate_35m_ppl": 141.66,
+    "ppl_drop_vs_p27_top64_bug": "1181.03 -> 141.66",
+    "mean_teacher_agree_top1": 0.4162,
+    "mean_teacher_agree_top5": 0.6123,
+    "mean_hidden_cosine": 0.7741,
+    "bilingual_interactive_hits": "3/3",
+    "zh_contradiction_correction": true
+  },
+  "generation_samples": [
+    {
+      "domain": "中文百科",
+      "prompt": "微磁学主要研究的是",
+      "eoncreate_35m": "。它通过各种技术、设计和学习，以确保他们能够更好地理解并提供个性化的体验。\n\n1. 纸定：人工智能的快速应用可以帮助用户与人们在虚拟环境中进行分析，以提高工作效率。这有助于改善效率和改进能力。\n\n2. 纸定：人工智能能够"
+    },
+    {
+      "domain": "中文对话",
+      "prompt": "用户：请用简短的话解释什么是人工智能。\n助手：",
+      "eoncreate_35m": "1023年5月，由1948年7月，任第十四军政治部主任。1948年6月，任中共八一勋章、一级解放勋章。\n\n2023年7月，任中共中央委书记兼第十六军第十三师政治委员。1"
+    },
+    {
+      "domain": "English QA",
+      "prompt": "User: Explain why the sky is blue in two clear sentences.\nAssistant:",
+      "eoncreate_35m": "I can't use a lot of food, but you will provide more energy to your home. If you are looking for the same ingredients and tips, you'll need to buy some watermelon or coffee with a few of your food.\n\nWhat is the most common way that can I do for a specific problem?\n\nI am"
+    },
+    {
+      "domain": "Python Code",
+      "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+      "eoncreate_35m": "return n * factorial(n-1)\n```\n\nThis function takes a number and prints the sum of two numbers. If we find the sum of all elements in an array, then add it to another list.\n\nCreate a Python program that takes an integer and returns the square root of its numbers.\ndef find_max(arr"
+    },
+    {
+      "domain": "GSM8K Math",
+      "prompt": "Question: Tom has 15 apples and gives 6 to his friend. How many apples does Tom have left?\nAnswer: ",
+      "eoncreate_35m": "15 + 6 = 20\n35 - 6 = 45\n8\n25/7=15\n9\n8\n\nTherefore, the number of apples that are not red. If there are 30 pieces in each tree and there are 25 slices left,"
+    }
+  ],
+  "bilingual_interactive_learning": {
+    "teach_ms": 1114.0,
+    "hits": 3,
+    "total": 3,
+    "zh_correction_ok": true,
+    "zh_retained_ok": true,
+    "samples": [
+      {
+        "q": "用户：我的项目叫什么名字？\n助手：",
+        "ans": "你的项目叫EonCreate。",
+        "ok": true
+      },
+      {
+        "q": "用户：我最喜欢的城市是哪里？\n助手：",
+        "ans": "你最喜欢的城市是哈尔滨。",
+        "ok": true
+      },
+      {
+        "q": "User: What is my robot's name?\nAssistant:",
+        "ans": "Your robot's name is Lumina.",
+        "ok": true
+      }
+    ],
+    "corr_sample": {
+      "city_after": "你最喜欢的城市是青岛。",
+      "project_retained": "你的项目叫EonCreate。"
+    }
+  }
+}

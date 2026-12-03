@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p21_gated_delta_vs_transformer.py",
+    "device": "cuda",
+    "total_wall_s": 893.6
+  },
+  "neutral_expand_diff": 0.0,
+  "single_domain": {
+    "tinystories_v2": {
+      "transformer_llm": {
+        "bpb": 1.2767,
+        "top1": 0.7245,
+        "train_wall_s": 35.89,
+        "params": 1820352
+      },
+      "gated_delta_uhct": {
+        "bpb": 1.2283,
+        "top1": 0.7477,
+        "bpb_infinite_stream": 1.2453,
+        "top1_infinite_stream": 0.7451,
+        "train_wall_s": 124.96,
+        "params": 1981040
+      },
+      "bpb_advantage_over_transformer": 0.0484,
+      "top1_advantage_over_transformer": 0.0232
+    },
+    "pg19": {
+      "transformer_llm": {
+        "bpb": 2.3004,
+        "top1": 0.5426,
+        "train_wall_s": 36.81,
+        "params": 1820352
+      },
+      "gated_delta_uhct": {
+        "bpb": 2.3108,
+        "top1": 0.5574,
+        "bpb_infinite_stream": 2.3063,
+        "top1_infinite_stream": 0.5571,
+        "train_wall_s": 129.89,
+        "params": 1981040
+      },
+      "bpb_advantage_over_transformer": -0.0104,
+      "top1_advantage_over_transformer": 0.0148
+    },
+    "zh_wiki": {
+      "transformer_llm": {
+        "bpb": 2.3273,
+        "top1": 0.5418,
+        "train_wall_s": 37.42,
+        "params": 1820352
+      },
+      "gated_delta_uhct": {
+        "bpb": 2.2933,
+        "top1": 0.5697,
+        "bpb_infinite_stream": 2.2954,
+        "top1_infinite_stream": 0.5693,
+        "train_wall_s": 143.57,
+        "params": 1981040
+      },
+      "bpb_advantage_over_transformer": 0.034,
+      "top1_advantage_over_transformer": 0.0279
+    },
+    "apps_code": {
+      "transformer_llm": {
+        "bpb": 1.9958,
+        "top1": 0.648,
+        "train_wall_s": 42.1,
+        "params": 1820352
+      },
+      "gated_delta_uhct": {
+        "bpb": 1.9806,
+        "top1": 0.6825,
+        "bpb_infinite_stream": 1.9873,
+        "top1_infinite_stream": 0.6824,
+        "train_wall_s": 135.11,
+        "params": 1981040
+      },
+      "bpb_advantage_over_transformer": 0.0152,
+      "top1_advantage_over_transformer": 0.0345
+    }
+  },
+  "continual_4domain": {
+    "transformer_after": {
+      "tinystories_v2": {
+        "bpb": 3.7214,
+        "top1": 0.3497
+      },
+      "pg19": {
+        "bpb": 3.5614,
+        "top1": 0.3781
+      },
+      "zh_wiki": {
+        "bpb": 4.5412,
+        "top1": 0.2248
+      },
+      "apps_code": {
+        "bpb": 1.9808,
+        "top1": 0.6576
+      }
+    },
+    "gated_delta_uhct_zero_id_after": {
+      "tinystories_v2": {
+        "bpb": 1.2105,
+        "top1": 0.7432,
+        "correct_sheet_resp": 0.9445
+      },
+      "pg19": {
+        "bpb": 2.2314,
+        "top1": 0.5566,
+        "correct_sheet_resp": 0.9002
+      },
+      "zh_wiki": {
+        "bpb": 2.2888,
+        "top1": 0.5694,
+        "correct_sheet_resp": 0.9962
+      },
+      "apps_code": {
+        "bpb": 1.952,
+        "top1": 0.6824,
+        "correct_sheet_resp": 0.9804
+      }
+    },
+    "transformer_mean_bpb": 3.4512,
+    "gated_delta_uhct_mean_bpb": 1.9207
+  },
+  "summary": {
+    "single_mean_bpb_transformer": 1.975,
+    "single_mean_bpb_gated_delta_256win": 1.9532,
+    "single_mean_bpb_gated_delta_infinite_O1": 1.9586,
+    "continual_mean_bpb_transformer": 3.4512,
+    "continual_mean_bpb_gated_delta_zero_id": 1.9207
+  },
+  "verdict": {
+    "beats_tuned_transformer_on_all_4_corpora": false,
+    "wins_out_of_4": "3/4",
+    "single_domain_mean_bpb_beats_transformer": true,
+    "infinite_stream_O1_mem_beats_transformer_256win": true,
+    "continual_4domain_crushes_transformer_by_over_1_bpb": true,
+    "exact_neutral_depth_expansion_zero": true,
+    "ALL_PASS": false
+  }
+}

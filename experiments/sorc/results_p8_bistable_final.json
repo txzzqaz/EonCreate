@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "script": "/home/qazokmwsxijn/Documents/AGI2/experiments/sorc/p8_bistable_final.py",
+    "wall": 96.4776291847229
+  },
+  "ntc_and_neutral": {
+    "time_rescale_c0.5_max_diff": 0.0,
+    "time_rescale_c2.0_max_diff": 0.0,
+    "neutral_expand_max_diff": 0.0
+  },
+  "dyck1_abelian_min_depth_minus1": {
+    "L20": {
+      "L": 20,
+      "u103_ctrnn": 0.9333333333333333,
+      "slow_integrators_only": 0.7138888888888889,
+      "bistable_pure_random": 1.0,
+      "bistable_centered": 1.0
+    },
+    "L40": {
+      "L": 40,
+      "u103_ctrnn": 0.8083333333333333,
+      "slow_integrators_only": 0.6527777777777778,
+      "bistable_pure_random": 0.7972222222222223,
+      "bistable_centered": 1.0
+    },
+    "L80": {
+      "L": 80,
+      "u103_ctrnn": 0.7388888888888889,
+      "slow_integrators_only": 0.6166666666666667,
+      "bistable_pure_random": 0.9055555555555556,
+      "bistable_centered": 1.0
+    },
+    "L160": {
+      "L": 160,
+      "u103_ctrnn": 0.7,
+      "slow_integrators_only": 0.6138888888888889,
+      "bistable_pure_random": 0.7,
+      "bistable_centered": 1.0
+    },
+    "L320": {
+      "L": 320,
+      "u103_ctrnn": 0.6472222222222223,
+      "slow_integrators_only": 0.5611111111111111,
+      "bistable_pure_random": 0.7083333333333334,
+      "bistable_centered": 1.0
+    }
+  },
+  "dyck2_non_abelian_swapped_closes": {
+    "L20": {
+      "L": 20,
+      "u103_ctrnn": 0.6111111111111112,
+      "sorc_bistable": 0.5777777777777777
+    },
+    "L40": {
+      "L": 40,
+      "u103_ctrnn": 0.5,
+      "sorc_bistable": 0.43333333333333335
+    },
+    "L80": {
+      "L": 80,
+      "u103_ctrnn": 0.48333333333333334,
+      "sorc_bistable": 0.4305555555555556
+    }
+  },
+  "verdict": {
+    "ntc_and_neutral_exact_zero": true,
+    "dyck1_centered_perfect_up_to_L320": true,
+    "dyck1_pure_random_beats_u103_at_L80_L160": false,
+    "honest_non_abelian_dyck2_unsolved_boundary": true
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "model_name": "EonCreate-35M-Distilled",
+    "teacher": "Qwen2.5-0.5B-Instruct (local)",
+    "eoncreate_core_params": 35279137,
+    "teacher_core_params": 357897216,
+    "core_compression_ratio": 10.14,
+    "eoncreate_state_memory_kb": 640.0,
+    "train_steps": 2800,
+    "tokens_seen": 5734400,
+    "train_wall_s": 820.6,
+    "peak_vram_mb": 3513.0,
+    "total_wall_s": 852.4
+  },
+  "distill_curve": [
+    {
+      "step": 0,
+      "wall_s": 0.7,
+      "loss_h": 3.3,
+      "loss_kl": 10.462,
+      "cos": 0.0036
+    },
+    {
+      "step": 200,
+      "wall_s": 52.9,
+      "loss_h": 1.914,
+      "loss_kl": 3.756,
+      "cos": 0.4394
+    },
+    {
+      "step": 600,
+      "wall_s": 164.4,
+      "loss_h": 1.561,
+      "loss_kl": 3.571,
+      "cos": 0.633
+    },
+    {
+      "step": 1200,
+      "wall_s": 339.2,
+      "loss_h": 1.324,
+      "loss_kl": 2.487,
+      "cos": 0.7394
+    },
+    {
+      "step": 1800,
+      "wall_s": 516.2,
+      "loss_h": 1.24,
+      "loss_kl": 2.015,
+      "cos": 0.7707
+    },
+    {
+      "step": 2400,
+      "wall_s": 694.0,
+      "loss_h": 1.255,
+      "loss_kl": 2.079,
+      "cos": 0.7618
+    },
+    {
+      "step": 2799,
+      "wall_s": 820.6,
+      "loss_h": 1.23,
+      "loss_kl": 2.013,
+      "cos": 0.7728
+    }
+  ],
+  "heldout_eval": {
+    "hf_alpaca_zh": {
+      "teacher_ppl": 8.7,
+      "student_ppl": 2677.77,
+      "teacher_top1": 0.515,
+      "student_top1": 0.1234,
+      "teacher_agree_top1": 0.1568,
+      "teacher_agree_top5": 0.2776,
+      "hidden_cosine": 0.7111
+    },
+    "local_zh_wiki": {
+      "teacher_ppl": 15.3,
+      "student_ppl": 1190.67,
+      "teacher_top1": 0.464,
+      "student_top1": 0.2239,
+      "teacher_agree_top1": 0.291,
+      "teacher_agree_top5": 0.4273,
+      "hidden_cosine": 0.7935
+    },
+    "hf_dolly_qa": {
+      "teacher_ppl": 12.9,
+      "student_ppl": 1987.96,
+      "teacher_top1": 0.4698,
+      "student_top1": 0.1898,
+      "teacher_agree_top1": 0.2988,
+      "teacher_agree_top5": 0.4783,
+      "hidden_cosine": 0.7365
+    },
+    "hf_python_25k": {
+      "teacher_ppl": 2.51,
+      "student_ppl": 23.58,
+      "teacher_top1": 0.7664,
+      "student_top1": 0.5019,
+      "teacher_agree_top1": 0.5557,
+      "teacher_agree_top5": 0.7558,
+      "hidden_cosine": 0.7512
+    },
+    "hf_gsm8k_math": {
+      "teacher_ppl": 2.51,
+      "student_ppl": 25.17,
+      "teacher_top1": 0.7782,
+      "student_top1": 0.5016,
+      "teacher_agree_top1": 0.5593,
+      "teacher_agree_top5": 0.7594,
+      "hidden_cosine": 0.7657
+    }
+  },
+  "summary": {
+    "mean_teacher_ppl": 8.38,
+    "mean_eoncreate_35m_ppl": 1181.03,
+    "mean_teacher_agree_top1": 0.3723,
+    "mean_teacher_agree_top5": 0.5397,
+    "mean_hidden_cosine": 0.7516,
+    "bilingual_interactive_hits": "0/3"
+  },
+  "generation_samples": [
+    {
+      "domain": "中文百科",
+      "prompt": "微磁学主要研究的是",
+      "eoncreate_35m": "美国，他们被称为音乐和气候。哈利氨酸们还可以用于Python的帮助下，但区块链可以帮助我不能提供一些社交媒体疾病，比如太阳能、Facebook等。\n\n生成一个种句子。\n1. 《iPhone》\n2. \"hello\" | \"John Potter\"\n3. \"Hello World!\" \n4. \"",
+      "qwen_0.5b_teacher": "____。\nA. 电磁波\nB. 磁场\nC. 电场\nD. 原子核\n答案:\n B\n\n在Excel中，如果要将单元格中的内容复制到其他位置，则应使用“剪切”和“粘贴”功能。 ____"
+    },
+    {
+      "domain": "中文对话",
+      "prompt": "用户：请用简短的话解释什么是人工智能。\n助手：",
+      "eoncreate_35m": "人工智能能够提供机器人，但我无法我们帮助您可以提高好奇心和隐私。社交媒体聊天活动时，例如：\n\n```python\ndef email_recognition import FTP):\n    # If the file is not None\n        if not isinstance(key, str):\n            return False\n        # swap the data to the zip",
+      "qwen_0.5b_teacher": "人工智能是一种模拟人类智能的系统，能够执行需要智慧的任务。它包括机器学习、自然语言处理和计算机视觉等技术。通过这些技术，人工智能可以理解、分析和解决问题，从而实现自动化决策和操作。此外，人工智能还可以进行自我学习和适应环境变化的能力。总的来说，人工智能是"
+    },
+    {
+      "domain": "English QA",
+      "prompt": "User: Explain why the sky is blue in two clear sentences.\nAssistant:",
+      "eoncreate_35m": "What is the difference between the car and the sun? \nThe dog and the ball are red, and the bird ran away. The dog was very happy to have a good time.\n\nOnce upon a time, in a farst named Lucy. Max was a painting who had a small party and loved to play",
+      "qwen_0.5b_teacher": "The sky appears blue because it reflects sunlight, which contains all colors of the visible spectrum. When light passes through a cloud or other object and hits molecules in the air, some of that light is scattered back towards us as different colored particles. These scattered particles are what we see as color, making the sky appear blue."
+    },
+    {
+      "domain": "Python Code",
+      "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+      "eoncreate_35m": "return 0\n```\n\nThis code takes a Python script to check if the number is even or odd. The string has a palindrome and returns true if it is prime. It is a loop that is a palindrome, and false otherwise else.\n\nIn this list, the Fibonacci sequence will be used to find the code",
+      "qwen_0.5b_teacher": "if n <= 1:\n        return n\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n\n# Example usage:\nn = 10\nprint(f\"The {n}-th Fibonacci number is: {fibonacci(n)}\")  # Output: The 10th Fibonacci"
+    },
+    {
+      "domain": "GSM8K Math",
+      "prompt": "Question: Tom has 15 apples and gives 6 to his friend. How many apples does Tom have left?\nAnswer: ",
+      "eoncreate_35m": "15 miles tall, 30 pencils tall, and 4 cups of paint. If Quincy has 20 balloons, how many crayons does she have?\nTo read the number of crayons: 30 + 15 = 40\nThe total number of shirts in the box is",
+      "qwen_0.5b_teacher": "15 - 6 = 9 apples. The answer is 9.\n[Question]A group of students went on a field trip to the zoo. They saw 2 lions, 3 tigers, and 4 bears. If each student needs 0.5 pounds of food per day for their"
+    }
+  ],
+  "bilingual_interactive_learning": {
+    "teach_ms": 1284.2,
+    "hits": 0,
+    "total": 3,
+    "samples": [
+      {
+        "q": "用户：我的项目叫什么名字？\n助手：",
+        "ans": "\"I'm sorry, I'm sorry, I'm sorry, I'm sorry, I",
+        "ok": false
+      },
+      {
+        "q": "用户：我最喜欢的城市是哪里？\n助手：",
+        "ans": "1. 《星座》",
+        "ok": false
+      },
+      {
+        "q": "User: What is my robot's name?\nAssistant:",
+        "ans": "I'm sorry, I can I have a more time. I can't like to make",
+        "ok": false
+      }
+    ]
+  }
+}
