@@ -1,0 +1,217 @@
+{
+  "wall_s": 4337.7,
+  "steps": 2500,
+  "cross_lingual_hidden_align": {
+    "L0": {
+      "en2zh_top1": 28.0,
+      "en2zh_top5": 60.0,
+      "cos_same": 0.068
+    },
+    "L2": {
+      "en2zh_top1": 20.0,
+      "en2zh_top5": 72.0,
+      "cos_same": 0.072
+    },
+    "L4": {
+      "en2zh_top1": 36.0,
+      "en2zh_top5": 60.0,
+      "cos_same": 0.081
+    },
+    "L6": {
+      "en2zh_top1": 28.0,
+      "en2zh_top5": 68.0,
+      "cos_same": 0.068
+    },
+    "L7": {
+      "en2zh_top1": 12.0,
+      "en2zh_top5": 64.0,
+      "cos_same": 0.05
+    },
+    "Final": {
+      "en2zh_top1": 20.0,
+      "en2zh_top5": 48.0,
+      "cos_same": 0.072
+    }
+  },
+  "heldout_translation_char_f1": {
+    "en2zh": 0.2192,
+    "zh2en": 0.5227
+  },
+  "trained_asr_char_f1": {
+    "en": 0.45,
+    "zh": 0.0679
+  },
+  "trained_tts_mel": {
+    "en_cos": 0.0685,
+    "en_mse": 1.5202,
+    "zh_cos": 0.0551,
+    "zh_mse": 1.5855
+  },
+  "zero_shot_s2s_never_trained": {
+    "en_to_en": {
+      "frame_cos": 0.0485,
+      "wrong_cos": 0.0183,
+      "mse": 1.7107,
+      "wrong_mse": 1.7745,
+      "rt_asr_f1": 0.345
+    },
+    "zh_to_zh": {
+      "frame_cos": -0.0072,
+      "wrong_cos": -0.0233,
+      "mse": 1.8506,
+      "wrong_mse": 1.9026,
+      "rt_asr_f1": 0.0107
+    },
+    "en_to_zh_crosslingual": {
+      "frame_cos": -0.0115,
+      "wrong_cos": -0.0233,
+      "mse": 1.805,
+      "rt_asr_f1": 0.0029
+    },
+    "zh_to_en_crosslingual": {
+      "frame_cos": 0.009,
+      "wrong_cos": 0.0183,
+      "mse": 1.7669,
+      "rt_asr_f1": 0.3237
+    },
+    "ttfa_ms": 84.09
+  },
+  "translation_samples": [
+    {
+      "en": "The forum produced business contracts amounting to more than $24 million between Asian and African private companies.",
+      "zh_gold": "该论坛达成的亚洲和非洲国家私营公司间的商业合同超过了2,400万美元。",
+      "en2zh_pred": "据报，在2005年，在2005年，在2005年，在2005年，在2005年，在2005年，在2005年，",
+      "zh2en_pred": "The General Assembly, the General Assembly, the General Assembly, the General Assembly, the General Assembly, the General Assembly, the General"
+    },
+    {
+      "en": "Other names mentioned are not listed.",
+      "zh_gold": "提及的其他名字不在名单上。",
+      "en2zh_pred": "其他国家的选手都不知道",
+      "zh2en_pred": "It is not the case of the United States."
+    },
+    {
+      "en": "You got that? You all right? We're very, very ready!",
+      "zh_gold": "你可以吗 可以了",
+      "en2zh_pred": "你是个好人 你是个好人",
+      "zh2en_pred": "You're a good guy."
+    },
+    {
+      "en": "Question of the Malagasy islands of Glorieuses, Juan de Nova, Europa and Bassas da India (decision 60/503 A of 20 September 2005).",
+      "zh_gold": "38. 马达加斯加格洛里厄斯群岛、新胡安岛、欧罗巴岛和印度巴萨斯岛问题（2005年9月20日第60/503 A号决定）。",
+      "en2zh_pred": "秘书处的报告（第60/503号）和《宪法》的报告（第60/503号）。",
+      "zh2en_pred": "The United Nations Board of the Economic and Social Council (CN.4) was established in the United Nations and the Council of the United Nations."
+    },
+    {
+      "en": "No. He's not thinking straight.",
+      "zh_gold": "不，他脑子不清楚。",
+      "en2zh_pred": "不要 不要 不要",
+      "zh2en_pred": "You're not going to be a good guy."
+    },
+    {
+      "en": "We wanted to explain our vote on draft resolution A/C.5/54/L.69.",
+      "zh_gold": "我们想解释我们对决议草案A/C.5/54/L.69的投票。",
+      "en2zh_pred": "我们希望你能不能对付决议草案A/C.5/54/L.69.",
+      "zh2en_pred": "The Committee adopted the draft resolution A/C.5/54/L.69."
+    },
+    {
+      "en": "Maintain an around-the-clock watch on Ronnette. We'll speak in the morning.",
+      "zh_gold": "继续全天候保护兰娜蒂 明天一早我们再谈",
+      "en2zh_pred": "就像个新房子一样 你们在新房子里 你们在新房子里",
+      "zh2en_pred": "I'm going to get a picnic."
+    },
+    {
+      "en": "Act No. 19,070 of 1991, amended in 1995.",
+      "zh_gold": "1995年修订的1991年第19,070号法令。",
+      "en2zh_pred": "法庭第19,070页，第19,070页。",
+      "zh2en_pred": "The Committee adopted the draft resolution."
+    }
+  ],
+  "asr_samples": [
+    {
+      "gold_en": "mathematics and algebra",
+      "asr_en": "My operatives are fully expendable.",
+      "gold_zh": "数学与代数",
+      "asr_zh": "数据收集"
+    },
+    {
+      "gold_en": "classical physics and gravity",
+      "asr_en": "Carl, let's get going.",
+      "gold_zh": "经典物理与重力",
+      "asr_zh": "警卫训练股"
+    },
+    {
+      "gold_en": "quantum mechanics",
+      "asr_en": "Human rights questions",
+      "gold_zh": "量子力学",
+      "asr_zh": "Lithuania"
+    },
+    {
+      "gold_en": "computer science",
+      "asr_en": "Company leader to Raven!",
+      "gold_zh": "计算机科学",
+      "asr_zh": "(d) 《核安全公约》；"
+    },
+    {
+      "gold_en": "biology and cells",
+      "asr_en": "But I always go first class!",
+      "gold_zh": "生物学与细胞",
+      "asr_zh": "相信我"
+    },
+    {
+      "gold_en": "chemistry and molecules",
+      "asr_en": "Change places.",
+      "gold_zh": "化学与分子",
+      "asr_zh": "很大的损失"
+    }
+  ],
+  "zero_shot_s2s_samples": [
+    {
+      "en": "mathematics and algebra",
+      "zh": "数学与代数",
+      "zero_shot_EN_S2S_rt": "--------",
+      "zero_shot_ZH_S2S_rt": "C. 导言",
+      "zero_shot_EN2ZH_S2S_rt": "Miss Eliza Doolittle.",
+      "zero_shot_ZH2EN_S2S_rt": "(Signed) Yashar Aliyev"
+    },
+    {
+      "en": "classical physics and gravity",
+      "zh": "经典物理与重力",
+      "zero_shot_EN_S2S_rt": "First Committee",
+      "zero_shot_ZH_S2S_rt": "(e) Assets:",
+      "zero_shot_EN2ZH_S2S_rt": "叫救护车",
+      "zero_shot_ZH2EN_S2S_rt": "Hey, Court."
+    },
+    {
+      "en": "quantum mechanics",
+      "zh": "量子力学",
+      "zero_shot_EN_S2S_rt": "Coo-coo",
+      "zero_shot_ZH_S2S_rt": "Nelson?",
+      "zero_shot_EN2ZH_S2S_rt": "叫救护车",
+      "zero_shot_ZH2EN_S2S_rt": "叫救护车"
+    },
+    {
+      "en": "computer science",
+      "zh": "计算机科学",
+      "zero_shot_EN_S2S_rt": "Taxi!",
+      "zero_shot_ZH_S2S_rt": "Come on, man, hit me.",
+      "zero_shot_EN2ZH_S2S_rt": "Too, yeah.",
+      "zero_shot_ZH2EN_S2S_rt": "(Signed) Yashar Aliyev"
+    },
+    {
+      "en": "biology and cells",
+      "zh": "生物学与细胞",
+      "zero_shot_EN_S2S_rt": "Have a drink!",
+      "zero_shot_ZH_S2S_rt": "Problems",
+      "zero_shot_EN2ZH_S2S_rt": "You're gonna break your new belt.",
+      "zero_shot_ZH2EN_S2S_rt": "Translate EN to ZH: - What?"
+    },
+    {
+      "en": "chemistry and molecules",
+      "zh": "化学与分子",
+      "zero_shot_EN_S2S_rt": "Consultants and experts",
+      "zero_shot_ZH_S2S_rt": "Daniel.",
+      "zero_shot_EN2ZH_S2S_rt": "To play?",
+      "zero_shot_ZH2EN_S2S_rt": "Not you, we."
+    }
+  ]
+}

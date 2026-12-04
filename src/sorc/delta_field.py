@@ -176,8 +176,11 @@ class ContinuousGatedDeltaBlock(nn.Module):
         hc = F.silu(F.conv1d(conv_in, self.local_conv.weight, self.local_conv.bias, groups=self.d).transpose(1, 2))
 
         q, k, v = self.qkv(hc).chunk(3, dim=-1)
-        q = F.normalize(q.view(B, T, self.n_head, self.hd).transpose(1, 2), dim=-1)
-        k = F.normalize(k.view(B, T, self.n_head, self.hd).transpose(1, 2), dim=-1)
+        q_raw = q.view(B, T, self.n_head, self.hd).transpose(1, 2)
+        k_raw = k.view(B, T, self.n_head, self.hd).transpose(1, 2)
+        # Safe fp32 L2 normalization with eps=1e-5 prevents bf16 0/0 NaN gradients on zero-padded frames!
+        q = F.normalize(q_raw.float(), dim=-1, eps=1e-5).to(q_raw.dtype)
+        k = F.normalize(k_raw.float(), dim=-1, eps=1e-5).to(k_raw.dtype)
         v = v.view(B, T, self.n_head, self.hd).transpose(1, 2)
 
         ab = self.gate_ab(hc).transpose(1, 2)

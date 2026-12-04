@@ -1,0 +1,243 @@
+[
+  {
+    "label": "0_Before_Roadmap171",
+    "mean_gate": 0.171,
+    "roles": {
+      "EMERGENT_TRUNK": 0,
+      "EMERGENT_BRANCH": 15,
+      "DORMANT": 22,
+      "HYBRID": 27
+    },
+    "eval": {
+      "sci_astro_bench": {
+        "ppl": 20.96,
+        "top1": 0.4775
+      },
+      "sci_astro_sdss": {
+        "ppl": 16.62,
+        "top1": 0.4595
+      },
+      "sci_bio_swissprot": {
+        "ppl": 90.56,
+        "top1": 0.2525
+      },
+      "sci_camel_biology": {
+        "ppl": 9.96,
+        "top1": 0.541
+      },
+      "sci_camel_chemistry": {
+        "ppl": 10.01,
+        "top1": 0.546
+      },
+      "sci_camel_math": {
+        "ppl": 5.56,
+        "top1": 0.6132
+      },
+      "sci_camel_physics": {
+        "ppl": 9.48,
+        "top1": 0.5596
+      },
+      "sci_chem_qm9": {
+        "ppl": 34.87,
+        "top1": 0.3638
+      },
+      "sci_math_geometry": {
+        "ppl": 8.18,
+        "top1": 0.5474
+      },
+      "sim_7disciplines": {
+        "ppl": 35.65,
+        "top1": 0.3835
+      },
+      "paper_arxiv_full": {
+        "ppl": 53.25,
+        "top1": 0.3686
+      },
+      "cosmo_math": {
+        "ppl": 8.59,
+        "top1": 0.5435
+      },
+      "cosmo_stanford": {
+        "ppl": 10.34,
+        "top1": 0.532
+      },
+      "zh_fineweb_edu": {
+        "ppl": 30.13,
+        "top1": 0.3902
+      }
+    },
+    "samples": {
+      "Sim-Poly": "x^2 + (-5) = 0\n\nSimplifying further, we obtain:\n\nx^2 + (-5) = 0 => x^2 + (-6) = 0 => x^2 + (-6) = 0 => x^2 + (-",
+      "Sim-Kepler": "0.005000=0.00000\n\nFinally, we can apply the Fourier Transform to find the desired coordinate system.\n\n**Section 2: Random Variables**\n\nThe Random Variables (RV",
+      "Sim-SDF3D": "Here, we have the coefficients for the first and second order terms. Our goal is to find the values of the coefficients that make the equation true.\n\nTo do so, let's first define our variables:\n\n* x =",
+      "arXiv-Phys": ", including magnetostatic fields. We also discuss the role of quantum mechanics in shaping the behavior of magnetic fields.\n\n*Coordinate Theory:*\nThe coordinate theory of magnetostatic fields, which describes the behavior of",
+      "Chinese-Sci": "于物理学、物理学和物理学等领域。\n\n在物理学上，我们可以把物理学作为物理学的基本理论和基本原理来解释。\n\n在物理学中，我们可以把物理学作为物理学的基本原理"
+    }
+  },
+  {
+    "label": "1_After_SciIntuition",
+    "mean_gate": 0.1865,
+    "roles": {
+      "EMERGENT_TRUNK": 0,
+      "EMERGENT_BRANCH": 24,
+      "DORMANT": 19,
+      "HYBRID": 21
+    },
+    "eval": {
+      "sci_astro_bench": {
+        "ppl": 6.19,
+        "top1": 0.6382
+      },
+      "sci_astro_sdss": {
+        "ppl": 3.83,
+        "top1": 0.6757
+      },
+      "sci_bio_swissprot": {
+        "ppl": 10.71,
+        "top1": 0.4889
+      },
+      "sci_camel_biology": {
+        "ppl": 4.65,
+        "top1": 0.6487
+      },
+      "sci_camel_chemistry": {
+        "ppl": 4.35,
+        "top1": 0.6598
+      },
+      "sci_camel_math": {
+        "ppl": 3.42,
+        "top1": 0.6874
+      },
+      "sci_camel_physics": {
+        "ppl": 4.25,
+        "top1": 0.6641
+      },
+      "sci_chem_qm9": {
+        "ppl": 3.21,
+        "top1": 0.7303
+      },
+      "sci_math_geometry": {
+        "ppl": 4.23,
+        "top1": 0.6434
+      },
+      "sim_7disciplines": {
+        "ppl": 3.02,
+        "top1": 0.7259
+      },
+      "paper_arxiv_full": {
+        "ppl": 77.72,
+        "top1": 0.3424
+      },
+      "paper_pes2o_sci": {
+        "ppl": 54.98,
+        "top1": 0.3451
+      },
+      "paper_pubmed_full": {
+        "ppl": 91.87,
+        "top1": 0.2883
+      },
+      "cosmo_math": {
+        "ppl": 10.23,
+        "top1": 0.5168
+      },
+      "cosmo_stanford": {
+        "ppl": 13.36,
+        "top1": 0.4996
+      },
+      "zh_fineweb_edu": {
+        "ppl": 42.77,
+        "top1": 0.3586
+      }
+    },
+    "samples": {
+      "Sim-Poly": "factored=(x - 3)(x - 2) roots=(3,2) sum=5 prod=6",
+      "Sim-Kepler": "period=53.65574 r_peri=1.9018 r_apo=6.0084 v_peri=0.96519 v_apo=0.22449 E=-0.14406",
+      "Sim-SDF3D": "box(0.697,1.320,1.036) => d_sph=-0.00412 d_box=-0.05094 union=-0.05094 inter=-0.00412 n",
+      "arXiv-Phys": ", which are the three-dimensional structures of magnetic field lines. We will consider the effects of rotation, convection, and turbulence on magnetic field dynamics.\nSubcellular Location: Plasma membrane\nDomain:",
+      "Chinese-Sci": "人与自然的关系，如人与人之间的关系。\n在自然界中，有两个基本的理论：一个是自然界的存在，一个是自然界的存在。一个是自然界的存在，一个是自然界的存在。一个是自然"
+    }
+  },
+  {
+    "label": "2_After_SciPapers_Consolidated",
+    "mean_gate": 0.1817,
+    "roles": {
+      "EMERGENT_TRUNK": 0,
+      "EMERGENT_BRANCH": 21,
+      "DORMANT": 19,
+      "HYBRID": 24
+    },
+    "eval": {
+      "sci_astro_bench": {
+        "ppl": 5.67,
+        "top1": 0.6445
+      },
+      "sci_astro_sdss": {
+        "ppl": 3.76,
+        "top1": 0.6777
+      },
+      "sci_bio_swissprot": {
+        "ppl": 10.0,
+        "top1": 0.504
+      },
+      "sci_camel_biology": {
+        "ppl": 4.33,
+        "top1": 0.663
+      },
+      "sci_camel_chemistry": {
+        "ppl": 4.03,
+        "top1": 0.672
+      },
+      "sci_camel_math": {
+        "ppl": 3.26,
+        "top1": 0.7003
+      },
+      "sci_camel_physics": {
+        "ppl": 3.97,
+        "top1": 0.6755
+      },
+      "sci_chem_qm9": {
+        "ppl": 3.15,
+        "top1": 0.7363
+      },
+      "sci_math_geometry": {
+        "ppl": 4.05,
+        "top1": 0.6522
+      },
+      "sim_7disciplines": {
+        "ppl": 2.95,
+        "top1": 0.7307
+      },
+      "paper_arxiv_full": {
+        "ppl": 13.28,
+        "top1": 0.5085
+      },
+      "paper_pes2o_sci": {
+        "ppl": 22.67,
+        "top1": 0.4319
+      },
+      "paper_pubmed_full": {
+        "ppl": 18.66,
+        "top1": 0.4427
+      },
+      "cosmo_math": {
+        "ppl": 9.02,
+        "top1": 0.5327
+      },
+      "cosmo_stanford": {
+        "ppl": 11.66,
+        "top1": 0.5137
+      },
+      "zh_fineweb_edu": {
+        "ppl": 39.9,
+        "top1": 0.3798
+      }
+    },
+    "samples": {
+      "Sim-Poly": "factored=(x - 6)(x - 1) roots=(6,1) sum=5 prod=6",
+      "Sim-Kepler": "period=52.61309 r_peri=1.8999 r_apo=7.6402 v_peri=0.94819 v_apo=0.25656 E=-0.09038",
+      "Sim-SDF3D": "box(1.071,0.460,0.690) => d_sph=1.07842 d_box=0.71625 union=0.71625 inter=1.07842 n_sph=(",
+      "arXiv-Phys": "in the presence of an external magnetic field . \n we show that the magnetostatic fields are not in a localized state , but rather the localized state . \n we find that this field is not in a localized state and , therefore , it can be considered",
+      "Chinese-Sci": "化学、化学、化学、化学、化学、生物学、化学、化学、物理、化学、化学、化学、化学、生物、化学等方面的科学理论。\n在科学研究中，我们还强调了化学物质的化学性质，如化学"
+    }
+  }
+]

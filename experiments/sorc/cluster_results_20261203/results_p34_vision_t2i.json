@@ -1,0 +1,120 @@
+{
+  "wall_s": 2156.5,
+  "single_pass_steps": {
+    "vqa": 2879,
+    "t2i": 754,
+    "total": 2879
+  },
+  "vqa_heldout_scores": {
+    "scienceqa": 40.0,
+    "ai2d": 16.7,
+    "chartqa": 31.5,
+    "flickr8k": 63.6,
+    "coco": 63.8,
+    "pokemon": 72.3
+  },
+  "t2i_flow_mse_cond": 0.17372,
+  "t2i_flow_mse_uncond": 0.17602,
+  "zero_shot_cycle_f1": 0.6286,
+  "zero_shot_cycle_wrong_f1": 0.6193,
+  "vqa_examples": [
+    {
+      "ds": "scienceqa",
+      "prompt": "ScienceQA (natural science): Which of the following could Gordon's tes",
+      "gold": "B: how steady a parachute with a 1 m vent was at 200 km per ",
+      "pred": "B: how steady a parachute with a 1 m vent was at 200 km per "
+    },
+    {
+      "ds": "scienceqa",
+      "prompt": "ScienceQA (social science): What is the name of the colony shown? Opti",
+      "gold": "B: New Hampshire",
+      "pred": "B: New Hampshire"
+    },
+    {
+      "ds": "ai2d",
+      "prompt": "DiagramQA: which of these define dairy item Options: A: c | B: D | C: ",
+      "gold": "B: D",
+      "pred": "C: b"
+    },
+    {
+      "ds": "ai2d",
+      "prompt": "DiagramQA: which of these define oil Options: A: b | B: a | C: d | D: ",
+      "gold": "D: k",
+      "pred": "B: a"
+    },
+    {
+      "ds": "chartqa",
+      "prompt": "ChartQA: How many food item is shown in the bar graph?",
+      "gold": "14",
+      "pred": "2"
+    },
+    {
+      "ds": "chartqa",
+      "prompt": "ChartQA: What is the difference in value between Lamb and Corn?",
+      "gold": "0.57",
+      "pred": "0.2"
+    },
+    {
+      "ds": "flickr8k",
+      "prompt": "Describe this image:",
+      "gold": "The dogs are in the snow in front of a fence .",
+      "pred": "A man in a red shirt and tie is standing on a rocky beach ."
+    },
+    {
+      "ds": "flickr8k",
+      "prompt": "Describe this image:",
+      "gold": "a brown and white dog swimming towards some in the pool",
+      "pred": "A man in a red shirt and tie is standing on a snowboard ."
+    },
+    {
+      "ds": "coco",
+      "prompt": "Describe this image:",
+      "gold": "A black Honda motorcycle parked in front of a garage.",
+      "pred": "A man in a red shirt and tie is standing on a rocky beach ."
+    },
+    {
+      "ds": "coco",
+      "prompt": "Describe this image:",
+      "gold": "An office cubicle with four different types of computers.",
+      "pred": "A man in a red shirt and tie is standing on a rocky beach ."
+    },
+    {
+      "ds": "pokemon",
+      "prompt": "Describe this image:",
+      "gold": "a drawing of a green pokemon with red eyes",
+      "pred": "a drawing of a cartoon character with a big smile"
+    },
+    {
+      "ds": "pokemon",
+      "prompt": "Describe this image:",
+      "gold": "a green and yellow toy with a red nose",
+      "pred": "a cartoon character with a big smile on his face"
+    }
+  ],
+  "cycle_samples": [
+    {
+      "prompt": "The dogs are in the snow in front of a fence .",
+      "zero_shot_cycle_caption": "A man in a red shirt and tie is standing in a field ."
+    },
+    {
+      "prompt": "a brown and white dog swimming towards some in the pool",
+      "zero_shot_cycle_caption": "A man in a red shirt and tie is standing in a field ."
+    },
+    {
+      "prompt": "A man and a woman in festive costumes dancing .",
+      "zero_shot_cycle_caption": "A man in a red shirt and tie is standing in a field ."
+    },
+    {
+      "prompt": "A couple of people sit outdoors at a table with an umbrella and talk .",
+      "zero_shot_cycle_caption": "A man in a red shirt and tie is standing in a field ."
+    },
+    {
+      "prompt": "A man is wearing a Sooners red football shirt and helmet .",
+      "zero_shot_cycle_caption": "A man in a red shirt and tie is standing in a field ."
+    },
+    {
+      "prompt": "A brown dog running",
+      "zero_shot_cycle_caption": "A man in a red shirt and tie is standing in a field ."
+    }
+  ]
+}

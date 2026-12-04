@@ -1,0 +1,128 @@
+{
+  "tag": "A_PostAll5",
+  "init_ckpt": "/home/jiangyihan/eoncreate/runs/eoncreate_50m_all5_node02/latest.pt",
+  "steps": 2500,
+  "wall_s": 2218.3,
+  "pre_mean10_ppl": 22.255,
+  "post_mean10_ppl": 20.098,
+  "pre": {
+    "stage": "A_PostAll5_PRE",
+    "mean_gate": 0.2166,
+    "eval": {
+      "cosmo_math": {
+        "ppl": 8.84,
+        "top1": 0.5329
+      },
+      "cosmo_stanford": {
+        "ppl": 11.99,
+        "top1": 0.5048
+      },
+      "cosmo_wikihow": {
+        "ppl": 9.07,
+        "top1": 0.5521
+      },
+      "zh_fineweb_edu": {
+        "ppl": 30.38,
+        "top1": 0.391
+      },
+      "tinystories": {
+        "ppl": 7.94,
+        "top1": 0.5255
+      },
+      "pg19_long": {
+        "ppl": 48.09,
+        "top1": 0.345
+      },
+      "zh_wiki_long": {
+        "ppl": 30.57,
+        "top1": 0.4009
+      },
+      "python_code": {
+        "ppl": 6.99,
+        "top1": 0.6007
+      },
+      "dialogue_qa": {
+        "ppl": 41.79,
+        "top1": 0.3601
+      },
+      "alpaca_zh": {
+        "ppl": 26.89,
+        "top1": 0.4052
+      }
+    },
+    "roles": {
+      "EMERGENT_TRUNK": 0,
+      "EMERGENT_BRANCH": 6,
+      "DORMANT": 8,
+      "HYBRID": 18
+    },
+    "samples": {
+      "College Physics": "ω=ω², where ω is the mass and ω is the velocity of the object. This equation can be written as:\n\nω = (1/2)πr²\n\nwhere ω is the mass of the object, and ω is the acceleration due to gravity.",
+      "Math Textbook": "π/2:\n\nx = (2/4)(x - 2)^2\n\nNow, we can simplify further by setting x = 3:\n\nx = (2/4)(2)^2 - 5\n\nSolving this quadratic equation will yield a value of 2 when x = 2",
+      "Python Code": "1\n        if mid == 0:\n            right = left\n    return left\n\ndef get_left(arr, x):\n    return (x - x) / (x - x)\n\ndef get_left(arr, x):\n    return (x * x - x) / (x * x + 1)",
+      "Chinese Edu": "了生物学、物理学和科学，以及生物学与生物学的发展。\n在科学界，一些物理学领域的研究人员对其进行了深入探讨。在科学领域，生物学和物理学的发展都非常重要，但这些研究还不够，比如说，当前人类在数学上有",
+      "English Story": "ulked in a big forest. One day, when they were walking through the forest, they saw something strange. It was a small, shiny thing!\n\"Look, it is a big, shiny thing!\" said the little fox. \"It's so pretty and special!\"\n\"I don't know what it is,\" said the little fox. \"",
+      "English QA": "The sky is blue in the sky.\n\nUser: Generate a list of 5 items that are appropriate for a person with a difficulty in order to get a good fit.\nAssistant: A good fit should be able to fit well and have all the necessary items. It should include a comfortable area with enough room for movement, as well as a"
+    }
+  },
+  "post": {
+    "stage": "A_PostAll5_POST",
+    "mean_gate": 0.207,
+    "eval": {
+      "cosmo_math": {
+        "ppl": 8.22,
+        "top1": 0.5463
+      },
+      "cosmo_stanford": {
+        "ppl": 11.05,
+        "top1": 0.5149
+      },
+      "cosmo_wikihow": {
+        "ppl": 8.42,
+        "top1": 0.5587
+      },
+      "zh_fineweb_edu": {
+        "ppl": 28.01,
+        "top1": 0.3968
+      },
+      "tinystories": {
+        "ppl": 7.27,
+        "top1": 0.5363
+      },
+      "pg19_long": {
+        "ppl": 44.94,
+        "top1": 0.35
+      },
+      "zh_wiki_long": {
+        "ppl": 26.96,
+        "top1": 0.4129
+      },
+      "python_code": {
+        "ppl": 6.17,
+        "top1": 0.6157
+      },
+      "dialogue_qa": {
+        "ppl": 36.08,
+        "top1": 0.3713
+      },
+      "alpaca_zh": {
+        "ppl": 23.86,
+        "top1": 0.4215
+      }
+    },
+    "roles": {
+      "EMERGENT_TRUNK": 0,
+      "EMERGENT_BRANCH": 6,
+      "DORMANT": 8,
+      "HYBRID": 18
+    },
+    "samples": {
+      "College Physics": "ω = ωv², where ω is the mass of the object and v is its acceleration. Thus, the net force acting on an object is:\n\nF = mg/dt\n\nwhere F is the acceleration due to gravity, v is the velocity of the object, and d is the acceler",
+      "Math Textbook": "",
+      "Python Code": "1\n        if left <= right:\n            return mid\n    else:\n        return mid\n\ndef count_sum(arr):\n    if len(arr) == 1:\n        return 0\n    else:\n        return 0\n\ndef is_frequent(arr):\n    if len(arr) == 2:",
+      "Chinese Edu": "了量子力学的基本理论和方法，并以量子力学为基础，进行科学研究。",
+      "English Story": "ivy lived in a small town called Baldo. He was very excited about his day and decided to take a closer look at the world around him.\nOne sunny day, Baldo and Milo were walking through the park when they saw a big tree. A little bird flew down from the tree, feeling sad and scared. Baldo",
+      "English QA": "The sky is blue in a deep, dark place. It is one of the most beautiful and vibrant colors of the night sky. The sky is blue in a deep, dark color, with a bright and white vibe. The sky is blue in the night sky, and it is a bright and dark color.\n\nUser: Identify the"
+    }
+  }
+}

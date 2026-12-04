@@ -1,0 +1,128 @@
+{
+  "tag": "B_PureNTP",
+  "init_ckpt": "/home/jiangyihan/eoncreate/runs/eoncreate_50m_node02/latest.pt",
+  "steps": 2500,
+  "wall_s": 2181.3,
+  "pre_mean10_ppl": 20.095,
+  "post_mean10_ppl": 19.713,
+  "pre": {
+    "stage": "B_PureNTP_PRE",
+    "mean_gate": 0.1574,
+    "eval": {
+      "cosmo_math": {
+        "ppl": 8.36,
+        "top1": 0.5426
+      },
+      "cosmo_stanford": {
+        "ppl": 11.23,
+        "top1": 0.5106
+      },
+      "cosmo_wikihow": {
+        "ppl": 8.49,
+        "top1": 0.5543
+      },
+      "zh_fineweb_edu": {
+        "ppl": 28.67,
+        "top1": 0.3942
+      },
+      "tinystories": {
+        "ppl": 7.34,
+        "top1": 0.5351
+      },
+      "pg19_long": {
+        "ppl": 44.75,
+        "top1": 0.3512
+      },
+      "zh_wiki_long": {
+        "ppl": 26.99,
+        "top1": 0.4083
+      },
+      "python_code": {
+        "ppl": 6.15,
+        "top1": 0.608
+      },
+      "dialogue_qa": {
+        "ppl": 34.64,
+        "top1": 0.372
+      },
+      "alpaca_zh": {
+        "ppl": 24.33,
+        "top1": 0.4162
+      }
+    },
+    "roles": {
+      "EMERGENT_TRUNK": 0,
+      "EMERGENT_BRANCH": 6,
+      "DORMANT": 10,
+      "HYBRID": 16
+    },
+    "samples": {
+      "College Physics": "ω² = π/2, where ω represents the mass of an object. This principle states that if you have a system of two forces acting on a body, its velocity (v) can be expressed as follows:\n\nv = ω² + 2 * v\n\nNow, let's consider the relationship between",
+      "Math Textbook": "π/2:\n\nx = (1 + x) / 2\n\nNow, we can rewrite the original equation in terms of x:\n\nx = (1 + x) / 2\n\nAt this point, we notice that the left side of the equation is equal to 1. So, we can rewrite the left side",
+      "Python Code": "1\n        mid = right, len(arr) - 1\n    return mid\n\ndef find_binary_harmonic(a, b): \n    if a == 0: \n        return -1\n    else: \n        return -1\n\ndef find_binary_harmonic(a, b):",
+      "Chinese Edu": "了宇宙的物理学，包括物理、化学和生物学。\n\n历史\n\n19世纪末，一个物理学家在一个物理学上被认为是“超大规模的物理学”，而这个物理学家则被认为是“超大规模的物理学”。\n\n历史\n\n早期\n\n早期的物理学家",
+      "English Story": "olithic was walking through a forest. He saw the little fox and said, \"Hi! I'm so excited to see you!\"\nMoral of the story: The little fox was very curious about the forest. He wanted to explore it, so he asked his friend, a wise old owl named Mikhail, for help.\nM",
+      "English QA": "The sky is blue in the form of a cloudy, tropical light.\n\nUser: Summarize the following article about the impact of climate change on human health.\nAssistant: The effects of climate change have been linked to a variety of environmental pressures, from air pollution to human activities. Access to clean water and resources is needed to ensure"
+    }
+  },
+  "post": {
+    "stage": "B_PureNTP_POST",
+    "mean_gate": 0.1694,
+    "eval": {
+      "cosmo_math": {
+        "ppl": 8.19,
+        "top1": 0.5454
+      },
+      "cosmo_stanford": {
+        "ppl": 11.01,
+        "top1": 0.5133
+      },
+      "cosmo_wikihow": {
+        "ppl": 8.36,
+        "top1": 0.5594
+      },
+      "zh_fineweb_edu": {
+        "ppl": 28.04,
+        "top1": 0.3946
+      },
+      "tinystories": {
+        "ppl": 7.19,
+        "top1": 0.5366
+      },
+      "pg19_long": {
+        "ppl": 44.54,
+        "top1": 0.3496
+      },
+      "zh_wiki_long": {
+        "ppl": 26.44,
+        "top1": 0.4128
+      },
+      "python_code": {
+        "ppl": 5.99,
+        "top1": 0.613
+      },
+      "dialogue_qa": {
+        "ppl": 33.6,
+        "top1": 0.3774
+      },
+      "alpaca_zh": {
+        "ppl": 23.77,
+        "top1": 0.4208
+      }
+    },
+    "roles": {
+      "EMERGENT_TRUNK": 0,
+      "EMERGENT_BRANCH": 6,
+      "DORMANT": 8,
+      "HYBRID": 18
+    },
+    "samples": {
+      "College Physics": "ω = π/2, where ω represents the mass of an object and ω denotes its velocity. This relationship between force (F) and acceleration (Δt) can be expressed as follows:\n\nF = F / ω\n\nWhere F represents the acceleration, ω den",
+      "Math Textbook": "",
+      "Python Code": "str(arr)\n        mid = 0\n    for i in range(len(arr)):\n        if arr[i] == target:\n            mid = (right) - 1\n    return mid\n\ndef main():\n    n, l = list(map(int, input().split()))\n    if n == 0:",
+      "Chinese Edu": "了量子力学的发展和发展，并对量子力学的发展起着重要作用。\n在理论上，量子力学是理论基础的基础，它具有很强的理论性、科学性和实用性。它在理论上具有很强的理论基础，能够对理论和实际应用进行理论分析，并能",
+      "English Story": "ivy lived in a small village. One day, Milo decided to explore the woods and see what it had to do with his friends.\nAs Milo returned home, he saw a big tree with lots of leaves and flowers. Milo was so happy! He said to Milo \"Irish\" that it could help him find his way",
+      "English QA": "The sky is blue in a variety of colors. The horizon is the lightning, the moon is blue, and the sky is blue in stars. The sky is a bright, vibrant hue of light, with soft, white clouds and the sun shaking in the sky. The sky is blue in a dark, black tone, with bright"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "wall_s": 2864.7,
+  "steps": 1037,
+  "train_utterances": {
+    "en": 4149,
+    "zh": 10983
+  },
+  "real_human_asr_f1": {
+    "en": 0.5918,
+    "zh": 0.052
+  },
+  "real_human_tts": {
+    "en_cos": 0.3125,
+    "en_mse": 1.624,
+    "zh_cos": 0.053,
+    "zh_mse": 1.2344
+  },
+  "zero_shot_s2s": {
+    "en_to_en": {
+      "cos": 0.3128,
+      "wrong_cos": 0.2848,
+      "mse": 1.7187,
+      "wrong_mse": 1.7752,
+      "rt_f1": 0.07
+    },
+    "zh_to_zh": {
+      "cos": 0.1653,
+      "wrong_cos": 0.164,
+      "mse": 1.1929,
+      "wrong_mse": 1.1971,
+      "rt_f1": 0.0208
+    },
+    "en_to_zh": {
+      "cos": -0.0124,
+      "rt_f1": 0.023
+    },
+    "zh_to_en": {
+      "cos": 0.5702,
+      "rt_f1": 0.3528
+    }
+  },
+  "examples_en": [
+    {
+      "gold": "concord returned to its place amidst the tents",
+      "asr": "and that is the most important thing",
+      "zs_s2s_rt": "你还是会有什么"
+    },
+    {
+      "gold": "congratulations were poured in upon the princess everywhere during her journey",
+      "asr": "and the man who had been a man of the same name was the man of the man",
+      "zs_s2s_rt": "你还是个好人"
+    },
+    {
+      "gold": "she taught her daughter then by her own affection for it that love for a country where they had both been hospitably received and where a brilliant future opened before them",
+      "asr": "and that is the most important thing that is to be done in the first place of the first place of the first place of the first place of the first place of the first place of the first place of the first place",
+      "zs_s2s_rt": "你还是会有什么事"
+    },
+    {
+      "gold": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+      "asr": "and the man who had been a man of the same name was the man of the man who had been a man of the same name",
+      "zs_s2s_rt": "你还是会有什么"
+    },
+    {
+      "gold": "you will be frank with me i always am",
+      "asr": "and the man who had been so much to be seen",
+      "zs_s2s_rt": "你就不会再来"
+    },
+    {
+      "gold": "can you imagine why buckingham has been so violent i suspect",
+      "asr": "and the man who had been a man of the same name was the man of the man",
+      "zs_s2s_rt": "你还是个好人"
+    }
+  ],
+  "examples_zh": [
+    {
+      "gold": "甚至出现交易几乎停滞的情况",
+      "asr": "在中国的中国市场中",
+      "zs_s2s_rt": "但他还是会有一个"
+    },
+    {
+      "gold": "一二线城市虽然也处于调整中",
+      "asr": "在中国的发展中",
+      "zs_s2s_rt": "但他还是会有一个"
+    },
+    {
+      "gold": "但因为聚集了过多公共资源",
+      "asr": "但他还是很难回过",
+      "zs_s2s_rt": "在中国的发展中"
+    },
+    {
+      "gold": "为了规避三四线城市明显过剩的市场风险",
+      "asr": "在中国的经济发展中",
+      "zs_s2s_rt": "你还是会有什么事"
+    },
+    {
+      "gold": "标杆房企必然调整市场战略",
+      "asr": "这次的比赛时间是二十一点",
+      "zs_s2s_rt": "在这方面"
+    },
+    {
+      "gold": "因此土地储备至关重要",
+      "asr": "这次的比赛是最好成绩",
+      "zs_s2s_rt": "但他还是会有一个"
+    }
+  ],
+  "examples_xl": [
+    {
+      "en": "mathematics and algebra",
+      "zh": "数学与代数",
+      "ez_rt": "在中国的中国市场中",
+      "ze_rt": "i don't know."
+    },
+    {
+      "en": "classical physics and gravity",
+      "zh": "经典物理与重力",
+      "ez_rt": "在中国的发展中",
+      "ze_rt": "i don't know."
+    },
+    {
+      "en": "quantum mechanics",
+      "zh": "量子力学",
+      "ez_rt": "在这方面是个很好的成绩",
+      "ze_rt": "i'm sorry."
+    },
+    {
+      "en": "computer science",
+      "zh": "计算机科学",
+      "ez_rt": "在这方面是个很好的成绩",
+      "ze_rt": "i don't know."
+    },
+    {
+      "en": "biology and cells",
+      "zh": "生物学与细胞",
+      "ez_rt": "在中国的发展中",
+      "ze_rt": "i don't know."
+    }
+  ]
+}

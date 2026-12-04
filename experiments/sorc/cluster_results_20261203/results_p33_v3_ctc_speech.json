@@ -1,0 +1,100 @@
+{
+  "wall_s": 3622.7,
+  "single_pass_steps": 1891,
+  "streaming_ctc_f1": {
+    "en": 0.0834,
+    "zh": 0.1255
+  },
+  "autoreg_asr_f1": {
+    "en": 0.566,
+    "zh": 0.0352
+  },
+  "zero_shot_s2s": {
+    "en": {
+      "cos": 0.3175,
+      "wrong_cos": 0.3177,
+      "rt_ctc_f1": 0.0
+    },
+    "zh": {
+      "cos": 0.0893,
+      "wrong_cos": 0.091,
+      "rt_ctc_f1": 0.009
+    }
+  },
+  "examples_en": [
+    {
+      "gold": "concord returned to its place amidst the tents",
+      "ctc": "e",
+      "asr": "and the man was in the house",
+      "zs_s2s_ctc": ""
+    },
+    {
+      "gold": "congratulations were poured in upon the princess everywhere during her journey",
+      "ctc": "i  e",
+      "asr": "and the man was a little girl",
+      "zs_s2s_ctc": ""
+    },
+    {
+      "gold": "she taught her daughter then by her own affection for it that love for a country where they had both been hospitably received and where a brilliant future opened before them",
+      "ctc": "h    o     e",
+      "asr": "and the man was in the house of the man's father's father's father's father's father's father's father's father's father's father's father's father",
+      "zs_s2s_ctc": ""
+    },
+    {
+      "gold": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+      "ctc": "s   e e e  e e",
+      "asr": "and the man was a little girl and he was a little girl",
+      "zs_s2s_ctc": ""
+    },
+    {
+      "gold": "you will be frank with me i always am",
+      "ctc": "一e  e",
+      "asr": "and the man was in the house",
+      "zs_s2s_ctc": ""
+    },
+    {
+      "gold": "can you imagine why buckingham has been so violent i suspect",
+      "ctc": "e a",
+      "asr": "and the man was in the house",
+      "zs_s2s_ctc": ""
+    }
+  ],
+  "examples_zh": [
+    {
+      "gold": "甚至出现交易几乎停滞的情况",
+      "ctc": "现每手显将了 s见地的起",
+      "asr": "在二零一四年十二月二十一日的报告中",
+      "zs_s2s_ctc": "如民一成"
+    },
+    {
+      "gold": "一二线城市虽然也处于调整中",
+      "ctc": "如亚显成是现点出小的多",
+      "asr": "在二零一四年十二月二十一日",
+      "zs_s2s_ctc": "如民女成"
+    },
+    {
+      "gold": "但因为聚集了过多公共资源",
+      "ctc": "在零务为京些来多有果国新元",
+      "asr": "在二零一四年十二月二十一日",
+      "zs_s2s_ctc": "如民女女一品成成成"
+    },
+    {
+      "gold": "为了规避三四线城市明显过剩的市场风险",
+      "ctc": "民三次现长是务现管生的十场所现",
+      "asr": "在二零一四年二零一四年二零一四年二零一四年二零一四年二零一四年二零一四年",
+      "zs_s2s_ctc": "如民一女成成"
+    },
+    {
+      "gold": "标杆房企必然调整市场战略",
+      "ctc": "两但教的起 小表十场家",
+      "asr": "在二零一四年十二月二十一日举行的奥运会上",
+      "zs_s2s_ctc": "如民品平"
+    },
+    {
+      "gold": "因此土地储备至关重要",
+      "ctc": "a s ot出e之 六d",
+      "asr": "但这次的比赛是不可能的",
+      "zs_s2s_ctc": "如成"
+    }
+  ]
+}

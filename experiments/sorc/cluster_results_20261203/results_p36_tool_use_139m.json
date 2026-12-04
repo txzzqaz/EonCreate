@@ -1,0 +1,212 @@
+{
+  "wall_s": 2046.3,
+  "ood_tool_answer_acc_pct": 86.0,
+  "ood_tool_policy_ok_pct": 100.0,
+  "no_tool_abstention_pct": 100.0,
+  "per_type": {
+    "arith_tool": {
+      "ans_acc": 65.0,
+      "tool_ok": 100.0
+    },
+    "linear_tool": {
+      "ans_acc": 80.0,
+      "tool_ok": 100.0
+    },
+    "quad_tool": {
+      "ans_acc": 95.0,
+      "tool_ok": 100.0
+    },
+    "chain_2tool": {
+      "ans_acc": 95.0,
+      "tool_ok": 100.0
+    },
+    "kepler_tool": {
+      "ans_acc": 95.0,
+      "tool_ok": 100.0
+    },
+    "no_tool": {
+      "ans_acc": 0.0,
+      "tool_ok": 100.0
+    }
+  },
+  "samples": [
+    {
+      "type": "arith_tool",
+      "q": "A shop sells 157 notebooks at $27 each and 444 pens at $73 each. What is the total revenue in dollars?",
+      "gold": "36651",
+      "pred": "36381",
+      "ans_ok": false,
+      "tool_ok": true,
+      "calls": [
+        [
+          "calc(147*27 + 444*73)",
+          "36381"
+        ]
+      ],
+      "transcript": "<think>I should use the calculator to compute 157*27 + 444*73 accurately.</think>\n<call>calc(147*27 + 444*73)</call>\n<result>36381</result>\n<think>The exact total revenue is 3381.</think>\n<answer>36381</answer>"
+    },
+    {
+      "type": "arith_tool",
+      "q": "A shop sells 302 notebooks at $69 each and 258 pens at $74 each. What is the total revenue in dollars?",
+      "gold": "39930",
+      "pred": "39930",
+      "ans_ok": true,
+      "tool_ok": true,
+      "calls": [
+        [
+          "calc(302*69 + 258*74)",
+          "39930"
+        ]
+      ],
+      "transcript": "<think>I should use the calculator to compute 302*69 + 258*74 accurately.</think>\n<call>calc(302*69 + 258*74)</call>\n<result>39930</result>\n<think>The exact total revenue is 339930.</think>\n<answer>39930</answer>"
+    },
+    {
+      "type": "linear_tool",
+      "q": "Solve for x: 21x + 89 = 19x + 147",
+      "gold": "29",
+      "pred": "29",
+      "ans_ok": true,
+      "tool_ok": true,
+      "calls": [
+        [
+          "solve_linear(21, 89, 19, 147)",
+          "29"
+        ]
+      ],
+      "transcript": "<think>This is a linear equation of the form a*x + b = c*x + d with a=21, b=89, c=19, d=147.</think>\n<call>solve_linear(21, 89, 19, 147)</call>\n<result>29</result>\n<think>The solver returns x = 29.</think>\n<answer>29</answer>"
+    },
+    {
+      "type": "linear_tool",
+      "q": "Solve for x: 4x - 6 = 7x + 3",
+      "gold": "-3",
+      "pred": "-3",
+      "ans_ok": true,
+      "tool_ok": true,
+      "calls": [
+        [
+          "solve_linear(4, -6, 7, 3)",
+          "-3"
+        ]
+      ],
+      "transcript": "<think>This is a linear equation of the form a*x + b = c*x + d with a=4, b=-6, c=7, d=3.</think>\n<call>solve_linear(4, -6, 7, 3)</call>\n<result>-3</result>\n<think>The solver returns x = -3.</think>\n<answer>-3</answer>"
+    },
+    {
+      "type": "quad_tool",
+      "q": "Find the two roots (smaller first) of the quadratic equation: x^2 - 6x - 27 = 0",
+      "gold": "-3, 9",
+      "pred": "-3, 9",
+      "ans_ok": true,
+      "tool_ok": true,
+      "calls": [
+        [
+          "solve_quad(1, -6, -27)",
+          "-3, 9"
+        ]
+      ],
+      "transcript": "<think>Use solve_quad with a=1, b=-6, c=-27.</think>\n<call>solve_quad(1, -6, -27)</call>\n<result>-3, 9</result>\n<think>The exact roots are -3, 9.</think>\n<answer>-3, 9</answer>"
+    },
+    {
+      "type": "quad_tool",
+      "q": "Find the two roots (smaller first) of the quadratic equation: x^2 - 26x + 169 = 0",
+      "gold": "13, 13",
+      "pred": "13, 13",
+      "ans_ok": true,
+      "tool_ok": true,
+      "calls": [
+        [
+          "solve_quad(1, -26, 169)",
+          "13, 13"
+        ]
+      ],
+      "transcript": "<think>Use solve_quad with a=1, b=-26, c=169.</think>\n<call>solve_quad(1, -26, 169)</call>\n<result>13, 13</result>\n<think>The exact roots are 13, 13.</think>\n<answer>13, 13</answer>"
+    },
+    {
+      "type": "chain_2tool",
+      "q": "A 8 kg block starts at velocity 25 m/s and experiences a constant net force of 64 N for 6 seconds. What is its final velocity in m/s?",
+      "gold": "73",
+      "pred": "73",
+      "ans_ok": true,
+      "tool_ok": true,
+      "calls": [
+        [
+          "calc(64 / 8)",
+          "8"
+        ],
+        [
+          "calc(25 + 8 * 6)",
+          "73"
+        ]
+      ],
+      "transcript": "<think>First compute acceleration a = F / m = 64 / 8.</think>\n<call>calc(64 / 8)</call>\n<result>8</result>\n<think>Next compute final velocity v = v0 + a * t = 25 + 8 * 6.</think>\n<call>calc(25 + 8 * 6)</call>\n<result>73</result>\n<think>The final velocity is 73 m/s.</think>\n<answer>73</answer>"
+    },
+    {
+      "type": "chain_2tool",
+      "q": "A train travels at 144 km/h for 72 seconds. How many meters does it travel?",
+      "gold": "2880",
+      "pred": "31.1111",
+      "ans_ok": false,
+      "tool_ok": true,
+      "calls": [
+        [
+          "unit_convert(112, km/h, m/s)",
+          "31.1111"
+        ],
+        [
+          "calc(31.1111)",
+          "31.1111"
+        ]
+      ],
+      "transcript": "<think>First convert speed from km/h to m/s.</think>\n<call>unit_convert(112, km/h, m/s)</call>\n<result>31.1111</result>\n<think>Now multiply speed 31.1111 by time 72 s to get meters.</think>\n<call>calc(31.1111)</call>\n<result>31.1111</result>\n<think>The distance traveled is 31.1111.</think>\n<answer>3"
+    },
+    {
+      "type": "kepler_tool",
+      "q": "Compute the Keplerian orbital period, perihelion, and aphelion for semi-major axis a = 8.77 AU and eccentricity e = 0.5.",
+      "gold": "period=163.185, r_peri=4.385, r_apo=13.155",
+      "pred": "period=163.185, r_peri=4.385, r_apo=13.155",
+      "ans_ok": true,
+      "tool_ok": true,
+      "calls": [
+        [
+          "kepler(8.77, 0.5)",
+          "period=163.185, r_peri=4.385, r_apo=13.155"
+        ]
+      ],
+      "transcript": "<think>Use the kepler orbital mechanics tool with a=8.77, e=0.5.</think>\n<call>kepler(8.77, 0.5)</call>\n<result>period=163.185, r_peri=4.385, r_apo=13.155</result>\n<think>The orbital parameters are period=163.185, r_peri=4.385, r_apo=13.155.</think>\n<answer>period=163.185, r_peri=4.385, r_apo=13.155"
+    },
+    {
+      "type": "kepler_tool",
+      "q": "Compute the Keplerian orbital period, perihelion, and aphelion for semi-major axis a = 13.45 AU and eccentricity e = 0.09.",
+      "gold": "period=309.930, r_peri=12.239, r_apo=14.661",
+      "pred": "period=309.930, r_peri=12.239, r_apo=14.661",
+      "ans_ok": true,
+      "tool_ok": true,
+      "calls": [
+        [
+          "kepler(13.45, 0.09)",
+          "period=309.930, r_peri=12.239, r_apo=14.661"
+        ]
+      ],
+      "transcript": "<think>Use the kepler orbital mechanics tool with a=13.45, e=0.09.</think>\n<call>kepler(13.45, 0.09)</call>\n<result>period=309.930, r_peri=12.239, r_apo=14.661</result>\n<think>The orbital parameters are period=309.930, r_peri=12.239, r_apo=14.661.</think>\n<answer>period=309.930, r_peri=12.239, r_apo"
+    },
+    {
+      "type": "no_tool",
+      "q": "What subatomic particle has a negative electric charge?",
+      "gold": "Electron",
+      "pred": "Newton",
+      "ans_ok": false,
+      "tool_ok": true,
+      "calls": [],
+      "transcript": "<think>This is a conceptual knowledge question; no calculation tool is needed.</think>\n<answer>Newton</answer>"
+    },
+    {
+      "type": "no_tool",
+      "q": "What is the SI unit of energy?",
+      "gold": "Joule",
+      "pred": "Newton",
+      "ans_ok": false,
+      "tool_ok": true,
+      "calls": [],
+      "transcript": "<think>This is a conceptual knowledge question; no calculation tool is needed.</think>\n<answer>Newton</answer>"
+    }
+  ]
+}

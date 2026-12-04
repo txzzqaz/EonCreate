@@ -1,0 +1,575 @@
+{
+  "wall_s": 1323.4,
+  "baseline_no_think": {
+    "label": "0_Baseline_Direct_NoThink",
+    "acc_pct": 0.0,
+    "per_type": {
+      "linear_eq": 0.0,
+      "quadratic": 0.0,
+      "word_arith": 0.0,
+      "physics_2step": 0.0,
+      "sym_comp": 0.0
+    },
+    "tag_pct": 0.0,
+    "avg_chars": 81.1,
+    "examples": [
+      {
+        "type": "linear_eq",
+        "q": "Solve for x: 6x - 3 = 2x - 7",
+        "gold": "-1",
+        "ok": false,
+        "out": " To solve the equation 6x - 3 = 2x - 7, we can use the quadratic formula:\n"
+      },
+      {
+        "type": "quadratic",
+        "q": "Find the two roots (smaller first) of the quadratic equation: x^2 + 15x + 56 = 0",
+        "gold": "-8, -7",
+        "ok": false,
+        "out": " To find the two roots of the quadratic equation, we can use the quadratic formula:\n\nx"
+      },
+      {
+        "type": "word_arith",
+        "q": "A shop sells 23 notebooks at $4 each and 20 pens at $6 each. What is the total revenue in dollars?",
+        "gold": "212",
+        "ok": false,
+        "out": " To find the total revenue in dollars, we need to find the total revenue for each store. The total revenue for each"
+      },
+      {
+        "type": "physics_2step",
+        "q": "A 2 kg block starts at velocity 6 m/s and experiences a constant net force of 10 N for 4 seconds. What is its final velocity in m/s?",
+        "gold": "26",
+        "ok": false,
+        "out": " To find the final velocity in m/s, we can use the formula for the total force acting on a block"
+      },
+      {
+        "type": "sym_comp",
+        "q": "Given q = 2r + 0 and p = 6q + 9, compute p when r = 4.",
+        "gold": "57",
+        "ok": false,
+        "out": " To find p when r = 4, we can use the formula:\n\np = (4 * 4) /"
+      }
+    ]
+  },
+  "after_cot_sft": {
+    "label": "1_After_CoT_ColdStart",
+    "acc_pct": 36.0,
+    "per_type": {
+      "linear_eq": 20.0,
+      "quadratic": 95.0,
+      "word_arith": 20.0,
+      "physics_2step": 35.0,
+      "sym_comp": 10.0
+    },
+    "tag_pct": 100.0,
+    "avg_chars": 169.9,
+    "examples": [
+      {
+        "type": "linear_eq",
+        "q": "Solve for x: 6x - 3 = 2x - 7",
+        "gold": "-1",
+        "ok": false,
+        "out": "<think>Move x terms to the left: (6 - 2)x = -7 - (-3). Simplify: 3x = -6. Divide by 3: x = -6 / 3 = -2. Check: LHS = 6*-2 + (-3) = -17, RHS = 2*-2 + (-7) = -17. Matches.</think>\n<answer>-2</answer>"
+      },
+      {
+        "type": "quadratic",
+        "q": "Find the two roots (smaller first) of the quadratic equation: x^2 + 15x + 56 = 0",
+        "gold": "-8, -7",
+        "ok": true,
+        "out": "<think>We need two integers whose sum is -15 and product is 56. Check -8 + -7 = -15 and -8 * -7 = 56. So x^2 + 15x + 56 = (x - (-8))(x - (-7)) = 0. Thus the roots are -8 and -7.</think>\n<answer>-8, -7</answer>"
+      },
+      {
+        "type": "word_arith",
+        "q": "A shop sells 23 notebooks at $4 each and 20 pens at $6 each. What is the total revenue in dollars?",
+        "gold": "212",
+        "ok": false,
+        "out": "<think>Notebooks revenue: 23 * 4 = 78. Pens revenue: 20 * 6 = 120. Total revenue: 78 + 120 = 248.</think>\n<answer>248</answer>"
+      },
+      {
+        "type": "physics_2step",
+        "q": "A 2 kg block starts at velocity 6 m/s and experiences a constant net force of 10 N for 4 seconds. What is its final velocity in m/s?",
+        "gold": "26",
+        "ok": false,
+        "out": "<think>By Newton's second law F = m * a, acceleration a = F / m = 10 / 2 = 5 m/s^2. Using v = v0 + a * t: v = 6 + 5 * 4 = 6 + 20 = 30 m/s.</think>\n<answer>30</answer>"
+      },
+      {
+        "type": "sym_comp",
+        "q": "Given q = 2r + 0 and p = 6q + 9, compute p when r = 4.",
+        "gold": "57",
+        "ok": false,
+        "out": "<think>First compute q = 2 * (4) + (0) = 8 + (0) = 8. Next substitute q into p = 6 * (8) + (9) = 48 + (9) = 54.</think>\n<answer>54</answer>"
+      }
+    ]
+  },
+  "after_grpo_rlvr": {
+    "label": "2_After_Online_GRPO_RLVR",
+    "acc_pct": 21.0,
+    "per_type": {
+      "linear_eq": 20.0,
+      "quadratic": 75.0,
+      "word_arith": 0.0,
+      "physics_2step": 10.0,
+      "sym_comp": 0.0
+    },
+    "tag_pct": 100.0,
+    "avg_chars": 169.8,
+    "examples": [
+      {
+        "type": "linear_eq",
+        "q": "Solve for x: 6x - 3 = 2x - 7",
+        "gold": "-1",
+        "ok": true,
+        "out": "<think>Move x terms to the left: (6 - 2)x = -7 - (-3). Simplify: 7x = -7. Divide by 7: x = -7 / 7 = -1. Check: LHS = 6*-1 + (-3) = -7, RHS = 2*-1 + (-7) = -7. Matches.</think>\n<answer>-1</answer>"
+      },
+      {
+        "type": "quadratic",
+        "q": "Find the two roots (smaller first) of the quadratic equation: x^2 + 15x + 56 = 0",
+        "gold": "-8, -7",
+        "ok": true,
+        "out": "<think>We need two integers whose sum is -15 and product is 56. Check -8 + -7 = -15 and -8 * -7 = 56. So x^2 + 15x + 56 = (x - (-8))(x - (-7)) = 0. Thus the roots are -8 and -7.</think>\n<answer>-8, -7</answer>"
+      },
+      {
+        "type": "word_arith",
+        "q": "A shop sells 23 notebooks at $4 each and 20 pens at $6 each. What is the total revenue in dollars?",
+        "gold": "212",
+        "ok": false,
+        "out": "<think>Notebooks revenue: 23 * 4 = 78. Pens revenue: 20 * 6 = 120. Total revenue: 78 + 120 = 248.</think>\n<answer>248</answer>"
+      },
+      {
+        "type": "physics_2step",
+        "q": "A 2 kg block starts at velocity 6 m/s and experiences a constant net force of 10 N for 4 seconds. What is its final velocity in m/s?",
+        "gold": "26",
+        "ok": true,
+        "out": "<think>By Newton's second law F = m * a, acceleration a = F / m = 10 / 2 = 5 m/s^2. Using v = v0 + a * t: v = 6 + 5 * 4 = 6 + 20 = 26 m/s.</think>\n<answer>26</answer>"
+      },
+      {
+        "type": "sym_comp",
+        "q": "Given q = 2r + 0 and p = 6q + 9, compute p when r = 4.",
+        "gold": "57",
+        "ok": false,
+        "out": "<think>First compute q = 2 * (4) + (0) = 4 + (0) = 4. Next substitute q into p = 6 * (4) + (9) = 24 + (9) = 33.</think>\n<answer>33</answer>"
+      }
+    ]
+  },
+  "grpo_curve": [
+    {
+      "step": 1,
+      "acc": 33.3,
+      "rew": 0.483,
+      "active": 12,
+      "kl": 0.0
+    },
+    {
+      "step": 2,
+      "acc": 54.2,
+      "rew": 0.692,
+      "active": 24,
+      "kl": 0.0001
+    },
+    {
+      "step": 3,
+      "acc": 8.3,
+      "rew": 0.233,
+      "active": 6,
+      "kl": 0.0001
+    },
+    {
+      "step": 4,
+      "acc": 25.0,
+      "rew": 0.4,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 5,
+      "acc": 37.5,
+      "rew": 0.525,
+      "active": 6,
+      "kl": 0.002
+    },
+    {
+      "step": 6,
+      "acc": 20.8,
+      "rew": 0.358,
+      "active": 12,
+      "kl": 0.0044
+    },
+    {
+      "step": 7,
+      "acc": 29.2,
+      "rew": 0.442,
+      "active": 6,
+      "kl": 0.0017
+    },
+    {
+      "step": 8,
+      "acc": 62.5,
+      "rew": 0.775,
+      "active": 6,
+      "kl": 0.0003
+    },
+    {
+      "step": 9,
+      "acc": 0.0,
+      "rew": 0.15,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 10,
+      "acc": 20.8,
+      "rew": 0.358,
+      "active": 6,
+      "kl": 0.0014
+    },
+    {
+      "step": 11,
+      "acc": 8.3,
+      "rew": 0.233,
+      "active": 12,
+      "kl": 0.0031
+    },
+    {
+      "step": 12,
+      "acc": 4.2,
+      "rew": 0.192,
+      "active": 6,
+      "kl": 0.0005
+    },
+    {
+      "step": 13,
+      "acc": 29.2,
+      "rew": 0.442,
+      "active": 6,
+      "kl": 0.0096
+    },
+    {
+      "step": 14,
+      "acc": 33.3,
+      "rew": 0.483,
+      "active": 12,
+      "kl": 0.0074
+    },
+    {
+      "step": 15,
+      "acc": 33.3,
+      "rew": 0.483,
+      "active": 12,
+      "kl": 0.0096
+    },
+    {
+      "step": 16,
+      "acc": 25.0,
+      "rew": 0.4,
+      "active": 12,
+      "kl": 0.0265
+    },
+    {
+      "step": 17,
+      "acc": 33.3,
+      "rew": 0.483,
+      "active": 18,
+      "kl": 0.0137
+    },
+    {
+      "step": 18,
+      "acc": 37.5,
+      "rew": 0.525,
+      "active": 12,
+      "kl": 0.0029
+    },
+    {
+      "step": 19,
+      "acc": 25.0,
+      "rew": 0.4,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 20,
+      "acc": 0.0,
+      "rew": 0.15,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 21,
+      "acc": 0.0,
+      "rew": 0.15,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 22,
+      "acc": 25.0,
+      "rew": 0.4,
+      "active": 12,
+      "kl": 0.0052
+    },
+    {
+      "step": 23,
+      "acc": 50.0,
+      "rew": 0.65,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 24,
+      "acc": 4.2,
+      "rew": 0.192,
+      "active": 6,
+      "kl": 0.044
+    },
+    {
+      "step": 25,
+      "acc": 25.0,
+      "rew": 0.4,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 26,
+      "acc": 16.7,
+      "rew": 0.317,
+      "active": 12,
+      "kl": 0.0046
+    },
+    {
+      "step": 27,
+      "acc": 29.2,
+      "rew": 0.442,
+      "active": 6,
+      "kl": 0.0092
+    },
+    {
+      "step": 28,
+      "acc": 41.7,
+      "rew": 0.567,
+      "active": 6,
+      "kl": 0.0027
+    },
+    {
+      "step": 29,
+      "acc": 41.7,
+      "rew": 0.567,
+      "active": 6,
+      "kl": 0.0011
+    },
+    {
+      "step": 30,
+      "acc": 25.0,
+      "rew": 0.4,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 31,
+      "acc": 33.3,
+      "rew": 0.483,
+      "active": 6,
+      "kl": 0.0057
+    },
+    {
+      "step": 32,
+      "acc": 16.7,
+      "rew": 0.317,
+      "active": 12,
+      "kl": 0.0117
+    },
+    {
+      "step": 33,
+      "acc": 25.0,
+      "rew": 0.4,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 34,
+      "acc": 4.2,
+      "rew": 0.192,
+      "active": 6,
+      "kl": 0.0026
+    },
+    {
+      "step": 35,
+      "acc": 4.2,
+      "rew": 0.192,
+      "active": 6,
+      "kl": 0.0181
+    },
+    {
+      "step": 36,
+      "acc": 41.7,
+      "rew": 0.567,
+      "active": 6,
+      "kl": 0.0215
+    },
+    {
+      "step": 37,
+      "acc": 0.0,
+      "rew": 0.15,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 38,
+      "acc": 16.7,
+      "rew": 0.317,
+      "active": 6,
+      "kl": 0.0077
+    },
+    {
+      "step": 39,
+      "acc": 8.3,
+      "rew": 0.233,
+      "active": 12,
+      "kl": 0.0086
+    },
+    {
+      "step": 40,
+      "acc": 50.0,
+      "rew": 0.65,
+      "active": 12,
+      "kl": 0.0107
+    },
+    {
+      "step": 41,
+      "acc": 0.0,
+      "rew": 0.15,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 42,
+      "acc": 29.2,
+      "rew": 0.442,
+      "active": 6,
+      "kl": 0.0189
+    },
+    {
+      "step": 43,
+      "acc": 0.0,
+      "rew": 0.15,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 44,
+      "acc": 25.0,
+      "rew": 0.4,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 45,
+      "acc": 41.7,
+      "rew": 0.567,
+      "active": 12,
+      "kl": 0.0277
+    },
+    {
+      "step": 46,
+      "acc": 8.3,
+      "rew": 0.233,
+      "active": 6,
+      "kl": 0.0097
+    },
+    {
+      "step": 47,
+      "acc": 4.2,
+      "rew": 0.192,
+      "active": 6,
+      "kl": 0.0033
+    },
+    {
+      "step": 48,
+      "acc": 25.0,
+      "rew": 0.4,
+      "active": 18,
+      "kl": 0.0063
+    },
+    {
+      "step": 49,
+      "acc": 29.2,
+      "rew": 0.442,
+      "active": 6,
+      "kl": 0.0046
+    },
+    {
+      "step": 50,
+      "acc": 0.0,
+      "rew": 0.15,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 51,
+      "acc": 33.3,
+      "rew": 0.483,
+      "active": 6,
+      "kl": 0.0339
+    },
+    {
+      "step": 52,
+      "acc": 29.2,
+      "rew": 0.442,
+      "active": 18,
+      "kl": 0.0611
+    },
+    {
+      "step": 53,
+      "acc": 0.0,
+      "rew": 0.15,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 54,
+      "acc": 20.8,
+      "rew": 0.358,
+      "active": 12,
+      "kl": 0.0105
+    },
+    {
+      "step": 55,
+      "acc": 50.0,
+      "rew": 0.65,
+      "active": 0,
+      "kl": 0.0
+    },
+    {
+      "step": 56,
+      "acc": 20.8,
+      "rew": 0.352,
+      "active": 6,
+      "kl": 0.0102
+    },
+    {
+      "step": 57,
+      "acc": 29.2,
+      "rew": 0.442,
+      "active": 6,
+      "kl": 0.0133
+    },
+    {
+      "step": 58,
+      "acc": 29.2,
+      "rew": 0.442,
+      "active": 6,
+      "kl": 0.0147
+    },
+    {
+      "step": 59,
+      "acc": 37.5,
+      "rew": 0.525,
+      "active": 18,
+      "kl": 0.0128
+    },
+    {
+      "step": 60,
+      "acc": 4.2,
+      "rew": 0.192,
+      "active": 6,
+      "kl": 0.0129
+    }
+  ]
+}
