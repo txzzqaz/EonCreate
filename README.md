@@ -33,8 +33,8 @@
 
 ## Preprint Drafts & Documentation
 
-- **English Preprint (arXiv style, v2.1)**: [PDF](docs/paper/EonCreate_Paper_Draft_v2.pdf) · [LaTeX](docs/paper/EonCreate_Paper_Draft_v2.tex) · [Markdown](docs/paper/EonCreate_Paper_Draft_v2.md)
-- **Chinese Review Edition (中文审阅版, v2.1)**: [PDF](docs/paper/EonCreate_Paper_Draft_v2_ZH.pdf) · [LaTeX](docs/paper/EonCreate_Paper_Draft_v2_ZH.tex)
+- **English Preprint (arXiv style, v2.2)**: [PDF](docs/paper/EonCreate_Paper_Draft_v2.pdf) · [LaTeX](docs/paper/EonCreate_Paper_Draft_v2.tex) · [Markdown](docs/paper/EonCreate_Paper_Draft_v2.md)
+- **Chinese Review Edition (中文审阅版, v2.2)**: [PDF](docs/paper/EonCreate_Paper_Draft_v2_ZH.pdf) · [LaTeX](docs/paper/EonCreate_Paper_Draft_v2_ZH.tex)
 - **Architecture Specifications & Detailed Experiment Reviews (P0–P36)**: [`docs/`](docs/) (including [Roadmap 171](docs/171-EonCreate科学直觉先验与多学科演化部署路线-20261203.md)) and [`docs/reviews/`](docs/reviews/) (including [E299 Cluster Summary](docs/reviews/E299-EonCreate-集群139M七学科直觉-多模态-思考链与闭环工具调用-20261203.md))
 - **Cluster Training & Multi-Paradigm Curriculum Guide**: [docs/CLUSTER_TRAINING_3080.md](docs/CLUSTER_TRAINING_3080.md)
 
