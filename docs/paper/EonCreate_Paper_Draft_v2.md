@@ -1,6 +1,6 @@
 # EonCreate: Continuous-Time Spatiotemporal PDE Modules with Online Precision-Kalman Adaptation and Dynamic Capacity Control
 
-**Preprint Draft v2.2 — December 2026**
+**Preprint Draft v2.3 — December 2026**
 *Code & Archival Software DOI: [`10.5281/zenodo.24772998`](https://doi.org/10.5281/zenodo.24772998) · Repository: [`github.com/txzzqaz/EonCreate`](https://github.com/txzzqaz/EonCreate) · ORCID: [`0009-0000-6714-8833`](https://orcid.org/0009-0000-6714-8833)*
 
 ---
@@ -11,7 +11,7 @@ Sequence modeling, surrogate partial differential equation (PDE) simulation, and
 
 EonCreate combines five strictly local continuous-time operators—damped resonant modes with smooth excitable thresholds ($\phi_{\text{exc}}$), Nagumo bistable latches, absorbing fourth-order skew-symmetric traveling waves (trained forward-only without BPTT), nine-scale progressive Maxwell-linear multipole convolutions, and multi-head continuous gated delta-rule associative states ($dS_h/dt = -\alpha_h S_h + \beta_h(v_t - S_h k_t)k_t^T$)—with a site-local **Precision-Kalman update rule** ($J = \lambda I + \sum R_t^{-1}f_tf_t^T$, $P=J^{-1}$) and four topology operations: neutral module birth, function-preserving splitting (mitosis), zero-data Bayesian coalescence, and shared-trunk factorization.
 
-Across 37 controlled experiments (P0–P36; 17/17 automated regression tests) on consumer 8 GB–32 GB GPUs, we report empirical findings and explicit limitations:
+Across 40 controlled experiments (P0–P39; 17/17 automated regression tests) on consumer 8 GB–32 GB GPUs, we report empirical findings and explicit limitations:
 1. **Formal Hierarchies & Chaotic Dynamics (P0–P13)**: Exact `0.0` neutral expansion, Lorenz-96 ($D=10/20/40$) median rollout horizons of `29.2 / 27.5 / 24.0` steps, and reset-free forward-only traveling waves achieving `98.7%` (Dyck-2) and `99.0%` (Dyck-3) accuracy at $L=160$ after training at $L=24$.
 2. **2D Micromagnetic Surrogates & Field Narration (P15–P19, `grad_enabled=False`)**: Trained from scratch on 630 official MuMax3 frames (`NeuralMAG`), the 43.8k-parameter multipole model achieves **`1.93%` relative L2 / `4.36 Oe` MAE / `221.8 Oe` median worst-point** on all 150 official test frames (`1.80%` zero-shot on non-square grids), `7.52 Oe` median coercivity error (5/5 geometries `<10.4 Oe`), `0.49%` 200-step LLG spin error, `15/15` vortex consistency, and `1.34 ms` compiled latency at `512²`—improving over a 1.27M-parameter U-Net pretrained on 140k frames (`5.52% / 15.19 Oe / 597.3 Oe`). A single-pass gradient-free Kalman variant (**10,116 parameters**) reaches `2.33%` relL2, `126.0 Oe` median worst-point, and `0.81 ms` eager latency, while sharing the same forward pass for zero-autograd field-to-English narration (`100.0%` geometry, `92.0%` texture, `86.7%` exact match).
 3. **Matched-Scale Language Modeling & Continual Streams (P20–P21, P23, P25)**: Against a matched modern causal Transformer (RoPE, RMSNorm, SwiGLU, SDPA), 4-layer `ContinuousGatedDeltaSheet` (`1.98M` vs. `1.82M`, 2,000 matched steps across four 2 MB UTF-8 corpora) wins 4/4 on Top-1 accuracy, achieves lower single-domain mean BPB (`1.9532` and $O(1)$ 80k-stream `1.9586` vs. `1.9750`), and avoids catastrophic forgetting in 4-domain continual streaming (`1.9207` vs. `3.4512` bpb). Under strict matched `std=0.02` initialization at 13.1M BPE scale (`V=4096`, `27.1 MB`), `EonCreate-13M` reaches lower training loss (`2.035` vs. `2.251`) and closely tracks Mini-LLaMA on Valid Story (`PPL 6.85` vs. `6.53`, `+0.019 bpb`) while trailing on short-window Valid Dialogue (`PPL 40.31` vs. `31.29`, showing modest overfitting/generalization trade-offs under short 2,200-step budgets). Streamed across 24 distinct corpora from HuggingFace, the pool grows `1 -> 8` modules, coalesces twice (`8 -> 7`, `13.87M`), and adds zero new parameters across the final 7 unseen corpora (`1.8893` mean bpb).
@@ -167,6 +167,9 @@ To remove hardcoded trunk/branch splits altogether, `EmergentContinuumField` (`s
 | **P34 Single-Pass Vision** | `42k` VQA+T2I (`0` NaN skips) | `ScienceQA 40.0%`; Flow `0.281` | Fixed `delta_field` zero-pad NaN; 1-pass random membrane still coarse |
 | **P35 `<think>` CoT Pilot** | `139.4M` (100 unseen 5-type) | **`0.0% -> 36.0%`** (Quad **`95.0%`**) | Formulas right; multi-digit BPE carry errors; small-batch GRPO `21.0%` |
 | **P36 Closed-Loop Tools** | `139.4M` + 5 live Python tools | OOD 3-digit **`86.0%`** (**`100%`** exec) | **`95.0%`** 2-step chaining; **`100.0%`** no-tool abstention; 14% BPE copy drift |
+| **P37 8 Std Benchmarks** | `139.4M` Pre vs. Post R171 (`2,400` Q) | **`42.79% -> 44.50%`** (**`7/8` up!**) | Science-4 **`4/4` up** (`+2.25%`): `SciQ 56.67%`, `BoolQ 62.33%`, `PIQA 61.33%`, `WinoGrande 54.33%` |
+| **P38 Zero-Grad 1.85B** | Global `grad_enabled=False` (17 streams) | **`0.139B -> 1.851B`** in **`4.19 GB`** | `0.0e+00` birth; **`2.46 B/param`** (`~12.9B` ceiling on 32 GB); `17/17` zero forgetting |
+| **P39 Latent-Flow T2I** | Frozen `Qwen3.5-4B` + `113.6M` DiT | `6,173` EN imgs in **`9.9 min`** | Awakens `256²` EN + **zero-shot Chinese** T2I (`figs/p39_*_grid.jpg`) |
 
 ---
 

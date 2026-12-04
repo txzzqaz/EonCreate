@@ -1,0 +1,386 @@
+{
+  "grad_enabled": false,
+  "wall_s": 1577.8,
+  "neutral_birth_max_diff": 0.0,
+  "base_params": 139420096,
+  "expanded_params": 1850972608,
+  "expansion_ratio": 13.28,
+  "n_sheets": 16,
+  "live_vram_gb": 4.194,
+  "peak_vram_gb": 8.528,
+  "bytes_per_new_param": 2.455,
+  "est_32gb_vram_capacity_b": 12.9,
+  "ppl_16dom_before_mean": 10.03,
+  "ppl_16dom_after_mean": 10.02,
+  "ppl_16dom_wins": "9/17",
+  "ppl_16dom_before": {
+    "sci_astro_bench": 5.67,
+    "sci_astro_sdss": 3.76,
+    "sci_bio_swissprot": 10.0,
+    "sci_camel_biology": 4.34,
+    "sci_camel_chemistry": 4.03,
+    "sci_camel_math": 3.26,
+    "sci_camel_physics": 3.97,
+    "sci_chem_qm9": 3.14,
+    "sci_math_geometry": 4.05,
+    "sim_7disciplines": 2.95,
+    "paper_arxiv_full": 13.29,
+    "paper_pes2o_sci": 22.66,
+    "paper_pubmed_full": 18.67,
+    "cosmo_math": 9.02,
+    "cosmo_stanford": 11.66,
+    "cosmo_wikihow": 10.06,
+    "zh_fineweb_edu": 39.9
+  },
+  "ppl_16dom_after": {
+    "sci_astro_bench": 5.67,
+    "sci_astro_sdss": 3.76,
+    "sci_bio_swissprot": 9.99,
+    "sci_camel_biology": 4.33,
+    "sci_camel_chemistry": 4.03,
+    "sci_camel_math": 3.26,
+    "sci_camel_physics": 3.96,
+    "sci_chem_qm9": 3.14,
+    "sci_math_geometry": 4.05,
+    "sim_7disciplines": 2.95,
+    "paper_arxiv_full": 13.28,
+    "paper_pes2o_sci": 22.65,
+    "paper_pubmed_full": 18.65,
+    "cosmo_math": 9.01,
+    "cosmo_stanford": 11.66,
+    "cosmo_wikihow": 10.05,
+    "zh_fineweb_edu": 39.85
+  },
+  "p37_bench_after": {
+    "label": "P38_ZeroGrad_1.85B",
+    "all8_mean": 44.29,
+    "science4_mean": 35.08,
+    "common4_mean": 53.5,
+    "per_bench": {
+      "SciQ": {
+        "acc_pct": 56.67,
+        "random_pct": 25.0,
+        "lift": 31.67
+      },
+      "ARC-Easy": {
+        "acc_pct": 35.33,
+        "random_pct": 25.0,
+        "lift": 10.33
+      },
+      "ARC-Challenge": {
+        "acc_pct": 23.33,
+        "random_pct": 25.0,
+        "lift": -1.67
+      },
+      "MMLU-STEM": {
+        "acc_pct": 25.0,
+        "random_pct": 25.0,
+        "lift": 0.0
+      },
+      "PIQA": {
+        "acc_pct": 60.33,
+        "random_pct": 50.0,
+        "lift": 10.33
+      },
+      "HellaSwag": {
+        "acc_pct": 37.0,
+        "random_pct": 25.0,
+        "lift": 12.0
+      },
+      "WinoGrande": {
+        "acc_pct": 54.33,
+        "random_pct": 50.0,
+        "lift": 4.33
+      },
+      "BoolQ": {
+        "acc_pct": 62.33,
+        "random_pct": 50.0,
+        "lift": 12.33
+      }
+    }
+  },
+  "p37_bench_delta_vs_139m": {
+    "SciQ": 0.0,
+    "ARC-Easy": -0.34,
+    "ARC-Challenge": 0.0,
+    "MMLU-STEM": -0.33,
+    "PIQA": -1.0,
+    "HellaSwag": 0.0,
+    "WinoGrande": 0.0,
+    "BoolQ": 0.0
+  },
+  "growth_log": [
+    {
+      "stream_idx": 0,
+      "stream": "sci_astro_bench",
+      "novelty_d": 999.0,
+      "action": "BIRTH sheet#0",
+      "sheets": 1,
+      "total_params_b": 0.246,
+      "vram_gb": 1.18,
+      "peak_vram_gb": 5.52,
+      "wall_s": 41.49,
+      "tokens": 259584,
+      "sweep_nlls": [
+        0.9605,
+        0.9579
+      ]
+    },
+    {
+      "stream_idx": 1,
+      "stream": "sci_astro_sdss",
+      "novelty_d": 20.122,
+      "action": "BIRTH sheet#1",
+      "sheets": 2,
+      "total_params_b": 0.353,
+      "vram_gb": 1.38,
+      "peak_vram_gb": 5.72,
+      "wall_s": 39.85,
+      "tokens": 327680,
+      "sweep_nlls": [
+        1.2893,
+        1.2883
+      ]
+    },
+    {
+      "stream_idx": 2,
+      "stream": "sci_bio_swissprot",
+      "novelty_d": 10.605,
+      "action": "BIRTH sheet#2",
+      "sheets": 3,
+      "total_params_b": 0.46,
+      "vram_gb": 1.58,
+      "peak_vram_gb": 5.92,
+      "wall_s": 40.01,
+      "tokens": 327680,
+      "sweep_nlls": [
+        1.6685,
+        1.667
+      ]
+    },
+    {
+      "stream_idx": 3,
+      "stream": "sci_camel_biology",
+      "novelty_d": 5.084,
+      "action": "BIRTH sheet#3",
+      "sheets": 4,
+      "total_params_b": 0.567,
+      "vram_gb": 1.78,
+      "peak_vram_gb": 6.12,
+      "wall_s": 40.09,
+      "tokens": 327680,
+      "sweep_nlls": [
+        1.5789,
+        1.5762
+      ]
+    },
+    {
+      "stream_idx": 4,
+      "stream": "sci_camel_chemistry",
+      "novelty_d": 3.54,
+      "action": "BIRTH sheet#4",
+      "sheets": 5,
+      "total_params_b": 0.674,
+      "vram_gb": 1.99,
+      "peak_vram_gb": 6.32,
+      "wall_s": 40.19,
+      "tokens": 327680,
+      "sweep_nlls": [
+        1.4168,
+        1.4141
+      ]
+    },
+    {
+      "stream_idx": 5,
+      "stream": "sci_camel_math",
+      "novelty_d": 5.109,
+      "action": "BIRTH sheet#5",
+      "sheets": 6,
+      "total_params_b": 0.781,
+      "vram_gb": 2.19,
+      "peak_vram_gb": 6.52,
+      "wall_s": 40.26,
+      "tokens": 327680,
+      "sweep_nlls": [
+        1.254,
+        1.2515
+      ]
+    },
+    {
+      "stream_idx": 6,
+      "stream": "sci_camel_physics",
+      "novelty_d": 2.149,
+      "action": "BIRTH sheet#6",
+      "sheets": 7,
+      "total_params_b": 0.888,
+      "vram_gb": 2.39,
+      "peak_vram_gb": 6.72,
+      "wall_s": 40.21,
+      "tokens": 327680,
+      "sweep_nlls": [
+        1.4547,
+        1.4521
+      ]
+    },
+    {
+      "stream_idx": 7,
+      "stream": "sci_chem_qm9",
+      "novelty_d": 4.228,
+      "action": "BIRTH sheet#7",
+      "sheets": 8,
+      "total_params_b": 0.995,
+      "vram_gb": 2.59,
+      "peak_vram_gb": 6.92,
+      "wall_s": 40.22,
+      "tokens": 327680,
+      "sweep_nlls": [
+        0.7487,
+        0.7476
+      ]
+    },
+    {
+      "stream_idx": 8,
+      "stream": "sci_math_geometry",
+      "novelty_d": 0.843,
+      "action": "REUSE sheet#5",
+      "sheets": 8,
+      "total_params_b": 0.995,
+      "vram_gb": 2.59,
+      "peak_vram_gb": 6.92,
+      "wall_s": 40.34,
+      "tokens": 327680,
+      "sweep_nlls": [
+        1.2545,
+        1.2522
+      ]
+    },
+    {
+      "stream_idx": 9,
+      "stream": "sim_7disciplines",
+      "novelty_d": 4.52,
+      "action": "BIRTH sheet#8",
+      "sheets": 9,
+      "total_params_b": 1.102,
+      "vram_gb": 2.79,
+      "peak_vram_gb": 7.12,
+      "wall_s": 40.27,
+      "tokens": 327680,
+      "sweep_nlls": [
+        1.0511,
+        1.0502
+      ]
+    },
+    {
+      "stream_idx": 10,
+      "stream": "paper_arxiv_full",
+      "novelty_d": 4.739,
+      "action": "BIRTH sheet#9",
+      "sheets": 10,
+      "total_params_b": 1.209,
+      "vram_gb": 2.99,
+      "peak_vram_gb": 7.32,
+      "wall_s": 40.14,
+      "tokens": 327680,
+      "sweep_nlls": [
+        2.7646,
+        2.7627
+      ]
+    },
+    {
+      "stream_idx": 11,
+      "stream": "paper_pes2o_sci",
+      "novelty_d": 1.481,
+      "action": "BIRTH sheet#10",
+      "sheets": 11,
+      "total_params_b": 1.316,
+      "vram_gb": 3.19,
+      "peak_vram_gb": 7.52,
+      "wall_s": 40.09,
+      "tokens": 327680,
+      "sweep_nlls": [
+        3.221,
+        3.2188
+      ]
+    },
+    {
+      "stream_idx": 12,
+      "stream": "paper_pubmed_full",
+      "novelty_d": 1.957,
+      "action": "BIRTH sheet#11",
+      "sheets": 12,
+      "total_params_b": 1.423,
+      "vram_gb": 3.39,
+      "peak_vram_gb": 7.72,
+      "wall_s": 40.21,
+      "tokens": 327680,
+      "sweep_nlls": [
+        2.9514,
+        2.9492
+      ]
+    },
+    {
+      "stream_idx": 13,
+      "stream": "cosmo_math",
+      "novelty_d": 3.944,
+      "action": "BIRTH sheet#12",
+      "sheets": 13,
+      "total_params_b": 1.53,
+      "vram_gb": 3.59,
+      "peak_vram_gb": 7.93,
+      "wall_s": 40.3,
+      "tokens": 327680,
+      "sweep_nlls": [
+        2.1768,
+        2.1744
+      ]
+    },
+    {
+      "stream_idx": 14,
+      "stream": "cosmo_stanford",
+      "novelty_d": 1.87,
+      "action": "BIRTH sheet#13",
+      "sheets": 14,
+      "total_params_b": 1.637,
+      "vram_gb": 3.79,
+      "peak_vram_gb": 8.13,
+      "wall_s": 40.36,
+      "tokens": 327680,
+      "sweep_nlls": [
+        2.559,
+        2.5564
+      ]
+    },
+    {
+      "stream_idx": 15,
+      "stream": "cosmo_wikihow",
+      "novelty_d": 1.55,
+      "action": "BIRTH sheet#14",
+      "sheets": 15,
+      "total_params_b": 1.744,
+      "vram_gb": 3.99,
+      "peak_vram_gb": 8.33,
+      "wall_s": 40.23,
+      "tokens": 327680,
+      "sweep_nlls": [
+        2.2698,
+        2.2673
+      ]
+    },
+    {
+      "stream_idx": 16,
+      "stream": "zh_fineweb_edu",
+      "novelty_d": 22.751,
+      "action": "BIRTH sheet#15",
+      "sheets": 16,
+      "total_params_b": 1.851,
+      "vram_gb": 4.19,
+      "peak_vram_gb": 8.53,
+      "wall_s": 40.07,
+      "tokens": 327680,
+      "sweep_nlls": [
+        3.8531,
+        3.8502
+      ]
+    }
+  ]
+}
